@@ -81,3 +81,36 @@ export function textoDeSaldos(saldos: readonly AppConSaldo[]): string | null {
      each has its own, and this is the biggest. */
   return `Tienes tiempo en ${conTiempo} apps, hasta ${minutosMaximos} min en una`;
 }
+
+/**
+ * Balances that survive the shield being up again.
+ *
+ * The bug this exists for, reported from a real phone: fifteen
+ * minutes earned, spent on Instagram, Instagram shielded again — and
+ * the home screen still said «15 min que te quedan».
+ *
+ * `leerSaldos` reads what was GRANTED, off disk. The module cannot be
+ * asked what is LEFT: a targeted grant is invisible to
+ * `getRemainingUnlockSeconds`, which its own documentation states. So
+ * a spent grant looks identical to a fresh one, and the card repeats
+ * the number it was told at the start of the day.
+ *
+ * There is one honest signal, though, and it is the one the learner
+ * already saw: the shield came back. `relock`, `blockSelection` and
+ * the budget running out all end a targeted grant and restore the
+ * shield — so a shield that is up means no grant is running. Not
+ * «maybe less than fifteen»: none.
+ *
+ * This does not count down, and must not pretend to. It answers the
+ * only question the evidence settles — is any time running at all —
+ * and that is exactly the question the card got wrong.
+ */
+export function saldosVigentes(
+  saldos: readonly AppConSaldo[],
+  escudoPuesto: boolean,
+): readonly AppConSaldo[] {
+  /* The shield being up outranks anything on disk: the disk records
+     an intention, the shield is the current state of the phone. */
+  if (escudoPuesto) return [];
+  return saldos;
+}

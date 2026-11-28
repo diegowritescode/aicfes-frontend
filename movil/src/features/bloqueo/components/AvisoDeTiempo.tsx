@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { Boton, Cifra, Tarjeta, Texto } from '@/shared/ui';
+import { nativo } from '../api/nativo';
 import { useBloqueo } from '../hooks/useBloqueo';
-import { resumenDeSaldos, textoDeSaldos, type AppConSaldo } from '../model/saldos';
+import {
+  resumenDeSaldos,
+  saldosVigentes,
+  textoDeSaldos,
+  type AppConSaldo,
+} from '../model/saldos';
 
 /**
  * The earned time, when there is any.
@@ -16,6 +22,13 @@ import { resumenDeSaldos, textoDeSaldos, type AppConSaldo } from '../model/saldo
  * is left on a targeted one: it says so, and it is why this shows
  * what was granted rather than counting down. "Hasta 15 min" is what
  * can honestly be said; a ticking number would be invented.
+ *
+ * What it must not do is keep saying fifteen after the fifteen are
+ * gone. That shipped, and was reported from a real phone: time
+ * earned, spent on Instagram, Instagram shielded again, and this card
+ * still offering the minutes. The shield coming back is the evidence
+ * — see `saldosVigentes`. So this does not count down, but it does
+ * stop.
  *
  * This is also the validated design's «Tienes tiempo» card, and there
  * is one of them rather than two. That card's subject is this
@@ -33,7 +46,19 @@ export function AvisoDeTiempo({ alGanarMas }: { alGanarMas?: () => void }) {
 
     const leer = async () => {
       const s = await bloqueo.leerSaldos();
-      if (vivo) setSaldos(s);
+
+      /* The shield settles it. `leerSaldos` can only report what was
+         granted — a spent grant and a fresh one are the same bytes on
+         disk — so a shield that is back up is the one piece of
+         evidence that the time is gone. Asked here rather than
+         trusted from state, because the learner has just come back
+         from the blocked app and the state is from before they left.
+
+         A failed call leaves the balances alone: unknown is not the
+         same as none, and hiding the card on a native hiccup would
+         erase time the learner really has. */
+      const escudo = await nativo.estaBloqueado();
+      if (vivo) setSaldos(escudo.ok ? saldosVigentes(s, escudo.valor) : s);
     };
 
     void leer();
