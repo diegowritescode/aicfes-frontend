@@ -7,7 +7,6 @@ import {
   Contexto,
   Explicacion,
   Opcion,
-  Personaje,
   Tarjeta,
   Texto,
 } from '@/shared/ui';
@@ -270,15 +269,6 @@ export function PantallaRepaso({
           </Tarjeta>
         ) : null}
 
-        {/* The character delivers the analysis here — `docs/PERSONAJE.md`
-            calls this the one screen where it is the protagonist. It
-            looks at its own page, not at the learner: failing gives it
-            more work, not disappointment. */}
-        {respondida ? (
-          <View className="items-center pt-1">
-            <Personaje pose={acerto ? 'acierto' : 'fallo'} tamano={72} />
-          </View>
-        ) : null}
       </ScrollView>
 
       {/* Outside the scroll: with a 1200-character stimulus, four

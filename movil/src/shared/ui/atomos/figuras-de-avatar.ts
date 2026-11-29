@@ -1,7 +1,7 @@
 /**
  * The figures a learner may pick, as paths.
  *
- * Vector and bundled, for the same three reasons the character is:
+ * Vector and bundled, for three reasons:
  * the whole set weighs about what one photograph would, it draws at
  * any size without a second asset, and it never fails to load — which
  * matters on the connections this app actually runs on, and matters
