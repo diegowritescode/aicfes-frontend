@@ -6,6 +6,7 @@ import { Aviso } from '@/shared/ui/Aviso';
 import { EsqueletoLista } from '@/shared/ui/Esqueleto';
 import { useSesion } from '@/features/sesion/hooks/useSesion';
 import { useRetroalimentacion } from '@/features/feedback/hooks/useRetroalimentacion';
+import { puntosLegibles } from '@/features/feedback/api/esquemas';
 
 /**
  * The plan written after a session.
@@ -55,13 +56,25 @@ export default function RutaPlan() {
 
         {plan ? (
           <View className="gap-5">
-            <View className="gap-2 rounded-2xl border border-linea bg-capa p-5">
-              <Text className="text-[14px] leading-6 text-texto">{plan.summary}</Text>
-            </View>
+            {/* Only when there is one. `summary` became optional
+                with the schema fix, and an empty bordered card is a
+                box the learner has to decide is not broken. */}
+            {plan.summary ? (
+              <View className="gap-2 rounded-2xl border border-linea bg-capa p-5">
+                <Text className="text-[14px] leading-6 text-texto">{plan.summary}</Text>
+              </View>
+            ) : null}
 
-            <Seccion titulo="Lo que le salió bien" puntos={plan.strengths} />
-            <Seccion titulo="Lo que hay que trabajar" puntos={plan.weaknesses} />
-            <Seccion titulo="Por dónde seguir" puntos={plan.plan} />
+            {/* Flattened by `puntosLegibles`, because the server
+                sends objects and this screen renders lines. The
+                three lists carry three different shapes — `{area,
+                note}` twice and `{title, detail}` once — and the
+                schema used to claim all three were `string[]`,
+                which is why this screen never once rendered a
+                plan. */}
+            <Seccion titulo="Lo que le salió bien" puntos={puntosLegibles(plan.strengths)} />
+            <Seccion titulo="Lo que hay que trabajar" puntos={puntosLegibles(plan.weaknesses)} />
+            <Seccion titulo="Por dónde seguir" puntos={puntosLegibles(plan.plan)} />
           </View>
         ) : null}
 
