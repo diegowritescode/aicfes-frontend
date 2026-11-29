@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { soloCodigo } from './leer-fuente';
 
 /**
  * The design system, kept a system.
@@ -17,6 +18,9 @@ import path from 'node:path';
  */
 
 const UI = path.resolve(new URL('../ui', import.meta.url).pathname);
+/** `src`, for the guards that look past the design system itself. */
+const RAIZ = path.resolve(new URL('../..', import.meta.url).pathname);
+const relativo = (f: string) => path.relative(RAIZ, f);
 
 function archivos(dir: string): string[] {
   const salida: string[] = [];
@@ -144,6 +148,24 @@ describe('lo que el sistema promete', () => {
     expect(texto).toMatch(/min-h-boton/);
     expect(texto).toMatch(/min-h-control/);
   });
+
+  /* A project-wide version of the check above was written and
+     thrown away, and the reason is worth keeping.
+
+     It read class strings and flagged anything that set its height
+     with `py-*` and no minimum. It found the two real failures —
+     `components/ui-kit` had buttons at 41 and 42px — and five false
+     ones: a `Chip`, a badge, a textarea. None of those is clickable,
+     and `Chip.tsx` says so in its own first line: «if it can be
+     clicked it is not a Chip; it is a button».
+
+     Source cannot tell a button from a pill that looks like one. A
+     browser can: it computes the height and reads the role. That
+     measurement runs in `scratchpad/duelos/anchos.mjs` against every
+     route at three widths, and it is what found these two. The
+     honest version of this guard is that script, not a regex — and
+     writing a weaker one here would have made the suite claim a
+     coverage it does not have. */
 
   it('el clic es la respuesta: Opcion no espera un segundo paso', () => {
     /* Settled on the app after the same question came up from real

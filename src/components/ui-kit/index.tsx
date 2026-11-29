@@ -29,7 +29,7 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   const clase =
-    'inline-flex items-center justify-center rounded-pildora bg-acento px-6 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]';
+    'inline-flex min-h-control items-center justify-center rounded-pildora bg-acento px-6 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]';
 
   return (
     <header className="mb-8 flex flex-wrap items-start justify-between gap-4">
@@ -122,7 +122,7 @@ export function EmptyState({
       </p>
       <Link
         to={accion.to}
-        className="mt-5 rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
+        className="mt-5 inline-flex min-h-control items-center justify-center rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white transition-transform hover:scale-[1.02]"
       >
         {accion.texto}
       </Link>

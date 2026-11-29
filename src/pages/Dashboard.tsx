@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { ErrorDelDiaConectado } from '@/features/panel/components/ErrorDelDiaConectado';
+import { FilaEnlace } from '@/shared/ui';
 import {
   EmptyState,
   ModeCard,
@@ -266,6 +267,26 @@ export default function Dashboard() {
             question to show. */}
         <div className="mb-6">
           <ErrorDelDiaConectado />
+        </div>
+
+        {/* The doors to the two screens that had none.
+
+            `/logros` and `/pregunta-del-dia` were written, routed
+            and reachable from nowhere — two screens nobody could
+            open. `rutas-alcanzables.test.ts` now fails the build on
+            that, and it found these two rather than me.
+
+            Rows and not cards: neither is a study mode, and the
+            section below is where the modes live. A fifth card
+            there would make «otras formas de practicar» mean
+            something it does not. */}
+        <div className="mb-8 rounded-tarjeta bg-capa p-2">
+          <FilaEnlace a="/pregunta-del-dia" titulo="La pregunta de hoy">
+            Un error tuyo, con la explicación.
+          </FilaEnlace>
+          <FilaEnlace a="/logros" titulo="Mis logros">
+            Lo que llevas conseguido y lo que falta.
+          </FilaEnlace>
         </div>
 
         {sinDatos ? (

@@ -167,6 +167,24 @@ export default function Privacidad() {
             Nunca mostramos tu correo, tu plan ni a qué hora usas la app.
           </Texto>
         </section>
+
+        {/* The way in to the blocked list, which otherwise has no
+            door. Two screens in this port already shipped
+            unreachable — `/privacidad` and `/duelos` themselves —
+            and both were found by clicking, not by reading. A route
+            nothing links to is a route nobody opens. */}
+        <section className="flex flex-col gap-3">
+          <Texto estilo="rotulo" como="h2">
+            Quién no te puede contactar
+          </Texto>
+          <Texto estilo="apoyo">
+            Mientras alguien esté bloqueado, ninguno de los dos encuentra al otro ni puede
+            retarlo.
+          </Texto>
+          <Boton a="/bloqueados" ancho={false} variante="contorno">
+            Ver bloqueados
+          </Boton>
+        </section>
       </div>
     </Marco>
   );

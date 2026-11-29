@@ -96,7 +96,7 @@ export function DialogoDenuncia({
             </Texto>
             <Texto estilo="cuerpo">
               Bloqueamos a {alias}: no lo vuelve a ver ni puede retarlo. Una persona de nuestro
-              equipo va a revisar lo que nos contó.
+              equipo va a revisar lo que nos contaste.
             </Texto>
             <Boton alTocar={cerrar}>Listo</Boton>
           </>
@@ -106,7 +106,7 @@ export function DialogoDenuncia({
               Denunciar a {alias}
             </Texto>
             <Texto estilo="cuerpo">
-              Al denunciar lo bloqueamos de inmediato. No tiene que esperar a que alguien revise.
+              Al denunciar lo bloqueamos de inmediato. No tienes que esperar a que alguien revise.
             </Texto>
 
             {/* Real radios in a real fieldset. The app draws its own
@@ -116,7 +116,7 @@ export function DialogoDenuncia({
                 input itself is hidden from sight but not from the
                 accessibility tree, so the label is the target. */}
             <fieldset className="flex flex-col gap-2 border-0 p-0">
-              <legend className="sr-only">¿Por qué lo denuncia?</legend>
+              <legend className="sr-only">¿Por qué lo denuncias?</legend>
               {MOTIVOS.map((m) => (
                 <label
                   key={m.id}
