@@ -298,6 +298,12 @@ export default function Dashboard() {
           <FilaEnlace a="/logros" titulo="Mis logros">
             Lo que llevas conseguido y lo que falta.
           </FilaEnlace>
+          {/* The toll, which only the app can run. Here rather
+              than hidden in a footer: it is what AICFES is about,
+              and until now it appeared nowhere on the site. */}
+          <FilaEnlace a="/peaje" titulo="Cobrarle a Instagram">
+            Cinco preguntas antes de abrir la app que te distrae.
+          </FilaEnlace>
         </div>
 
         {sinDatos ? (
