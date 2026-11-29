@@ -269,7 +269,16 @@ describe('una pregunta en pantalla no se recarga sola', () => {
       hook.indexOf('const aplicar'),
       hook.indexOf('const quitarTodo'),
     );
-    expect(aplicar).toMatch(/if \(!listoParaBloquear\(pasos\)\)/);
+    /* The readiness check reaches the decision, and the decision has
+       a branch for refusing. Written as «this value is consulted»
+       rather than as one exact `if`, because pinning the spelling is
+       what this file got wrong: the guard broke on a refactor that
+       kept the behaviour intact, while a button that silently
+       UNBLOCKED passed every source-reading test there was. What the
+       branch does is pinned in `model/aplicar.test.ts`, which runs
+       it instead of reading it. */
+    expect(aplicar).toMatch(/listoParaBloquear\(pasos\)/);
+    expect(aplicar).toMatch(/faltan-permisos/);
     expect(aplicar).toMatch(/estaBloqueado\(\)/);
     /* And the refusal happens before the native call, not after. */
     expect(aplicar.indexOf('listoParaBloquear')).toBeLessThan(

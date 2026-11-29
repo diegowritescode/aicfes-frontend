@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { objetivosParaDesbloquear, type AppConSaldo } from '../model/saldos';
+import { decidirAplicar } from '../model/aplicar';
 import { nativo } from '../api/nativo';
 import { almacenPeaje } from '@/core/almacenamiento/peaje';
 import { necesitaDivulgacion, yaConsintio } from '../model/divulgacion';
@@ -239,10 +240,25 @@ export function useBloqueo() {
     setFallo(null);
 
     const meta = await nativo.cuantasApps(SELECCION);
-    const cuantas = meta.ok ? (meta.valor?.applicationCount ?? 0) : 0;
-    setAppsSeleccionadas(cuantas);
 
-    if (cuantas === 0) {
+    /* The branch decision lives in `decidirAplicar`, tested on its
+       own, because the version inlined here was wrong in a way no
+       test caught: `meta.ok === false` fell through to `cuantas = 0`
+       and called `unblockAll`. «Volver a bloquear» took the shield
+       DOWN, and said nothing. */
+    const decision = decidirAplicar(meta, listoParaBloquear(pasos));
+
+    if (decision.tipo === 'no-se-pudo-leer') {
+      /* Deliberately changes nothing else: not the count, not
+         `bloqueado`. We did not learn anything, so nothing may be
+         written down as if we had. */
+      setFallo('No pudimos leer tus apps escogidas. Intenta de nuevo.');
+      return;
+    }
+
+    setAppsSeleccionadas(decision.tipo === 'bloquear' ? decision.cuantas : 0);
+
+    if (decision.tipo === 'soltar') {
       /* Nothing selected means nothing blocked. Leaving an old block
          up after the learner cleared the list would be the app
          refusing to let go. */
@@ -252,14 +268,13 @@ export function useBloqueo() {
       return;
     }
 
-    /* Checked before blocking, not assumed.
-       `blockSelection` can return without error while the system
-       refuses to act, because Android cannot shield anything without
-       usage access. The screen then said "1 app bloqueada" over a
-       block that was not happening — reported from a real phone, and
-       the worst kind of failure this feature can have: it tells a
-       learner they are protected when they are not. */
-    if (!listoParaBloquear(pasos)) {
+    if (decision.tipo === 'faltan-permisos') {
+      /* `blockSelection` can return without error while the system
+         refuses to act, because Android cannot shield anything
+         without usage access. The screen then said "1 app bloqueada"
+         over a block that was not happening — reported from a real
+         phone, and the worst kind of failure this feature can have:
+         it tells a learner they are protected when they are not. */
       setFallo(
         'Faltan permisos. Concédelos arriba y vuelve a escoger tus apps.',
       );
