@@ -145,11 +145,25 @@ export default {
   			sm: 'calc(var(--radius) - 8px)'
   		},
   		/* `control` in the token file. Nothing touchable is smaller
-  		   than 44px, and a column of reading text stops at 560. */
+  		   than 44px, and a column of reading text stops at 560.
+
+  		   `height` and `width` as well as `minHeight`: a square
+  		   icon button needs `h-control w-control`, and without
+  		   these the classes resolve to nothing. That shipped — the
+  		   exam's exit button declared them and measured 16×16 on a
+  		   phone, found by measuring the page rather than reading
+  		   it. */
   		minHeight: {
   			control: '44px',
   			boton: '56px',
   			opcion: '60px'
+  		},
+  		height: {
+  			control: '44px',
+  			boton: '56px'
+  		},
+  		width: {
+  			control: '44px'
   		},
   		maxWidth: {
   			lectura: '560px'

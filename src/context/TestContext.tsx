@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useRef, ReactNode } from 'react';
 import { IcfesItem, AnswerKey, AnswerRecord, Area, Dificultad } from '@/types/icfes';
 import { getServerNow } from '@/lib/serverTime';
+import { letraQueSeResponde, registrarRespuesta } from '@/shared/examen/respuesta';
 
 interface TestState {
   questions: IcfesItem[];
@@ -30,7 +31,9 @@ interface TestContextValue extends TestState {
     }
   ) => void;
   selectAnswer: (answer: AnswerKey) => void;
-  confirmAnswer: () => void;
+  /** The letter being answered. Explicit so a caller that selects
+      and confirms in one handler cannot race its own state. */
+  confirmAnswer: (answer?: AnswerKey) => void;
   nextQuestion: () => void;
   /** Back to the same question after tutoring, without advancing. */
   reintentarPregunta: () => void;
@@ -139,36 +142,33 @@ export function TestProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const confirmAnswer = useCallback(() => {
+  const confirmAnswer = useCallback((answer?: AnswerKey) => {
     setState((prev) => {
-      if (!prev.selectedAnswer) return prev;
+      /* The caller's letter wins over the stored one.
 
-      const currentQuestion = prev.questions[prev.currentQuestionIndex];
-      const isCorrect = prev.selectedAnswer === currentQuestion.respuesta_correcta;
-      const explanation = currentQuestion.explicaciones?.[prev.selectedAnswer] || currentQuestion.justificacion;
+         Answering is one step now — a click selects AND confirms —
+         so `selectAnswer` and this run in the same handler. Two
+         `setState` calls in one tick are queued, not applied in
+         sequence, so reading `prev.selectedAnswer` here could see
+         the PREVIOUS question's letter and record the wrong answer.
+         Passing the letter removes the race instead of hoping the
+         order holds. */
+      const elegida = letraQueSeResponde(answer, prev.selectedAnswer);
+      if (!elegida) return prev;
 
-      /* Capped at ten minutes: a tab left open over lunch would
-         otherwise drown the average for every other answer. */
-      const inicio = inicioPreguntaRef.current;
-      const tiempoMs = inicio
-        ? Math.min(Math.max(Date.now() - inicio, 0), 600_000)
-        : undefined;
-
-      const record: AnswerRecord = {
-        questionIndex: prev.currentQuestionIndex,
-        selectedAnswer: prev.selectedAnswer,
-        correctAnswer: currentQuestion.respuesta_correcta,
-        isCorrect,
-        explanation,
-        answeredAt: new Date().toISOString(),
-        // Carried so the server can attribute the answer to its topic
-        // and to the kind of mistake the chosen option represents.
-        itemId: currentQuestion.id,
-        tiempoMs,
-      };
+      const record: AnswerRecord = registrarRespuesta({
+        pregunta: prev.questions[prev.currentQuestionIndex],
+        indice: prev.currentQuestionIndex,
+        letra: elegida,
+        inicio: inicioPreguntaRef.current,
+        ahora: Date.now(),
+      });
 
       const next = {
         ...prev,
+        /* Kept in sync: the panel below reads `selectedAnswer` to
+           show which option was chosen, and it must be this one. */
+        selectedAnswer: elegida,
         answersHistory: [...prev.answersHistory, record],
       };
       saveStateToSession(next);

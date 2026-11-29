@@ -1,22 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, MessageCircleQuestion, X } from 'lucide-react';
 import { IcfesItem, AnswerKey } from '@/types/icfes';
+import { Boton, Explicacion, Texto } from '@/shared/ui';
 
 /**
  * The explanation, shown in place rather than in a modal.
  *
- * The old flow put a dialog over the screen after every single
- * answer, with onOpenChange as a no-op — so Escape did nothing and
- * the only way forward was the one button inside. Across fifty
- * questions that is fifty forced interruptions, and the learner
- * could no longer see the options the explanation was talking
- * about.
+ * Of everything measured for this product, informative feedback is
+ * the only thing with a clear positive effect: d = +0,33. The old
+ * flow put a dialog over the screen after every answer, with
+ * `onOpenChange` as a no-op — so Escape did nothing, the only way
+ * out was the one button inside, and the learner could no longer see
+ * the options the explanation was talking about. Across fifty
+ * questions that is fifty forced interruptions.
  *
- * In place, the explanation sits under the options that are still
- * on screen, with the right answer already marked there. The panel
- * is announced with role="status" so a screen reader hears the
- * verdict without the focus being taken away.
+ * **Amber, not red.** The panel used to be `rose-50` with a red X.
+ * Red is `alerta` in the design system and it is reserved for what
+ * can actually be lost — an unreviewed report, a dropped session.
+ * A learner's mistake is `fallo`, and it is amber, because failing
+ * here is the data that feeds the weakness profile rather than an
+ * offence.
+ *
+ * It never says «¡Muy bien!». It says what step was missed.
  */
 
 export function PanelExplicacion({
@@ -35,13 +40,13 @@ export function PanelExplicacion({
   /** Open the tutor. Only offered after a wrong answer. */
   onRepasar?: () => void;
 }) {
-  const botonRef = useRef<HTMLButtonElement | null>(null);
+  const contenedorRef = useRef<HTMLDivElement | null>(null);
 
-  // Move focus to the one control that matters now, so Enter and
-  // Tab both land somewhere useful. Focus goes to a button the
-  // learner asked for, not into a trap they cannot leave.
+  /* Move focus to the one control that matters now, so Enter and Tab
+     both land somewhere useful. Focus goes to a button the learner
+     asked for, not into a trap they cannot leave. */
   useEffect(() => {
-    botonRef.current?.focus();
+    contenedorRef.current?.querySelector('button')?.focus();
   }, []);
 
   const explicacion = item.explicaciones?.[elegida] ?? item.justificacion;
@@ -52,68 +57,40 @@ export function PanelExplicacion({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Resultado de tu respuesta"
-      className={`rounded-3xl border-2 p-6 sm:p-7 ${
-        acerto ? 'border-lime bg-lime/[0.07]' : 'border-rose-300 bg-rose-50/70'
-      }`}
+      className="rounded-tarjeta bg-capa p-4 shadow-[0_1px_2px_rgba(26,26,36,.05),0_6px_16px_-10px_rgba(26,26,36,.22)] md:p-5"
     >
-      <div role="status" className="flex items-start gap-3">
-        <span
-          aria-hidden
-          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-            acerto ? 'bg-lime text-slate-900' : 'bg-rose-500 text-white'
-          }`}
-        >
-          {acerto ? <Check className="h-4 w-4" strokeWidth={3} /> : <X className="h-4 w-4" strokeWidth={3} />}
-        </span>
-        <div>
-          <p className="text-[16px] font-bold text-slate-900">
-            {acerto ? 'Correcto' : 'No era esa'}
-          </p>
-          {!acerto ? (
-            <p className="mt-0.5 text-[13.5px] text-slate-600">
-              La respuesta correcta es la <strong>{item.respuesta_correcta}</strong>, marcada
-              arriba en verde.
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="mt-5 rounded-2xl bg-white/80 p-5">
-        <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-slate-500">
-          Por qué
-        </h3>
-        <p className="mt-2 whitespace-pre-wrap text-[14.5px] leading-[1.75] text-slate-700">
+      {/* `role="status"` so a screen reader hears the verdict without
+          the focus being taken away from where it is. */}
+      <div role="status">
+        <Explicacion acerto={acerto} titulo={acerto ? 'Esa es' : 'No es esa'}>
           {explicacion}
-        </p>
+        </Explicacion>
+        {!acerto ? (
+          <Texto estilo="apoyo" className="mt-2">
+            La correcta es la <strong className="font-semibold">{item.respuesta_correcta}</strong>,
+            marcada arriba en verde.
+          </Texto>
+        ) : null}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-        {/* Only on a wrong answer, and placed before "siguiente": the
-            explanation above says what the right answer is, and this
-            is for the learner who still does not see why. */}
+      {/* Full width stacked on a phone, side by side from `sm`, with
+          «Siguiente» first in the DOM so it is the one that takes
+          focus and the one Enter triggers. `row-reverse` puts it on
+          the right where the eye expects the way forward. */}
+      <div ref={contenedorRef} className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
+        <div className="sm:flex-1">
+          <Boton alTocar={onSiguiente}>
+            {esUltima ? 'Ver mis resultados' : 'Siguiente pregunta'}
+          </Boton>
+        </div>
+        {/* Only on a wrong answer: the explanation above says what the
+            right answer is, and this is for the learner who still
+            does not see why. */}
         {!acerto && onRepasar ? (
-          <button
-            type="button"
-            onClick={onRepasar}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-[14px] font-semibold text-slate-700
-              transition-colors hover:bg-white
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
-          >
-            <MessageCircleQuestion aria-hidden className="h-4 w-4" />
+          <Boton variante="contorno" alTocar={onRepasar} ancho={false}>
             No entiendo por qué
-          </button>
+          </Boton>
         ) : null}
-        <button
-          type="button"
-          ref={botonRef}
-          onClick={onSiguiente}
-          className="inline-flex items-center gap-2 rounded-full bg-brand-bright px-7 py-3 text-[14.5px] font-semibold text-white
-            shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
-        >
-          {esUltima ? 'Ver mis resultados' : 'Siguiente pregunta'}
-          <ArrowRight className="h-4 w-4" />
-        </button>
       </div>
     </motion.section>
   );

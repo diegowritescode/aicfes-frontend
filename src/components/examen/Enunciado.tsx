@@ -1,56 +1,37 @@
-import { useState } from 'react';
 import { IcfesItem, AREA_LABELS } from '@/types/icfes';
 import { QuestionFigure } from '@/components/QuestionFigure';
+import { Contexto, Tarjeta, Texto } from '@/shared/ui';
 
 /**
- * The question stem: context, figure, question.
+ * The question stem: subject, context, figure, question.
  *
- * Changes from the old QuestionCard:
+ * The collapsing context is `shared/ui`'s `Contexto` now. This file
+ * had its own copy — a `line-clamp` with a «Ver todo el texto»
+ * button — and the app had another, so the same decision was being
+ * maintained in three places and drifting in all of them.
  *
- *  - The context collapses to about eight lines with a real
- *    "Ver todo el texto" control instead of a scroll area. A nested
- *    scroll inside a page that also scrolls is the classic reading
- *    trap: the wheel moves whichever one the pointer happens to be
- *    over, and on a phone the inner box eats the swipe.
- *  - The difficulty badge is gone. Telling a learner the question
- *    is "difícil" before they read it primes them to fail, and it
- *    is information for us, not for them.
- *  - "Pregunta 3 de 20" lives in the top bar, once, instead of
- *    twice on the same screen.
+ * What the old version got right and is kept:
+ *
+ *  - No scroll area. A nested scroll inside a page that also
+ *    scrolls is the classic reading trap: the wheel moves whichever
+ *    one the pointer is over, and on a phone the inner box eats the
+ *    swipe.
+ *  - No difficulty badge. Telling a learner the question is
+ *    «difícil» before they read it primes them to fail, and it is
+ *    information for us, not for them.
+ *  - «Pregunta 3 de 20» lives in the top bar, once.
  */
 
 export function Enunciado({ item }: { item: IcfesItem }) {
-  const [abierto, setAbierto] = useState(false);
-  const textoLargo = (item.contexto?.length ?? 0) > 420;
-
   return (
-    <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-brand-bright">
+    <Tarjeta como="article">
+      <Texto estilo="rotulo" como="p" className="text-acento-texto">
         {AREA_LABELS[item.area]}
-      </p>
+      </Texto>
 
       {item.contexto ? (
         <div className="mt-4">
-          <div className="rounded-2xl bg-wash/70 p-5">
-            <p
-              className={`whitespace-pre-wrap text-[14.5px] leading-[1.75] text-slate-700 ${
-                textoLargo && !abierto ? 'line-clamp-[8]' : ''
-              }`}
-            >
-              {item.contexto}
-            </p>
-          </div>
-          {textoLargo ? (
-            <button
-              type="button"
-              onClick={() => setAbierto((v) => !v)}
-              aria-expanded={abierto}
-              className="mt-2 rounded px-1 text-[13px] font-semibold text-brand-bright hover:underline
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
-            >
-              {abierto ? 'Mostrar menos' : 'Ver todo el texto'}
-            </button>
-          ) : null}
+          <Contexto>{item.contexto}</Contexto>
         </div>
       ) : null}
 
@@ -62,9 +43,9 @@ export function Enunciado({ item }: { item: IcfesItem }) {
         </div>
       ) : null}
 
-      <h2 className="mt-6 text-[17.5px] leading-[1.55] font-semibold text-slate-900 sm:text-[19px]">
+      <Texto estilo="pregunta" como="h2" className="mt-5">
         {item.pregunta}
-      </h2>
-    </article>
+      </Texto>
+    </Tarjeta>
   );
 }
