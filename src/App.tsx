@@ -10,7 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import GenerateMixed from "./pages/Generate";
 import GenerateSpecial from "./pages/GenerateSpecial";
 import Login from "./pages/Login";
-import Landing from "./pages/Landing";
+import Landing from "./pages/landing/Landing";
 import Register from "./pages/Register";
 import TimeTrial from "./pages/TimeTrial";
 import Test from "./pages/Test";

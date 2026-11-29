@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { soloCodigo } from './leer-fuente';
@@ -37,6 +37,37 @@ const RAIZ = path.resolve(new URL('../..', import.meta.url).pathname);
    must not appear. CSS comments are `/* … *\/`, which is exactly
    what `soloCodigo` removes. */
 const css = soloCodigo(readFileSync(path.join(RAIZ, 'index.css'), 'utf-8'));
+
+/**
+ * Every stylesheet in the project, not just `index.css`.
+ *
+ * The original guard read one file, which was the only one that
+ * existed. The landing then arrived with its own `landing.css` and
+ * `sections.css`, each importing fonts — and a Google import in
+ * either would have shipped past this test exactly the way the
+ * first one did. A guard that checks one file by name stops being
+ * a guard the moment a second file appears.
+ */
+function hojas(dir: string, salida: string[] = []): string[] {
+  let entradas: string[];
+  try {
+    entradas = readdirSync(dir);
+  } catch {
+    return salida;
+  }
+  for (const e of entradas) {
+    if (e === 'node_modules') continue;
+    const completo = path.join(dir, e);
+    if (statSync(completo).isDirectory()) hojas(completo, salida);
+    else if (e.endsWith('.css')) salida.push(completo);
+  }
+  return salida;
+}
+
+const TODAS = hojas(RAIZ).map((f) => ({
+  nombre: path.relative(RAIZ, f),
+  texto: soloCodigo(readFileSync(f, 'utf-8')),
+}));
 const html = readFileSync(path.join(RAIZ, '..', 'index.html'), 'utf-8');
 const paquete = JSON.parse(readFileSync(path.join(RAIZ, '..', 'package.json'), 'utf-8')) as {
   dependencies?: Record<string, string>;
@@ -60,11 +91,25 @@ describe('las fuentes no se piden a un tercero', () => {
   it('ninguna hoja de estilos sale del origen', () => {
     /* Widened past Google on purpose: `style-src 'self'` blocks
        every external stylesheet, so the next CDN would fail the
-       same way and read as «the design is broken». */
-    const externas = [...css.matchAll(/@import\s+url\(\s*["']?(https?:[^"')]+)/g)].map(
-      (m) => m[1]!,
-    );
+       same way and read as «the design is broken».
+
+       And widened past `index.css`: the landing brought two more
+       stylesheets, each importing fonts of its own. */
+    const externas: string[] = [];
+    for (const hoja of TODAS) {
+      for (const m of hoja.texto.matchAll(/@import\s+url\(\s*["']?(https?:[^"')]+)/g)) {
+        externas.push(`${hoja.nombre}: ${m[1]}`);
+      }
+    }
     expect(externas, `estas hojas vienen de fuera y la CSP las bloquea: ${externas.join(', ')}`)
+      .toEqual([]);
+  });
+
+  it('ninguna hoja del proyecto nombra a Google Fonts', () => {
+    const culpables = TODAS.filter((h) => /fonts\.(googleapis|gstatic)\.com/.test(h.texto)).map(
+      (h) => h.nombre,
+    );
+    expect(culpables, 'la CSP del sitio bloquea estas y el visitante lee con la fuente del sistema')
       .toEqual([]);
   });
 });
@@ -76,6 +121,31 @@ describe('las fuentes que el diseño usa están instaladas', () => {
     expect(deps['@fontsource/inter'], 'falta @fontsource/inter').toBeTruthy();
     expect(deps['@fontsource/nunito'], 'falta @fontsource/nunito').toBeTruthy();
     expect(deps['@fontsource/jetbrains-mono'], 'falta @fontsource/jetbrains-mono').toBeTruthy();
+  });
+
+  it('la landing trae sus familias variables', () => {
+    /* The landing uses intermediate weights (550, 650, 900) that the
+       static Fontsource files do not carry, so it ships the variable
+       families as well. A missing one renders in a fallback and the
+       whole page looks like somebody else's. */
+    for (const paq of [
+      '@fontsource-variable/nunito',
+      '@fontsource-variable/inter',
+      '@fontsource-variable/jetbrains-mono',
+      '@fontsource/instrument-serif',
+    ]) {
+      expect(deps[paq], `falta ${paq}, que usa la landing`).toBeTruthy();
+    }
+    const landing = TODAS.find((h) => h.nombre.endsWith('landing.css'));
+    expect(landing, 'no existe pages/landing/landing.css').toBeTruthy();
+    for (const imp of [
+      '@fontsource-variable/nunito',
+      '@fontsource-variable/inter',
+      '@fontsource-variable/jetbrains-mono',
+      '@fontsource/instrument-serif/400-italic.css',
+    ]) {
+      expect(landing!.texto, `landing.css no importa ${imp}`).toContain(imp);
+    }
   });
 
   it('se importan los pesos que el sistema nombra', () => {
