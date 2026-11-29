@@ -76,6 +76,26 @@ describe('dónde no hay navegación', () => {
   });
 });
 
+describe('una tarea dentro de una ruta que sí navega', () => {
+  const leerArchivo = (p: string) =>
+    readFileSync(path.join(RAIZ, p), 'utf-8');
+
+  it('el marco puede ocultar la navegación por estado', () => {
+    /* `hayNavegacion` decides by route, which covers the screens
+       that ARE a route. A review session is reached by state: the
+       same `/repaso` URL shows a chooser and then one question at a
+       time. A browser caught the bar sitting under an answering
+       screen, which is an invitation to abandon it halfway. */
+    const marco = leerArchivo('shared/ui/organismos/Marco.tsx');
+    expect(marco).toMatch(/enTarea/);
+    expect(marco).toMatch(/hayNavegacion\(pathname\) && !enTarea/);
+  });
+
+  it('el repaso en curso la pide', () => {
+    expect(leerArchivo('pages/Repaso.tsx')).toMatch(/<Layout enTarea>/);
+  });
+});
+
 describe('una sola lista de destinos', () => {
   const leer = (p: string) => readFileSync(path.join(RAIZ, p), 'utf-8');
 

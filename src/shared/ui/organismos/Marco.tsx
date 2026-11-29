@@ -35,22 +35,34 @@ export function Marco({
   children,
   ancho = false,
   pieDelRiel,
+  enTarea = false,
 }: {
   children: ReactNode;
   /** For a page that is a grid, not a column: a dashboard, results. */
   ancho?: boolean;
   /** The level/streak panel at the bottom of the rail. */
   pieDelRiel?: ReactNode;
+  /**
+   * Hides the navigation for a task that lives inside a route that
+   * normally has it — a review session, for instance.
+   *
+   * `hayNavegacion` decides by route, which covers the screens that
+   * ARE a route. A review is reached by state: the same `/repaso`
+   * URL shows a chooser and then one question at a time. Without
+   * this the bar sits under an answering screen, which is an
+   * invitation to abandon it halfway.
+   */
+  enTarea?: boolean;
 }) {
   const { pathname } = useLocation();
-  const conNavegacion = hayNavegacion(pathname);
+  const conNavegacion = hayNavegacion(pathname) && !enTarea;
 
   return (
     /* `lg:pl-[248px]` is the rail's width, and the two have to stay
        equal: the rail is `fixed`, so nothing reserves that space
        automatically. A test pins the pair. */
-    <div className="min-h-screen bg-fondo lg:pl-[248px]">
-      <RielLateral pie={pieDelRiel} />
+    <div className={`min-h-screen bg-fondo ${conNavegacion ? 'lg:pl-[248px]' : ''}`}>
+      {conNavegacion ? <RielLateral pie={pieDelRiel} /> : null}
 
       <div className="flex min-h-screen flex-col">
         <main
@@ -90,7 +102,7 @@ export function Marco({
         </main>
       </div>
 
-      <BarraInferior />
+      {conNavegacion ? <BarraInferior /> : null}
     </div>
   );
 }

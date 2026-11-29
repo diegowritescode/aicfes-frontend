@@ -40,7 +40,7 @@ export const DESTINOS: readonly Destino[] = [
     tambien: ['/generacion-libre', '/generacion-mixta'],
   },
   { ruta: '/contrarreloj', icono: 'mando', nombre: 'Jugar' },
-  { ruta: '/results', icono: 'reloj', nombre: 'Repaso' },
+  { ruta: '/repaso', icono: 'reloj', nombre: 'Repaso', tambien: ['/results'] },
   { ruta: '/simulacro', icono: 'yo', nombre: 'Simulacro' },
 ];
 

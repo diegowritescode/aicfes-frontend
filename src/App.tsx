@@ -20,6 +20,7 @@ import SimulacroInicio from "./pages/SimulacroInicio";
 import Simulacro from "./pages/Simulacro";
 import SimulacroResultados from "./pages/SimulacroResultados";
 import NotFound from "./pages/NotFound";
+import Repaso from "./pages/Repaso";
 
 const queryClient = new QueryClient();
 
@@ -122,6 +123,14 @@ const App = () => (
                 element={
                   <ProtectedRoute>
                     <SimulacroResultados />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/repaso"
+                element={
+                  <ProtectedRoute>
+                    <Repaso />
                   </ProtectedRoute>
                 }
               />

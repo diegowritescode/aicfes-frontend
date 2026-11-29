@@ -1,3 +1,9 @@
+import type { z } from 'zod';
+import type {
+  area as areaSchema,
+  dificultad as dificultadSchema,
+  letra as letraSchema,
+} from '@/shared/model/icfes';
 // AICFES Item data model
 export interface IcfesItem {
   area: Area;
@@ -25,9 +31,14 @@ export interface IcfesItem {
   id?: string;
 }
 
-export type Area = 'MAT' | 'LC' | 'CN' | 'SOC' | 'ING';
-export type Dificultad = 'facil' | 'media' | 'alta';
-export type AnswerKey = 'A' | 'B' | 'C' | 'D';
+/* Derived from the schemas rather than written twice.
+   `shared/model/icfes.ts` holds the Zod versions, which is what the
+   new client validates responses against; these aliases keep the 12
+   files that already import from here working. Two declarations of
+   «what is an area» is exactly the drift this redesign is about. */
+export type Area = z.infer<typeof areaSchema>;
+export type Dificultad = z.infer<typeof dificultadSchema>;
+export type AnswerKey = z.infer<typeof letraSchema>;
 
 export interface GenerateRequest {
   area: Area;

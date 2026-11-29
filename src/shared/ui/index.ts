@@ -21,6 +21,7 @@ export { Texto } from './atomos/Texto';
 export { Cifra } from './moleculas/Cifra';
 export { Contexto } from './moleculas/Contexto';
 export { Encabezado } from './moleculas/Encabezado';
+export { Esqueleto, EsqueletoLista } from './moleculas/Esqueleto';
 export { Explicacion } from './moleculas/Explicacion';
 export { FilaEnlace } from './moleculas/FilaEnlace';
 export { Opcion, type EstadoOpcion } from './moleculas/Opcion';

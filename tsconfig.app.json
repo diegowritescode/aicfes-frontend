@@ -15,7 +15,18 @@
     "jsx": "react-jsx",
 
     /* Linting */
+    /* `strict` stays off — that is what the project was
+       generated with and turning it on is a separate job. But
+       `strictNullChecks` is on, because without it TypeScript
+       cannot narrow a discriminated union, and the new HTTP
+       client's `Resultado<T>` exists precisely to FORCE a caller
+       to handle the failure. Without narrowing that union is
+       decoration.
+
+       The cost was measured, not assumed: two errors in one file,
+       both from narrowing rather than from a real bug. */
     "strict": false,
+    "strictNullChecks": true,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noImplicitAny": false,

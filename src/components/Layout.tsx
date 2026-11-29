@@ -134,7 +134,16 @@ function SalirDeLaSesion() {
   );
 }
 
-export function Layout({ children, ancho }: { children: ReactNode; ancho?: boolean }) {
+export function Layout({
+  children,
+  ancho,
+  enTarea,
+}: {
+  children: ReactNode;
+  ancho?: boolean;
+  /** One task, no navigation. A review session, for instance. */
+  enTarea?: boolean;
+}) {
   const { pathname } = useLocation();
   /* Pages that are a grid rather than a column. Listed here instead
      of passed by each page so the migration can move them one at a
@@ -142,7 +151,7 @@ export function Layout({ children, ancho }: { children: ReactNode; ancho?: boole
   const anchoPorRuta = ['/dashboard', '/results'].includes(pathname);
 
   return (
-    <Marco ancho={ancho ?? anchoPorRuta} pieDelRiel={<PanelDeNivel />}>
+    <Marco ancho={ancho ?? anchoPorRuta} enTarea={enTarea} pieDelRiel={<PanelDeNivel />}>
       {children}
     </Marco>
   );

@@ -224,19 +224,17 @@ export default function Dashboard() {
   return (
     <Layout>
       <div className="mx-auto max-w-6xl px-5 py-8">
-        {/* It was passed `error={...}` against a component that takes
-            `message`, so a failed dashboard load drew an empty box.
-            Nothing caught it: the typecheck command in use was
-            resolving no files at all. */}
-        {error ? (
-          <div className="mb-6">
-            <ErrorAlert
-              title="No pudimos cargar tu progreso"
-              message={error.message}
-              code={error.code}
-            />
-          </div>
-        ) : null}
+        {/* No error block here.
+
+            There was one, and it could never run: `if (error ||
+            !data)` above already returns, so by this line `error`
+            is `null` — TypeScript says `never` once narrowing is
+            on. It carried a comment about an earlier bug in the
+            same spot, where it was passed `error={...}` against a
+            component that takes `message` and drew an empty box.
+            The first fix repaired markup that nothing reaches.
+
+            Turning on `strictNullChecks` is what found it. */}
 
         <PageHeader
           titulo={sinDatos ? 'Empecemos' : 'Tu progreso'}
