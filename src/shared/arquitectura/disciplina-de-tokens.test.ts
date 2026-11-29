@@ -74,12 +74,53 @@ describe('la disciplina de los tokens', () => {
   });
 
   it('ninguna página escribe un hex', () => {
-    /* Pages compose; they do not define colour. */
+    /* Pages compose; they do not define colour.
+.
+       `pages/landing/scene` is the one exception, and it is scenery, not
+       interface: a wooden desk, an afternoon sky, a ceramic pot, the shade
+       under a lamp. The design system names roles — fondo, acento, ganado —
+       and no role names a plant. Those files are checked by the test below
+       instead, which is stricter than this one in the way that matters: it
+       fails if a SYSTEM colour is written out there by hand, which is the
+       actual defect this guard exists to catch. It caught thirteen of them
+       when the landing landed. */
     const malos: string[] = [];
     for (const archivo of archivos(path.join(RAIZ, 'pages'))) {
-      const texto = readFileSync(archivo, 'utf-8');
+      if (archivo.includes(`${path.sep}landing${path.sep}scene${path.sep}`)) continue;
+      /* Comments stripped, like every other guard here. A comment that says
+         «MAT is #4f6ef0, not the #3d6fd6 that was here» is the record of the
+         fix, and flagging it would push the next person to delete the
+         explanation instead of the colour. */
+      const texto = soloCodigo(readFileSync(archivo, 'utf-8'));
       for (const m of texto.matchAll(/#[0-9a-fA-F]{6}\b/g)) {
         malos.push(`${relativo(archivo)}: ${m[0]}`);
+      }
+    }
+    expect(malos).toEqual([]);
+  });
+
+  it('la escenografía del 3D no reescribe un color del sistema', () => {
+    /* The scene may invent a colour for a thing the system does not name.
+       It may NOT write out a colour the system already owns: that is a
+       second source of truth, and moving a token would leave the 3D on the
+       old value with nothing failing. Thirteen were found this way —
+       `#6a57e0`, `#258055`, `#fdf3e5` and friends — all now read from
+       `tokens.ts` through `scene/palette.ts`. */
+    const delSistema = new Map<string, string>();
+    for (const [rol, valor] of Object.entries(colorTokens)) {
+      delSistema.set(String(valor).toLowerCase(), rol);
+    }
+    const malos: string[] = [];
+    for (const archivo of archivos(path.join(RAIZ, 'pages', 'landing', 'scene'))) {
+      /* `palette.ts` is where the scenery is DEFINED, and the one file that
+         reads the tokens. Its own `blanco: "#ffffff"` is white light on a
+         material, which equals the token `sobreGanado` by arithmetic and not
+         by meaning. Every other file in the folder reads from here, so
+         checking them is what catches a colour slipping back in. */
+      if (path.basename(archivo) === 'palette.ts') continue;
+      for (const m of soloCodigo(readFileSync(archivo, 'utf-8')).matchAll(/#[0-9a-fA-F]{6}\b/g)) {
+        const rol = delSistema.get(m[0].toLowerCase());
+        if (rol) malos.push(`${relativo(archivo)}: ${m[0]} es el token «${rol}»`);
       }
     }
     expect(malos).toEqual([]);

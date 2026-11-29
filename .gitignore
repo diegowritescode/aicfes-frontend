@@ -32,3 +32,8 @@ dist-ssr
 
 # Capturas de herramientas/medir-pantallas.mjs. Se regeneran.
 .medidas/
+
+# The prototype the landing came from. Its code now lives in src/pages/landing
+# and its brand files in brand/; the folder itself is scratch (it carries its
+# own node_modules and a second copy of the page).
+landing-demo/
