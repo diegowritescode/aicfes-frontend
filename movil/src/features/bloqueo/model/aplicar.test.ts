@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decidirAplicar } from './aplicar';
+import { debeRestaurarTiempo, decidirAplicar } from './aplicar';
 
 /**
  * «Volver a bloquear» must never unblock.
@@ -62,5 +62,20 @@ describe('qué hace aplicar antes de tocar el sistema', () => {
     for (const d of conApps) {
       expect(d.tipo).not.toBe('soltar');
     }
+  });
+});
+
+describe('cuándo se devuelve el tiempo ganado', () => {
+  it('el botón de volver a bloquear nunca lo devuelve', () => {
+    /* The bug, as one assertion. Restoring here undoes the very
+       block the learner just asked for, because the saved balance
+       outlives the minutes it bought. */
+    expect(debeRestaurarTiempo('boton')).toBe(false);
+  });
+
+  it('el selector sí, porque su bloqueo fue un efecto secundario', () => {
+    /* `blockSelection` cancels active unlocks. Ticking one more app
+       must not silently take away time already earned. */
+    expect(debeRestaurarTiempo('selector')).toBe(true);
   });
 });

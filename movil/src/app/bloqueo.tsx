@@ -52,7 +52,7 @@ export default function RutaBloqueo() {
             "what is selected is blocked" explains itself, while a
             separate button leaves a state where something is picked
             and nothing is blocked. */}
-        <SelectorDeApps alCambiar={() => void bloqueo.aplicar()} />
+        <SelectorDeApps alCambiar={() => void bloqueo.aplicar(true)} />
       </SafeAreaView>
     );
   }

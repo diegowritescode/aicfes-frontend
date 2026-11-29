@@ -45,3 +45,25 @@ export function decidirAplicar(
 
   return { tipo: 'bloquear', cuantas };
 }
+
+/**
+ * Whether a block should hand back the time already earned.
+ *
+ * Only when the block was a side effect of something else. Ticking an
+ * app in the picker calls `blockSelection`, which cancels every active
+ * unlock — so the grants are reissued to repair what the tick
+ * destroyed.
+ *
+ * Never when the learner asked for the shield. «Volver a bloquear»
+ * running this is what made that button useless: the stored balance
+ * outlives the minutes it bought, because nothing deletes it when the
+ * time runs out — only midnight does. After spending fifteen minutes
+ * on Instagram the record still said fifteen, so the block went up and
+ * the restore took it straight back down, one app at a time.
+ *
+ * Reported from a real phone, with every permission granted: «sigue
+ * sin bloquear nada ese botón».
+ */
+export function debeRestaurarTiempo(origen: 'selector' | 'boton'): boolean {
+  return origen === 'selector';
+}

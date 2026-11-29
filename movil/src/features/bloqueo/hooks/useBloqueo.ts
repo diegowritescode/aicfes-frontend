@@ -236,7 +236,7 @@ export function useBloqueo() {
    * separate Block button leaves a state where something is picked
    * and nothing is blocked, and no label makes that clear.
    */
-  const aplicar = useCallback(async () => {
+  const aplicar = useCallback(async (restaurarTiempoGanado = false) => {
     setFallo(null);
 
     const meta = await nativo.cuantasApps(SELECCION);
@@ -297,17 +297,29 @@ export function useBloqueo() {
       return;
     }
 
-    /* `blockSelection` cancels every active unlock — the module says
-       so, and it means ticking one more app in the picker silently
-       took away time already earned. The grants are reissued for
-       what is still on the clock today.
-       
-       Not a loophole: the budget is what was granted, and reissuing
-       it restores what the tick destroyed rather than adding to it.
-       Whatever was already spent is lost, which is the honest cost
-       of a platform that cannot report consumption. */
-    const vivos = await leerSaldos();
-    if (vivos.length > 0) {
+    /* Only when the block was NOT what the learner asked for.
+
+       `blockSelection` cancels every active unlock, so ticking one
+       more app in the picker silently took away time already earned.
+       Reissuing the grants repairs that.
+
+       But «Volver a bloquear» is the opposite intention, and running
+       this there is what made that button useless: the saved balance
+       outlives the minutes it bought — nothing deletes it when the
+       time runs out, only midnight does — so after spending fifteen
+       minutes on Instagram, the record said fifteen still. The block
+       went up and this immediately took it back down, one app at a
+       time. `isBlocked()` then answered false, truthfully, and the
+       screen blamed the permissions.
+
+       Reported from a real phone: «sigue sin bloquear nada ese
+       botón», with every permission granted.
+
+       So the restore belongs to the picker, which is the only caller
+       whose block was a side effect. A learner who asks for the
+       shield gets the shield. */
+    if (restaurarTiempoGanado) {
+      const vivos = await leerSaldos();
       for (const saldo of vivos) {
         await nativo.desbloqueoTemporal(saldo.segundos, {
           handle: saldo.handle,
