@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
 @tailwind base;
 @tailwind components;
@@ -8,164 +8,144 @@
 /* AICFES Design System - Academic, Professional, Trustworthy */
 
 @layer base {
+  /* ----------------------------------------------------------------
+     The design tokens, as CSS variables.
+
+     Generated from `src/shared/ui/tokens.ts`, which copies the
+     validated design system the app ships. Do not edit a value here:
+     change the token and regenerate, or the two drift and
+     `tokens.test.ts` fails.
+
+     Named by role, never by hue, for the same reason the token file
+     is: `--acento` can stop being purple without a sweep through the
+     codebase.
+
+     The card separates from the background by being whiter, not by a
+     border. That difference is the whole elevation system, which is
+     why `--fondo` is tinted and `--capa` is pure white.
+     ---------------------------------------------------------------- */
   :root {
+    --fondo: 250 50% 97.6%;  /* #f7f6fc */
+    --capa: 0 0% 100%;  /* #ffffff */
+    --capa-alta: 248 40% 96.1%;  /* #f2f1f9 */
+    --linea: 246 31% 93.7%;  /* #ebeaf4 */
+    --borde-control: 246 9% 58%;  /* #8c8a9e */
+    --texto: 240 16% 12.2%;  /* #1a1a24 */
+    --texto-apagado: 249 6% 43.9%;  /* #6b6977 */
+    --acento: 248 69% 61%;  /* #6a57e0 */
+    --sobre-acento: 0 0% 100%;  /* #ffffff */
+    --acento-texto: 248 62% 55.7%;  /* #5b48d4 */
+    --acento-suave: 251 81% 95.9%;  /* #efecfd */
+    --ganado: 152 55% 32.4%;  /* #258055 */
+    --sobre-ganado: 0 0% 100%;  /* #ffffff */
+    --ganado-suave: 146 44% 93.7%;  /* #e8f6ee */
+    --fallo: 33 73% 40.8%;  /* #b4701c */
+    --fallo-suave: 35 86% 94.5%;  /* #fdf3e5 */
+    --alerta: 349 54% 49.6%;  /* #c33a52 */
+    --alerta-suave: 349 81% 95.9%;  /* #fdecef */
+    --foco: 248 69% 61%;  /* #6a57e0 */
+
     /* --------------------------------------------------------------
-       AICFES brand.
+       What shadcn's primitives read.
 
-       A light palette: a pale blue wash that lifts to white, with one
-       confident blue carrying every action. Lighter than the ICFES
-       institutional blue so the page reads as a product rather than a
-       form, but close enough in hue to stay recognisable.
-
-       The accents stay for the interface — progress, warnings, a
-       right answer — but the marketing page is blue and white.
+       Every one of these is an alias onto a token above — none holds
+       a colour of its own. That is what makes the 49 components in
+       `components/ui` inherit the design system instead of competing
+       with it: a Dialog gets `--capa` because `--popover` IS `--capa`.
        -------------------------------------------------------------- */
+    --background: var(--fondo);
+    --foreground: var(--texto);
 
-    --ink: 222 47% 11%;
-    --ink-soft: 217 19% 35%;
+    --card: var(--capa);
+    --card-foreground: var(--texto);
 
-    /* The institutional blue, kept for the mark. */
-    --brand: 207 100% 26%;
-    --brand-foreground: 0 0% 100%;
-    /* What buttons and links actually use. */
-    --brand-bright: 217 91% 55%;
-    --brand-soft: 213 97% 87%;
-    /* The hero wash. */
-    --wash: 212 100% 95%;
+    --popover: var(--capa);
+    --popover-foreground: var(--texto);
 
-    /* Kept: the interface still needs to tell these apart. */
-    --violeta: 252 100% 65%;
-    --magenta: 336 100% 62%;
-    --cyan: 199 95% 55%;
-    --lime: 142 71% 45%;
-    --amber: 39 100% 56%;
-    --accent-cyan: 199 95% 55%;
-    --accent-cyan-light: 199 90% 70%;
+    --primary: var(--acento);
+    --primary-foreground: var(--sobre-acento);
 
-    --background: 0 0% 100%;
-    --foreground: 207 45% 12%;
+    --secondary: var(--capa-alta);
+    --secondary-foreground: var(--texto);
 
-    --card: 0 0% 100%;
-    --card-foreground: 207 45% 12%;
+    --muted: var(--capa-alta);
+    --muted-foreground: var(--texto-apagado);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 207 45% 12%;
+    --accent: var(--acento-suave);
+    --accent-foreground: var(--acento-texto);
 
-    --primary: 217 91% 55%;
-    --primary-foreground: 0 0% 100%;
+    /* A right answer. Never a button that moves forward. */
+    --success: var(--ganado);
+    --success-foreground: var(--sobre-ganado);
 
-    --secondary: 207 30% 95%;
-    --secondary-foreground: 207 45% 12%;
+    /* A wrong answer is amber, not red: failing here is the data
+       that feeds the weakness profile, not an offence. */
+    --warning: var(--fallo);
+    --warning-foreground: var(--capa);
 
-    --muted: 207 25% 95%;
+    /* Only what can actually be lost. Never a learner's mistake. */
+    --destructive: var(--alerta);
+    --destructive-foreground: var(--capa);
 
-    --muted-foreground: 220 9% 46%;
+    --border: var(--linea);
+    --input: var(--borde-control);
+    --ring: var(--foco);
 
-    --accent: 220 14% 96%;
-    --accent-foreground: 222 47% 11%;
+    /* 20px — `radio.tarjeta`. */
+    --radius: 1.25rem;
 
-    /* Success: For correct answers */
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
+    --sidebar-background: var(--capa);
+    --sidebar-foreground: var(--texto);
+    --sidebar-primary: var(--acento);
+    --sidebar-primary-foreground: var(--sobre-acento);
+    --sidebar-accent: var(--acento-suave);
+    --sidebar-accent-foreground: var(--acento-texto);
+    --sidebar-border: var(--linea);
+    --sidebar-ring: var(--foco);
 
-    /* Destructive: For incorrect answers */
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    /* --------------------------------------------------------------
+       Charts.
 
-    /* Warning */
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+       The accent, then the two outcome colours, then the two
+       surfaces that still read as distinct. A chart may not invent a
+       sixth colour: if it needs one, the design system is missing a
+       role.
+       -------------------------------------------------------------- */
+    --chart-1: var(--acento);
+    --chart-2: var(--ganado);
+    --chart-3: var(--fallo);
+    --chart-4: var(--acento-texto);
+    --chart-5: var(--borde-control);
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 226 71% 40%;
-
-    --radius: 0.625rem;
-
-    /* Sidebar */
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 226 71% 40%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 220 14% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 226 71% 40%;
-
-    /* Charts - Academic colors */
-    --chart-1: 226 71% 40%;
-    --chart-2: 199 89% 48%;
-    --chart-3: 142 71% 45%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 0 72% 51%;
-
-    /* Typography */
+    /* --------------------------------------------------------------
+       Typography. `Nunito` for the mark, `Inter` for everything
+       else — `tipo` in the token file.
+       -------------------------------------------------------------- */
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+    --font-marca: 'Nunito', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
-    --shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.1);
+    /* --------------------------------------------------------------
+       Elevation.
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(226 71% 40%), hsl(226 71% 50%));
-    --gradient-hero: linear-gradient(135deg, hsl(226 71% 40%), hsl(199 89% 48%));
+       Tinted with the accent's hue rather than black: a neutral grey
+       shadow on a tinted background reads as dirt. Kept shallow
+       because the card already separates by being whiter.
+       -------------------------------------------------------------- */
+    --shadow-sm: 0 1px 2px 0 hsl(248 30% 40% / 0.06);
+    --shadow: 0 1px 3px 0 hsl(248 30% 40% / 0.08), 0 1px 2px -1px hsl(248 30% 40% / 0.06);
+    --shadow-md: 0 4px 10px -2px hsl(248 30% 40% / 0.08), 0 2px 4px -2px hsl(248 30% 40% / 0.06);
+    --shadow-lg: 0 10px 24px -6px hsl(248 30% 40% / 0.10), 0 4px 8px -4px hsl(248 30% 40% / 0.06);
+    --shadow-xl: 0 20px 40px -10px hsl(248 30% 40% / 0.12), 0 8px 12px -6px hsl(248 30% 40% / 0.07);
   }
 
-  .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
+  /* No dark mode, on purpose.
 
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 199 89% 48%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 40% 98%;
-
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 210 40% 98%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 199 89% 48%;
-
-    --sidebar-background: 222 47% 11%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 199 89% 48%;
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 199 89% 48%;
-
-    --chart-1: 199 89% 48%;
-    --chart-2: 226 71% 60%;
-    --chart-3: 142 71% 45%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 0 72% 51%;
-  }
+     The app fixes `userInterfaceStyle: "light"` and the redesign plan
+     lists dark mode as out of scope for v1. A `.dark` block used to
+     live here with a full second palette that nothing ever set — 50
+     lines of colours no user could reach. Half a theme is worse than
+     none: it is a place for drift to hide. */
 }
 
 @layer base {
