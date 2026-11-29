@@ -130,12 +130,21 @@ for (const [ancho, nombre] of ANCHOS) {
           'button,a[href],input,textarea,select,[role="switch"],[role="radio"],[role="button"]',
         ),
       ]
-        .map((e) => ({
-          caja: e.getBoundingClientRect(),
-          nombre: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 36),
-        }))
-        /* Zero-sized means hidden, not small. `sr-only` inputs are
-           deliberately invisible and their label is the target. */
+        .map((e) => {
+          /* An `sr-only` input inside a label is not the target —
+             the label is, and clicking the label activates the
+             input. Measuring the input reports 1×1 for a 58px tile
+             and buries the real findings in noise. Measured once in
+             a browser against the avatar picker, which is 33 of
+             them. */
+          const etiqueta = e.closest('label');
+          const medido = etiqueta ?? e;
+          return {
+            caja: medido.getBoundingClientRect(),
+            nombre: (e.getAttribute('aria-label') || medido.textContent || '').trim().slice(0, 36),
+          };
+        })
+        /* Zero-sized means hidden, not small. */
         .filter((x) => x.caja.width > 0 && x.caja.height > 0 && x.caja.height < 44)
         .map((x) => `${x.nombre || '(sin texto)'} ${Math.round(x.caja.width)}x${Math.round(x.caja.height)}`),
     }));

@@ -104,6 +104,13 @@ export function PerfilPropio() {
             Así te ven los demás
           </Texto>
         )}
+        {/* The door to the avatar picker. It belongs under the
+            preview and nowhere else: this card is the only place
+            in the app that shows the avatar at the size the
+            picker previews it. */}
+        <Boton a="/avatar" ancho={false} variante="plano">
+          Cambiar mi avatar
+        </Boton>
       </Tarjeta>
 
       <div className="flex flex-col gap-6">

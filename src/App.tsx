@@ -31,6 +31,7 @@ import Jugar from "./pages/Jugar";
 import Amigos from "./pages/Amigos";
 import Privacidad from "./pages/Privacidad";
 import Bloqueados from "./pages/Bloqueados";
+import Avatar from "./pages/Avatar";
 
 const queryClient = new QueryClient();
 
@@ -221,6 +222,14 @@ const App = () => (
                 element={
                   <ProtectedRoute>
                     <Bloqueados />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/avatar"
+                element={
+                  <ProtectedRoute>
+                    <Avatar />
                   </ProtectedRoute>
                 }
               />

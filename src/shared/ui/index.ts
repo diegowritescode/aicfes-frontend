@@ -20,7 +20,13 @@ export { Interruptor } from './atomos/Interruptor';
 export { Insignia, type EstadoInsignia } from './atomos/Insignia';
 export { Texto } from './atomos/Texto';
 export { colorDe, inicialesDe, ranuraDe } from './atomos/color-de-avatar';
-export { FIGURAS, esFigura, type Figura } from './atomos/figuras-de-avatar';
+export {
+  FIGURAS,
+  NOMBRE_DE_FIGURA,
+  ORDEN_DE_FIGURAS,
+  esFigura,
+  type Figura,
+} from './atomos/figuras-de-avatar';
 
 export { Aviso } from './moleculas/Aviso';
 export { Cifra } from './moleculas/Cifra';
