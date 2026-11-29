@@ -1,14 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import { Boton, Cifra, Tarjeta, Texto } from '@/shared/ui';
-import { nativo } from '../api/nativo';
+import { Boton, Tarjeta, Texto } from '@/shared/ui';
 import { useBloqueo } from '../hooks/useBloqueo';
-import {
-  resumenDeSaldos,
-  saldosVigentes,
-  textoDeSaldos,
-  type AppConSaldo,
-} from '../model/saldos';
+import { textoDeSaldos, type AppConSaldo } from '../model/saldos';
 
 /**
  * The earned time, when there is any.
@@ -18,17 +12,21 @@ import {
  * answering for a second app had replaced the first app's budget
  * rather than adding to it.
  *
- * Now each app has its own grant, and the module cannot report what
- * is left on a targeted one: it says so, and it is why this shows
- * what was granted rather than counting down. "Hasta 15 min" is what
- * can honestly be said; a ticking number would be invented.
+ * Then each app got its own grant, and this showed what was granted
+ * rather than counting down, because the module cannot report what is
+ * left on a targeted one.
  *
- * What it must not do is keep saying fifteen after the fifteen are
- * gone. That shipped, and was reported from a real phone: time
- * earned, spent on Instagram, Instagram shielded again, and this card
- * still offering the minutes. The shield coming back is the evidence
- * — see `saldosVigentes`. So this does not count down, but it does
- * stop.
+ * Two sessions on a real phone killed that figure for good. It said
+ * 15 after the fifteen were spent and Instagram was shielded again.
+ * An attempt to gate it on `isBlocked()` then hid Facebook's live
+ * time too, because that call is "whether ANYTHING is shielded" — the
+ * whole block, not one app.
+ *
+ * So the minutes are gone, by decision. Nothing available here knows
+ * how much is left in any app, and a figure that only ever repeats
+ * itself is worse than none: it invites the arithmetic it cannot
+ * support. The card now says which apps have time and admits it
+ * cannot say how much.
  *
  * This is also the validated design's «Tienes tiempo» card, and there
  * is one of them rather than two. That card's subject is this
@@ -46,19 +44,7 @@ export function AvisoDeTiempo({ alGanarMas }: { alGanarMas?: () => void }) {
 
     const leer = async () => {
       const s = await bloqueo.leerSaldos();
-
-      /* The shield settles it. `leerSaldos` can only report what was
-         granted — a spent grant and a fresh one are the same bytes on
-         disk — so a shield that is back up is the one piece of
-         evidence that the time is gone. Asked here rather than
-         trusted from state, because the learner has just come back
-         from the blocked app and the state is from before they left.
-
-         A failed call leaves the balances alone: unknown is not the
-         same as none, and hiding the card on a native hiccup would
-         erase time the learner really has. */
-      const escudo = await nativo.estaBloqueado();
-      if (vivo) setSaldos(escudo.ok ? saldosVigentes(s, escudo.valor) : s);
+      if (vivo) setSaldos(s);
     };
 
     void leer();
@@ -81,26 +67,18 @@ export function AvisoDeTiempo({ alGanarMas }: { alGanarMas?: () => void }) {
   const texto = textoDeSaldos(saldos);
   if (!texto) return null;
 
-  const { conTiempo, minutosMaximos } = resumenDeSaldos(saldos);
-
-  /* The unit carries the honesty the figure cannot. One app can be
-     named outright; several share no single number, so the unit says
-     the minutes are the largest of them rather than a total — which
-     is the exact claim the per-app balances were built to stop. */
-  const unidad =
-    conTiempo === 1
-      ? minutosMaximos === 1
-        ? 'min que te queda'
-        : 'min que te quedan'
-      : `min en una de ${conTiempo} apps`;
-
   return (
     <Tarjeta variante="acento" className="gap-3">
-      <Texto estilo="rotulo">Tienes tiempo</Texto>
-      <Cifra valor={minutosMaximos} unidad={unidad} tono="acento" />
+      {/* No figure. There was one, and it never moved: it read 15
+          while seven of the fifteen had already gone, because nothing
+          updates it and the module cannot be asked. A number that
+          only ever repeats itself teaches the learner the app lies,
+          where this sentence just says less. */}
+      <Texto estilo="rotulo">{texto}</Texto>
       <Texto estilo="apoyo">
-        Cada app tiene el suyo y solo corre cuando estás adentro. A medianoche se
-        van.
+        Cada app tiene su propio tiempo y solo corre cuando estás adentro. No
+        sabemos cuánto te queda en cada una: lo sabrás cuando vuelva el bloqueo.
+        A medianoche se van.
       </Texto>
       {/* Only when the screen said where more time comes from. A
           caller that cannot offer the toll — or is the toll — gets the

@@ -66,51 +66,57 @@ export function resumenDeSaldos(saldos: readonly AppConSaldo[]): {
   };
 }
 
-/** What to show, in the learner's words. */
+/**
+ * What to show, in the learner's words — with no number of minutes.
+ *
+ * The minutes came out, by decision, after a session on a real phone
+ * made the problem plain: the figure never moved. It said 15 when
+ * fifteen were granted and 15 after seven had been spent watching
+ * reels, because nothing updates it and nothing can. A targeted grant
+ * is invisible to `getRemainingUnlockSeconds` — the module says so —
+ * so the only honest readings available are «some» and «none».
+ *
+ * A number that cannot go down is worse than no number: it invites
+ * exactly the arithmetic it cannot support, and the learner who
+ * checks it twice learns the app is lying rather than that it does
+ * not know.
+ *
+ * So this says which apps are open and leaves the clock out. If the
+ * minutes ever come back it will be because the module grew a
+ * per-target remaining call, not because this guessed better.
+ */
 export function textoDeSaldos(saldos: readonly AppConSaldo[]): string | null {
-  const { conTiempo, minutosMaximos } = resumenDeSaldos(saldos);
+  const { conTiempo } = resumenDeSaldos(saldos);
   if (conTiempo === 0) return null;
 
-  if (conTiempo === 1) {
-    return `Te ${minutosMaximos === 1 ? 'queda' : 'quedan'} ${minutosMaximos} ${
-      minutosMaximos === 1 ? 'minuto' : 'minutos'
-    }`;
-  }
-
-  /* Named as "hasta", because the apps do not share the number —
-     each has its own, and this is the biggest. */
-  return `Tienes tiempo en ${conTiempo} apps, hasta ${minutosMaximos} min en una`;
+  if (conTiempo === 1) return 'Tienes tiempo en 1 app';
+  return `Tienes tiempo en ${conTiempo} apps`;
 }
 
 /**
- * Balances that survive the shield being up again.
+ * Why there is no `saldosVigentes` any more.
  *
- * The bug this exists for, reported from a real phone: fifteen
- * minutes earned, spent on Instagram, Instagram shielded again — and
- * the home screen still said «15 min que te quedan».
+ * There was one, for a day. It took `isBlocked()` and returned no
+ * balances while the shield was up, to stop the card offering minutes
+ * that had already been spent.
  *
- * `leerSaldos` reads what was GRANTED, off disk. The module cannot be
- * asked what is LEFT: a targeted grant is invisible to
- * `getRemainingUnlockSeconds`, which its own documentation states. So
- * a spent grant looks identical to a fresh one, and the card repeats
- * the number it was told at the start of the day.
+ * It was wrong, and a second session on a real phone showed how:
+ * `isBlocked()` is "whether ANYTHING is currently shielded" — the
+ * whole block, not one app. With Instagram shielded again and
+ * Facebook still inside its own grant, it returns true, and that
+ * function then hid Facebook's time as well. The fix traded a number
+ * that lied for a card that vanished while time was still running.
  *
- * There is one honest signal, though, and it is the one the learner
- * already saw: the shield came back. `relock`, `blockSelection` and
- * the budget running out all end a targeted grant and restore the
- * shield — so a shield that is up means no grant is running. Not
- * «maybe less than fifteen»: none.
+ * The real lesson is narrower than the bug: the module exposes no
+ * per-app remaining time and no per-app blocked flag, so NOTHING here
+ * can say how much is left or which app still has some. Only
+ * `drainShieldInteractions()` carries a per-app signal, and it is
+ * read-and-clear with one owner already — `useLlegadaDelEscudo`, which
+ * needs it to route to the toll. A second reader would steal those
+ * presses.
  *
- * This does not count down, and must not pretend to. It answers the
- * only question the evidence settles — is any time running at all —
- * and that is exactly the question the card got wrong.
+ * So the card dropped the minutes instead (see `textoDeSaldos`), and
+ * the question this function answered stopped being asked. Anyone
+ * tempted to bring it back: `isBlocked()` is global. That is the
+ * whole trap.
  */
-export function saldosVigentes(
-  saldos: readonly AppConSaldo[],
-  escudoPuesto: boolean,
-): readonly AppConSaldo[] {
-  /* The shield being up outranks anything on disk: the disk records
-     an intention, the shield is the current state of the phone. */
-  if (escudoPuesto) return [];
-  return saldos;
-}
