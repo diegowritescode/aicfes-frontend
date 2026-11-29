@@ -40,12 +40,12 @@ export function TarjetaErrorDelDia() {
 
   if (pregunta.resueltoHoy) {
     return (
-      <section className="rounded-2xl border border-lime/40 bg-lime/10 p-5">
-        <p className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
-          <Check aria-hidden className="h-4 w-4 text-slate-700" strokeWidth={3} />
+      <section className="rounded-medio border border-ganado bg-ganado-suave p-5">
+        <p className="flex items-center gap-2 text-[14px] font-semibold text-texto">
+          <Check aria-hidden className="h-4 w-4 text-texto" strokeWidth={3} />
           Ya hizo su pregunta de hoy
         </p>
-        <p className="mt-1 text-[13px] text-slate-600">
+        <p className="mt-1 text-[13px] text-texto-apagado">
           Mañana le traemos otra de las que le han costado.
         </p>
       </section>
@@ -57,36 +57,36 @@ export function TarjetaErrorDelDia() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="rounded-2xl border border-amber/40 bg-gradient-to-br from-amber/[0.08] to-white p-6"
+      className="rounded-medio border border-fallo bg-fallo-suave p-6"
     >
       <div className="flex items-center gap-2">
-        <Target aria-hidden className="h-4 w-4 text-amber" />
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-slate-700">
+        <Target aria-hidden className="h-4 w-4 text-fallo" />
+        <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-texto">
           Su pregunta de hoy
         </h2>
       </div>
 
-      <p className="mt-1.5 text-[13px] text-slate-600">{pregunta.motivo}</p>
+      <p className="mt-1.5 text-[13px] text-texto-apagado">{pregunta.motivo}</p>
 
       {pregunta.contexto ? (
-        <p className="mt-4 line-clamp-3 rounded-xl bg-white/70 p-3 text-[13px] leading-relaxed text-slate-600">
+        <p className="mt-4 line-clamp-3 rounded-medio bg-capa p-3 text-[13px] leading-relaxed text-texto-apagado">
           {pregunta.contexto}
         </p>
       ) : null}
 
-      <p className="mt-3 text-[15px] leading-snug font-semibold text-slate-900">
+      <p className="mt-3 text-[15px] leading-snug font-semibold text-texto">
         {pregunta.pregunta}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[12.5px] font-semibold text-slate-500">
+        <span className="text-[12.5px] font-semibold text-texto-apagado">
           {AREA_LABELS[pregunta.area]} · 30 segundos
         </span>
         <Link
           to={`/generacion-especializada?area=${pregunta.area}&n=1`}
-          className="rounded-full bg-brand-bright px-6 py-2.5 text-[14px] font-semibold text-white
+          className="rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white
             shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
         >
           Responderla
         </Link>

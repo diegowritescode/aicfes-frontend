@@ -53,7 +53,7 @@ export function BarraExamen({
   const urgente = restante !== null && restante.segundos <= 60;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-linea bg-capa/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-linea bg-capa backdrop-blur">
       {/* Same cap as the content below, or the bar and the
           question do not line up. */}
       <div className="mx-auto flex max-w-[640px] items-center gap-4 px-4 py-3">

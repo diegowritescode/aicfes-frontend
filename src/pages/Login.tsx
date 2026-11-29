@@ -51,7 +51,7 @@ export default function Login() {
       footer={
         <p>
           ¿Todavía no tienes cuenta?{' '}
-          <Link to="/registro" className="font-semibold text-brand-bright hover:underline">
+          <Link to="/registro" className="font-semibold text-acento-texto hover:underline">
             Créala gratis
           </Link>
         </p>
@@ -61,7 +61,7 @@ export default function Login() {
         {error ? <ErrorAlert message={error.message} code={error.code} /> : null}
 
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-[13.5px] font-semibold text-slate-700">
+          <Label htmlFor="email" className="text-[13.5px] font-semibold text-texto">
             Correo
           </Label>
           <Input
@@ -72,12 +72,12 @@ export default function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="tucorreo@ejemplo.com"
-            className="h-12 rounded-xl border-slate-200 bg-slate-50/60 text-[15px] focus-visible:border-brand-bright focus-visible:bg-white"
+            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password" className="text-[13.5px] font-semibold text-slate-700">
+          <Label htmlFor="password" className="text-[13.5px] font-semibold text-texto">
             Contraseña
           </Label>
           <Input
@@ -88,14 +88,14 @@ export default function Login() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-12 rounded-xl border-slate-200 bg-slate-50/60 text-[15px] focus-visible:border-brand-bright focus-visible:bg-white"
+            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
           />
         </div>
 
         <Button
           type="submit"
           disabled={isLoading}
-          className="h-12 w-full rounded-full bg-brand-bright text-[15px] font-bold shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02] hover:bg-brand-bright"
+          className="h-12 w-full rounded-pildora bg-acento text-[15px] font-bold shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02] hover:bg-acento"
         >
           {isLoading ? 'Entrando…' : 'Entrar'}
         </Button>

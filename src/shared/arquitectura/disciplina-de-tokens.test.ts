@@ -40,14 +40,22 @@ function archivos(dir: string, filtro = /\.tsx?$/): string[] {
 const relativo = (p: string) => path.relative(RAIZ, p);
 
 /**
- * Files that still hold template colours, with the step that clears
- * them. Not a permanent exemption: the test below fails when one of
- * these stops needing to be here, so the list cannot rot into an
- * excuse.
+ * The only files allowed to write a hex, and why each one is.
+ *
+ * Not a permanent exemption: the test below fails when a name on
+ * this list stops needing to be here, so it cannot rot into an
+ * excuse. Two different reasons live here and the comments say
+ * which is which — one is debt, the other is physics.
  */
 const PENDIENTES = [
-  'components/brand/Logo.tsx',
+  /* Debt. Decorative SVGs still carrying the template's blues; they
+     are not on screen in any migrated view, so they wait. */
   'components/brand/Ilustraciones.tsx',
+  /* Physics. An SVG `stopColor` and `fill` take a colour as a value
+     and have no `className`. The hexes here ARE the tokens, and
+     «los colores que no pueden ser una clase» below checks that
+     they stay equal to them. */
+  'components/brand/Logo.tsx',
 ];
 
 describe('la disciplina de los tokens', () => {
@@ -105,6 +113,147 @@ describe('la disciplina de los tokens', () => {
  * read. They are generated from `tokens.ts`, so a value that appears
  * there and nowhere else is a colour nobody chose.
  */
+/**
+ * No opacity suffix on a token colour.
+ *
+ * `bg-ganado/10`, `border-acento/60`: Tailwind resolves the colour
+ * and applies an alpha, which works for its own palette and throws
+ * away the one thing that makes ours a system. Every token value was
+ * measured for contrast before it landed — two of them changed
+ * because they failed — and a faded version of a measured colour was
+ * measured by nobody.
+ *
+ * The app bans these outright because NativeWind miscompiles them;
+ * on the web they render, which is worse, because the screen looks
+ * fine and the contrast is gone. There are eleven of them in the
+ * study screens and every one was reaching for a soft surface the
+ * design system already has.
+ */
+/**
+ * The template's palette is gone and stays gone.
+ *
+ * This project was scaffolded blue-and-slate, the design system went
+ * purple, and nothing failed — so 557 uses of `slate-600`,
+ * `brand-bright`, `rose-500` and friends survived across 21 files
+ * while the app shipped a different product's colours.
+ *
+ * The names still resolve: `tailwind.config.ts` aliases `brand` and
+ * `cyan` onto the accent so nothing broke mid-migration. That is
+ * exactly why this guard is needed — a class that renders correctly
+ * and means the wrong thing is invisible. Someone greps for `fallo`
+ * to find every wrong-answer colour and misses `text-amber`.
+ *
+ * `components/ui` is excluded: those 49 files are shadcn's, they
+ * read the CSS variables, and rewriting them would make every
+ * future update a merge conflict.
+ */
+/**
+ * The colours that cannot be a class, pinned to the ones that can.
+ *
+ * Three places take a colour as a VALUE, not as a class: an SVG
+ * `stopColor`, an SVG `fill`, and a GLSL shader. They were the last
+ * blue things on a purple page — the mark in the header and the 3D
+ * blob in the hero, which is the first thing anyone sees.
+ *
+ * They cannot import `tokens.ts` usefully (a shader string has no
+ * JavaScript in it), so the values are written out and checked here
+ * instead. A token that moves without these moving is a logo that
+ * no longer matches the product.
+ */
+describe('los colores que no pueden ser una clase', () => {
+  const leerFuente = (p: string) => readFileSync(path.join(RAIZ, p), 'utf-8');
+
+  it('el logo lleva el acento, no el azul institucional', () => {
+    const logo = leerFuente('components/brand/Logo.tsx');
+    expect(logo).toContain(colorTokens.acento);
+    expect(logo).toContain(colorTokens.acentoTexto);
+    /* The tallest bar is what the learner earns. */
+    expect(logo).toContain(colorTokens.ganado);
+    /* The institutional blue and the template's cyan and lime. */
+    for (const viejo of ['#0A6CBF', '#004884', '#2FD4E3', '#B8E62E']) {
+      expect(logo).not.toContain(viejo);
+    }
+  });
+
+  it('la escena del héroe usa el acento normalizado', () => {
+    /* GLSL takes 0-1 floats. Recomputed from the token rather than
+       compared as text, so a change to `acento` fails here instead
+       of leaving a purple page with a blue blob on it. */
+    const escena = leerFuente('components/brand/HeroScene.tsx');
+    const normalizar = (hex: string) =>
+      [1, 3, 5]
+        .map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(2))
+        .join(', ');
+    expect(escena).toContain(normalizar(colorTokens.acento));
+    expect(escena).toContain(normalizar(colorTokens.acentoTexto));
+    expect(escena).toContain(normalizar(colorTokens.acentoSuave));
+  });
+});
+
+describe('la paleta de la plantilla no vuelve', () => {
+  const FAMILIAS = [
+    'slate', 'gray', 'zinc', 'neutral', 'stone', 'rose', 'red', 'emerald',
+    'sky', 'blue', 'indigo', 'purple', 'green', 'teal', 'orange', 'yellow',
+    'brand', 'wash', 'lime', 'cyan', 'amber', 'violeta', 'magenta', 'ink',
+  ];
+
+  it('ninguna página ni componente nuestro usa un color de la plantilla', () => {
+    const patron = new RegExp(
+      `\\b(?:bg|text|border|ring|divide|from|to|via|fill|stroke|placeholder|shadow|outline|accent|caret)-(?:${FAMILIAS.join('|')})(?:-\\d+)?(?:\\/\\d+)?\\b`,
+      'g',
+    );
+    const malos: string[] = [];
+    for (const archivo of [
+      ...archivos(path.join(RAIZ, 'pages')),
+      ...archivos(path.join(RAIZ, 'components')),
+      ...archivos(path.join(RAIZ, 'shared')),
+    ]) {
+      /* shadcn's own primitives are not ours to rewrite. */
+      if (archivo.includes(`${path.sep}components${path.sep}ui${path.sep}`)) continue;
+      /* Comments explain why a colour WAS wrong; the code is what is
+         being checked. Block comments come out whole rather than
+         line by line — a continuation line carries no `*`, and a
+         per-line test misses it. That is not hypothetical: this
+         guard's first run flagged a `to-cyan` inside its own
+         explanation of why the cyan was removed. Four guards in this
+         repo have now matched their own prose. */
+      const texto = readFileSync(archivo, 'utf-8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '');
+      for (const m of texto.matchAll(patron)) {
+        malos.push(`${relativo(archivo)}: ${m[0]}`);
+      }
+    }
+    expect([...new Set(malos)]).toEqual([]);
+  });
+});
+
+describe('la opacidad no se le pone a un token', () => {
+  const ROLES = [
+    'fondo', 'capa', 'capa-alta', 'linea', 'borde-control', 'texto',
+    'texto-apagado', 'acento', 'acento-texto', 'acento-suave', 'ganado',
+    'ganado-suave', 'fallo', 'fallo-suave', 'alerta', 'alerta-suave', 'foco',
+  ];
+
+  it('ningún componente diluye un color del sistema', () => {
+    const malos: string[] = [];
+    const patron = new RegExp(
+      `\\b(?:bg|text|border|ring|divide|from|to|via)-(?:${ROLES.join('|')})\\/\\d+`,
+      'g',
+    );
+    for (const archivo of [
+      ...archivos(path.join(RAIZ, 'pages')),
+      ...archivos(path.join(RAIZ, 'components')),
+      ...archivos(path.join(RAIZ, 'shared')),
+    ]) {
+      for (const m of readFileSync(archivo, 'utf-8').matchAll(patron)) {
+        malos.push(`${relativo(archivo)}: ${m[0]}`);
+      }
+    }
+    expect(malos).toEqual([]);
+  });
+});
+
 describe('las variables de CSS vienen de los tokens', () => {
   const css = () => readFileSync(path.join(RAIZ, 'index.css'), 'utf-8');
 

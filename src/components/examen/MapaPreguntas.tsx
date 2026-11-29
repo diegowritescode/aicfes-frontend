@@ -52,18 +52,18 @@ export function MapaPreguntas({
   return (
     <nav aria-label="Mapa de preguntas" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-[13px] font-semibold text-slate-700">
+        <p className="text-[13px] font-semibold text-texto">
           {respondidas} de {puntos.length} respondidas
         </p>
         {marcadas > 0 ? (
-          <p className="text-[12.5px] text-amber-600">{marcadas} para revisar</p>
+          <p className="text-[12.5px] text-fallo">{marcadas} para revisar</p>
         ) : null}
       </div>
 
       {grupos.map(({ area, suyos }) => (
         <div key={area ?? 'todas'}>
           {area ? (
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
+            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-texto-apagado">
               {AREA_LABELS[area]}
             </p>
           ) : null}
@@ -71,11 +71,11 @@ export function MapaPreguntas({
             {suyos.map((p) => {
               const esActual = p.orden === actual;
               const base =
-                'relative flex h-9 w-9 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-1';
+                'relative flex h-9 w-9 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-1';
               const estilo = p.respondida
-                ? 'bg-brand-bright text-white hover:bg-brand-bright/90'
-                : 'bg-slate-100 text-slate-500 hover:bg-slate-200';
-              const anillo = esActual ? 'ring-2 ring-slate-900 ring-offset-1' : '';
+                ? 'bg-acento text-white hover:bg-acento'
+                : 'bg-capa-alta text-texto-apagado hover:bg-linea';
+              const anillo = esActual ? 'ring-2 ring-acento ring-offset-1' : '';
 
               /* The state has to survive someone who cannot see colour
                  and someone using a screen reader, so it is also in the
@@ -102,7 +102,7 @@ export function MapaPreguntas({
                     {p.marcada ? (
                       <span
                         aria-hidden
-                        className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border border-white bg-amber-400"
+                        className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-pildora border border-white bg-fallo"
                       />
                     ) : null}
                   </button>
@@ -113,17 +113,17 @@ export function MapaPreguntas({
         </div>
       ))}
 
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-slate-500">
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-texto-apagado">
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="h-3 w-3 rounded bg-brand-bright" />
+          <span aria-hidden className="h-3 w-3 rounded bg-acento" />
           Respondida
         </li>
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="h-3 w-3 rounded bg-slate-200" />
+          <span aria-hidden className="h-3 w-3 rounded bg-linea" />
           Sin responder
         </li>
         <li className="flex items-center gap-1.5">
-          <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          <span aria-hidden className="h-2.5 w-2.5 rounded-pildora bg-fallo" />
           Para revisar
         </li>
       </ul>

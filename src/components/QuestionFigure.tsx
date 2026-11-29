@@ -45,19 +45,19 @@ export function QuestionFigure({
 
   if (fallo) {
     return (
-      <div className={`rounded-xl border border-amber/40 bg-amber/5 p-4 text-sm text-slate-600 ${className}`}>
+      <div className={`rounded-medio border border-fallo bg-fallo-suave p-4 text-sm text-texto-apagado ${className}`}>
         No se pudo cargar la figura de esta pregunta.
-        {alt ? <span className="mt-1 block text-slate-500">{alt}</span> : null}
+        {alt ? <span className="mt-1 block text-texto-apagado">{alt}</span> : null}
       </div>
     );
   }
 
   if (!svg) {
-    return <div className={`h-48 animate-pulse rounded-xl bg-slate-100 ${className}`} aria-hidden />;
+    return <div className={`h-48 animate-pulse rounded-medio bg-capa-alta ${className}`} aria-hidden />;
   }
 
   return (
-    <figure className={`rounded-xl border border-slate-200 bg-white p-4 ${className}`}>
+    <figure className={`rounded-medio border border-linea bg-capa p-4 ${className}`}>
       <div
         className="mx-auto max-w-md [&>svg]:h-auto [&>svg]:w-full"
         role="img"

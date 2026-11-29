@@ -85,6 +85,34 @@ export const colorAvatarSinNombre = '#64748B';
 /** The ink on an avatar, for the one caller that needs a value. */
 export const colorTintaDeAvatar = '#FFFFFF';
 
+/**
+ * One colour per exam area.
+ *
+ * Apart from the palette above and deliberately not reachable
+ * through `color`, for the same reason `colorAvatar` is not: these
+ * are identities, not roles. `acento` can stop being purple without
+ * touching a class string — but Matemáticas must not change colour,
+ * because a learner reads a progress chart by recognising which bar
+ * is theirs.
+ *
+ * Web only. The app has no chart that needs them.
+ *
+ * Chosen to be distinguishable from each other at the width of a
+ * progress bar and to sit calmly beside the accent. They are
+ * surfaces, never text: at these values none carries body copy at
+ * 4,5:1, and `tokens.test.ts` does not check them for it because
+ * nothing is allowed to put text on them.
+ */
+export const colorDeArea = {
+  MAT: '#4f6ef0',
+  LC: '#8b5cf6',
+  CN: '#0e9f6e',
+  SOC: '#d98324',
+  ING: '#c4476b',
+} as const;
+
+export type AreaConColor = keyof typeof colorDeArea;
+
 export const espacio = {
   1: 4,
   2: 8,

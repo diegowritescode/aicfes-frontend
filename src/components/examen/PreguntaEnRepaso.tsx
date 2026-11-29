@@ -44,20 +44,20 @@ export function PreguntaEnRepaso({
   figuraAlt?: string;
 }) {
   return (
-    <div className="space-y-4 text-[14px] leading-relaxed text-slate-700">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-bright">
+    <div className="space-y-4 text-[14px] leading-relaxed text-texto">
+      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-acento-texto">
         {AREA_LABELS[area]}
       </p>
 
       {contexto ? (
-        <div className="whitespace-pre-wrap rounded-2xl bg-wash/70 p-4 text-[13.5px] leading-[1.75]">
+        <div className="whitespace-pre-wrap rounded-medio bg-fondo p-4 text-[13.5px] leading-[1.75]">
           {contexto}
         </div>
       ) : null}
 
       {tieneFigura ? <QuestionFigure itemId={itemId} alt={figuraAlt} /> : null}
 
-      <h3 className="text-[15px] font-semibold leading-snug text-slate-900">{pregunta}</h3>
+      <h3 className="text-[15px] font-semibold leading-snug text-texto">{pregunta}</h3>
 
       <ul className="space-y-2">
         {(['A', 'B', 'C', 'D'] as AnswerKey[])
@@ -67,23 +67,23 @@ export function PreguntaEnRepaso({
             return (
               <li
                 key={letra}
-                className={`flex gap-3 rounded-xl border p-3 text-[13.5px] ${
+                className={`flex gap-3 rounded-medio border p-3 text-[13.5px] ${
                   suya
-                    ? 'border-brand-bright/60 bg-brand-soft/30'
-                    : 'border-slate-200 bg-white'
+                    ? 'border-acento bg-acento-suave'
+                    : 'border-linea bg-capa'
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${
-                    suya ? 'bg-brand-bright text-white' : 'bg-slate-100 text-slate-500'
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-pildora text-[12px] font-bold ${
+                    suya ? 'bg-acento text-white' : 'bg-capa-alta text-texto-apagado'
                   }`}
                 >
                   {letra}
                 </span>
-                <span className="flex-1 text-slate-700">
+                <span className="flex-1 text-texto">
                   {opciones[letra]}
                   {suya ? (
-                    <span className="ml-2 text-[12px] font-semibold text-brand-bright">
+                    <span className="ml-2 text-[12px] font-semibold text-acento-texto">
                       · su respuesta
                     </span>
                   ) : null}

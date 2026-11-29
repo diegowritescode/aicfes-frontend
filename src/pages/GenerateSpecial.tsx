@@ -312,10 +312,10 @@ export default function GenerateSpecial() {
     <Layout>
       <div className="mx-auto max-w-2xl px-4 py-8 lg:py-10">
         <header className="mb-7">
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
             Practicar un tema a fondo
           </h1>
-          <p className="mt-1.5 text-[14.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 text-[14.5px] leading-relaxed text-texto-apagado">
             Una sola área y un solo tema, con preguntas escritas para usted. Si quiere
             mezclar varias áreas, use la práctica mixta.
           </p>
@@ -324,18 +324,18 @@ export default function GenerateSpecial() {
         {isLoading ? (
           <section
             aria-live="polite"
-            className="rounded-3xl border border-brand-soft bg-gradient-to-br from-wash/80 to-white p-8 text-center"
+            className="rounded-tarjeta border border-acento-suave bg-capa-alta p-8 text-center"
           >
-            <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-brand-bright" />
-            <h2 className="mt-4 text-[17px] font-bold text-slate-900">
+            <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-acento-texto" />
+            <h2 className="mt-4 text-[17px] font-bold text-texto">
               Estamos escribiendo sus preguntas
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-slate-600">
+            <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-texto-apagado">
               Cada pregunta se escribe y se revisa una por una. No cierre esta pestaña.
             </p>
 
             <div className="mx-auto mt-6 max-w-sm">
-              <div className="mb-2 flex items-baseline justify-between text-[12.5px] font-semibold text-slate-500">
+              <div className="mb-2 flex items-baseline justify-between text-[12.5px] font-semibold text-texto-apagado">
                 <span>
                   {statusText ?? 'Preparando'}
                   {/* The bar runs on a guess until the server reports
@@ -351,10 +351,10 @@ export default function GenerateSpecial() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Avance de la generación"
-                className="h-2 overflow-hidden rounded-full bg-slate-100"
+                className="h-2 overflow-hidden rounded-pildora bg-capa-alta"
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand-bright to-cyan transition-all duration-500"
+                  className="h-full rounded-pildora bg-acento transition-all duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -363,23 +363,23 @@ export default function GenerateSpecial() {
             <button
               type="button"
               onClick={handleCancel}
-              className="mt-7 rounded-full border border-slate-300 px-6 py-2.5 text-[14px] font-semibold text-slate-700
-                transition-colors hover:bg-slate-50
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+              className="mt-7 rounded-pildora border border-borde-control px-6 py-2.5 text-[14px] font-semibold text-texto
+                transition-colors hover:bg-capa-alta
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
             >
               Cancelar
             </button>
           </section>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
-            <fieldset className="rounded-2xl border border-slate-200 bg-white p-6">
-              <legend className="text-[13px] font-bold text-slate-900">
+            <fieldset className="rounded-medio border border-linea bg-capa p-6">
+              <legend className="text-[13px] font-bold text-texto">
                 Qué quiere practicar
               </legend>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="gs-area" className="text-[13px] font-medium text-slate-700">
+                  <Label htmlFor="gs-area" className="text-[13px] font-medium text-texto">
                     Área
                   </Label>
                   <Select value={area} onValueChange={(value) => setArea(value as Area)}>
@@ -397,7 +397,7 @@ export default function GenerateSpecial() {
                 </div>
 
                 <div>
-                  <Label htmlFor="gs-dif" className="text-[13px] font-medium text-slate-700">
+                  <Label htmlFor="gs-dif" className="text-[13px] font-medium text-texto">
                     Qué tan difícil
                   </Label>
                   <Select
@@ -418,8 +418,8 @@ export default function GenerateSpecial() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <Label htmlFor="gs-tema" className="text-[13px] font-medium text-slate-700">
-                    Tema <span className="font-normal text-slate-400">(opcional)</span>
+                  <Label htmlFor="gs-tema" className="text-[13px] font-medium text-texto">
+                    Tema <span className="font-normal text-texto-apagado">(opcional)</span>
                   </Label>
                   <Input
                     id="gs-tema"
@@ -428,13 +428,13 @@ export default function GenerateSpecial() {
                     value={tema}
                     onChange={(e) => setTema(e.target.value)}
                   />
-                  <p className="mt-1.5 text-[12px] text-slate-500">
+                  <p className="mt-1.5 text-[12px] text-texto-apagado">
                     Mientras más concreto el tema, más parecidas entre sí serán las preguntas
                   </p>
                 </div>
 
                 <div>
-                  <Label htmlFor="gs-n" className="text-[13px] font-medium text-slate-700">
+                  <Label htmlFor="gs-n" className="text-[13px] font-medium text-texto">
                     Cuántas preguntas
                   </Label>
                   <Input
@@ -448,7 +448,7 @@ export default function GenerateSpecial() {
                       setCantidad(Math.min(20, Math.max(1, parseInt(e.target.value) || 1)))
                     }
                   />
-                  <p className="mt-1.5 text-[12px] text-slate-500">Hasta 20</p>
+                  <p className="mt-1.5 text-[12px] text-texto-apagado">Hasta 20</p>
                 </div>
               </div>
             </fieldset>
@@ -458,7 +458,7 @@ export default function GenerateSpecial() {
             {cancelado ? (
               <p
                 role="status"
-                className="rounded-2xl bg-slate-100 px-5 py-3.5 text-[13.5px] text-slate-600"
+                className="rounded-medio bg-capa-alta px-5 py-3.5 text-[13.5px] text-texto-apagado"
               >
                 Cancelamos la generación. Puede cambiar lo que quiera y empezar otra vez.
               </p>
@@ -476,10 +476,10 @@ export default function GenerateSpecial() {
             <button
               type="submit"
               disabled={!listo}
-              className="w-full rounded-full bg-brand-bright px-7 py-3.5 text-[15px] font-semibold text-white
+              className="w-full rounded-pildora bg-acento px-7 py-3.5 text-[15px] font-semibold text-white
                 shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.01]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-                disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:scale-100"
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
+                disabled:cursor-not-allowed disabled:bg-linea disabled:text-texto-apagado disabled:shadow-none disabled:hover:scale-100"
             >
               {!listo
                 ? 'Elija un área y un nivel para empezar'

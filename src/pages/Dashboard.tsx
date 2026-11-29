@@ -128,17 +128,21 @@ export default function Dashboard() {
 
   const areaProgress = useMemo(() => {
     if (!data) return [];
+    /* `colorDeArea` in the token file, as classes. Identities
+       rather than roles: Matemáticas must not change colour when
+       the accent does, because a learner reads this chart by
+       recognising which bar is theirs. */
     const colorMap: Record<string, string> = {
-      MAT: 'bg-blue-500',
-      LC: 'bg-purple-500',
-      CN: 'bg-green-500',
-      SOC: 'bg-amber-500',
-      ING: 'bg-red-500',
+      MAT: 'bg-area-MAT',
+      LC: 'bg-area-LC',
+      CN: 'bg-area-CN',
+      SOC: 'bg-area-SOC',
+      ING: 'bg-area-ING',
     };
     return data.areaProgress.map((item) => ({
       ...item,
       label: AREA_LABELS[item.area as Area] || item.area,
-      color: colorMap[item.area] || 'bg-primary',
+      color: colorMap[item.area] || 'bg-acento',
     }));
   }, [data]);
 
@@ -251,8 +255,8 @@ export default function Dashboard() {
           }}
         >
           {realtimeStatus === 'live' ? (
-            <span className="hidden items-center gap-1.5 text-[12.5px] text-slate-500 sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+            <span className="hidden items-center gap-1.5 text-[12.5px] text-texto-apagado sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-pildora bg-ganado" />
               En vivo
             </span>
           ) : null}
@@ -349,7 +353,7 @@ export default function Dashboard() {
 
               <Section titulo="Misiones de hoy" descripcion="Cada una suma XP.">
                 {data.missions.items.length === 0 ? (
-                  <p className="text-[13.5px] text-slate-500">
+                  <p className="text-[13.5px] text-texto-apagado">
                     No hay misiones pendientes. Vuelve mañana.
                   </p>
                 ) : (
@@ -357,19 +361,19 @@ export default function Dashboard() {
                     {data.missions.items.slice(0, 5).map((m) => (
                       <li
                         key={m.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3"
+                        className="flex items-center justify-between gap-3 rounded-medio border border-linea px-4 py-3"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-medium text-slate-800">
+                          <p className="truncate text-[13.5px] font-medium text-texto">
                             {m.title}
                           </p>
-                          <p className="text-[12px] text-slate-500">+{m.xpReward} XP</p>
+                          <p className="text-[12px] text-texto-apagado">+{m.xpReward} XP</p>
                         </div>
                         <span
-                          className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                          className={`shrink-0 rounded-pildora px-2.5 py-1 text-[11px] font-bold ${
                             m.status === 'done'
-                              ? 'bg-lime/15 text-lime'
-                              : 'bg-slate-100 text-slate-500'
+                              ? 'bg-ganado-suave text-ganado'
+                              : 'bg-capa-alta text-texto-apagado'
                           }`}
                         >
                           {m.status === 'done' ? 'Lista' : 'Pendiente'}
@@ -386,7 +390,7 @@ export default function Dashboard() {
         {/* The study modes live here only. They used to appear in the
             sidebar, in the header and again as cards: three doors to
             the same room. */}
-        <h2 className="mt-10 mb-4 text-[16px] font-bold tracking-tight text-slate-900">
+        <h2 className="mt-10 mb-4 text-[16px] font-bold tracking-tight text-texto">
           Otras formas de practicar
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

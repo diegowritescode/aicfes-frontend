@@ -170,13 +170,13 @@ export default function Simulacro() {
   };
 
   if (cargando) {
-    return <p className="p-8 text-[14px] text-slate-500">Cargando el simulacro…</p>;
+    return <p className="p-8 text-[14px] text-texto-apagado">Cargando el simulacro…</p>;
   }
 
   if (error && !estado) {
     return (
       <div className="mx-auto max-w-lg p-8">
-        <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-[14px] text-rose-700">
+        <p role="alert" className="rounded-medio bg-alerta-suave px-4 py-3 text-[14px] text-alerta">
           {error}
         </p>
         <Button className="mt-4" onClick={() => navigate('/dashboard')}>
@@ -187,7 +187,7 @@ export default function Simulacro() {
   }
 
   if (!pregunta) {
-    return <p className="p-8 text-[14px] text-slate-500">Este simulacro no tiene preguntas.</p>;
+    return <p className="p-8 text-[14px] text-texto-apagado">Este simulacro no tiene preguntas.</p>;
   }
 
   const minutos = Math.floor(restantes / 60);
@@ -196,17 +196,17 @@ export default function Simulacro() {
   const sinResponder = puntos.filter((p) => !p.respondida).length;
 
   return (
-    <div className="min-h-screen bg-wash">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div className="min-h-screen bg-fondo">
+      <header className="sticky top-0 z-20 border-b border-linea bg-capa backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <p className="text-[13.5px] font-semibold text-slate-700">
+          <p className="text-[13.5px] font-semibold text-texto">
             Pregunta {actual + 1} de {preguntas.length}
           </p>
 
           <p
             aria-live={apurado ? 'polite' : 'off'}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-bold tabular-nums ${
-              apurado ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-700'
+            className={`flex items-center gap-1.5 rounded-pildora px-3 py-1 text-[14px] font-bold tabular-nums ${
+              apurado ? 'bg-alerta-suave text-alerta' : 'bg-capa-alta text-texto'
             }`}
           >
             <Clock aria-hidden className="h-4 w-4" />
@@ -218,8 +218,8 @@ export default function Simulacro() {
             <button
               type="button"
               onClick={() => setMapaAbierto(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-[13px] font-semibold text-slate-600
-                hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright lg:hidden"
+              className="inline-flex items-center gap-1.5 rounded-pildora border border-linea px-3 py-1.5 text-[13px] font-semibold text-texto-apagado
+                hover:bg-capa-alta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco lg:hidden"
             >
               <MapIcon aria-hidden className="h-3.5 w-3.5" />
               Mapa
@@ -233,20 +233,20 @@ export default function Simulacro() {
 
       <div className="mx-auto flex max-w-6xl gap-6 px-4 py-6">
         <main className="min-w-0 flex-1">
-          <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+          <article className="rounded-tarjeta border border-linea bg-capa p-6 sm:p-8">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-brand-bright">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-acento-texto">
                 {AREA_LABELS[pregunta.area as Area]}
               </p>
               <button
                 type="button"
                 onClick={() => void alternarMarca()}
                 aria-pressed={pregunta.marcada}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-semibold transition-colors
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright ${
+                className={`inline-flex items-center gap-1.5 rounded-pildora border px-3 py-1.5 text-[12.5px] font-semibold transition-colors
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco ${
                     pregunta.marcada
-                      ? 'border-amber-300 bg-amber-50 text-amber-700'
-                      : 'border-slate-200 text-slate-500 hover:bg-slate-50'
+                      ? 'border-fallo bg-fallo-suave text-fallo'
+                      : 'border-linea text-texto-apagado hover:bg-capa-alta'
                   }`}
               >
                 <Flag aria-hidden className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export default function Simulacro() {
             </div>
 
             {pregunta.contexto ? (
-              <div className="mt-4 whitespace-pre-wrap rounded-2xl bg-wash/70 p-5 text-[14.5px] leading-[1.75] text-slate-700">
+              <div className="mt-4 whitespace-pre-wrap rounded-medio bg-fondo p-5 text-[14.5px] leading-[1.75] text-texto">
                 {pregunta.contexto}
               </div>
             ) : null}
@@ -266,7 +266,7 @@ export default function Simulacro() {
               </div>
             ) : null}
 
-            <h2 className="mt-6 text-[17.5px] font-semibold leading-[1.55] text-slate-900">
+            <h2 className="mt-6 text-[17.5px] font-semibold leading-[1.55] text-texto">
               {pregunta.pregunta}
             </h2>
 
@@ -284,35 +284,35 @@ export default function Simulacro() {
                         type="button"
                         onClick={() => void responder(letra)}
                         aria-pressed={elegida}
-                        className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left text-[14.5px] transition-colors
-                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright ${
+                        className={`flex w-full items-start gap-3 rounded-medio border p-4 text-left text-[14.5px] transition-colors
+                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco ${
                             elegida
-                              ? 'border-brand-bright bg-brand-soft/40 ring-2 ring-brand-bright/25'
-                              : 'border-slate-200 bg-white hover:border-brand-bright/45 hover:bg-brand-soft/15'
+                              ? 'border-acento bg-acento-suave ring-2 ring-foco'
+                              : 'border-linea bg-capa hover:border-acento hover:bg-acento-suave'
                           }`}
                       >
                         <span
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
-                            elegida ? 'bg-brand-bright text-white' : 'bg-slate-100 text-slate-500'
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-pildora text-[13px] font-bold ${
+                            elegida ? 'bg-acento text-white' : 'bg-capa-alta text-texto-apagado'
                           }`}
                         >
                           {letra}
                         </span>
-                        <span className="flex-1 text-slate-800">{pregunta.opciones[letra]}</span>
+                        <span className="flex-1 text-texto">{pregunta.opciones[letra]}</span>
                       </button>
                     </li>
                   );
                 })}
             </ul>
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-linea pt-5">
               <button
                 type="button"
                 onClick={() => setActual((i) => Math.max(0, i - 1))}
                 disabled={actual === 0}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-[13.5px] font-semibold text-slate-600
-                  hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                className="inline-flex items-center gap-1.5 rounded-pildora border border-linea px-4 py-2 text-[13.5px] font-semibold text-texto-apagado
+                  hover:bg-capa-alta disabled:cursor-not-allowed disabled:opacity-40
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
               >
                 <ChevronLeft aria-hidden className="h-4 w-4" />
                 Anterior
@@ -321,9 +321,9 @@ export default function Simulacro() {
                 type="button"
                 onClick={() => setActual((i) => Math.min(preguntas.length - 1, i + 1))}
                 disabled={actual === preguntas.length - 1}
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand-bright px-5 py-2 text-[13.5px] font-semibold text-white
-                  transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:hover:scale-100
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-1.5 rounded-pildora bg-acento px-5 py-2 text-[13.5px] font-semibold text-white
+                  transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:bg-capa-alta disabled:border-[1.5px] disabled:border-borde-control disabled:text-texto-apagado disabled:hover:scale-100
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
               >
                 Siguiente
                 <ChevronRight aria-hidden className="h-4 w-4" />
@@ -332,14 +332,14 @@ export default function Simulacro() {
           </article>
 
           {error ? (
-            <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-[13.5px] text-rose-700">
+            <p role="alert" className="mt-4 rounded-medio bg-alerta-suave px-4 py-3 text-[13.5px] text-alerta">
               {error}
             </p>
           ) : null}
         </main>
 
         <aside className="hidden w-72 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-5">
+          <div className="sticky top-24 rounded-medio border border-linea bg-capa p-5">
             <MapaPreguntas puntos={puntos} actual={actual} onIr={irA} />
           </div>
         </aside>

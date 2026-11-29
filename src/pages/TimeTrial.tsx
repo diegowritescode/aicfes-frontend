@@ -124,17 +124,17 @@ export default function TimeTrial() {
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-8 lg:py-10">
         <header className="mb-6">
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
             Contrarreloj
           </h1>
-          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-texto-apagado">
             Responda contra el reloj, como el día del examen. Si se acaba el tiempo, la
             práctica termina donde iba.
           </p>
           {/* Worth saying plainly: the questions are not random. Someone
               who sees Matemáticas four rounds running should know it is
               deliberate, not a broken shuffle. */}
-          <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-slate-500">
+          <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-texto-apagado">
             Las preguntas salen de donde más está fallando. Cada ronda ajusta lo que le
             toca después.
           </p>
@@ -146,7 +146,7 @@ export default function TimeTrial() {
             límite con buena precisión", which hid the threshold — a
             learner could race through, score 40% and wonder where the
             bonus went. */}
-        <p className="mb-4 rounded-2xl bg-lime/12 px-4 py-3 text-[13px] leading-relaxed text-slate-700">
+        <p className="mb-4 rounded-medio bg-ganado-suave px-4 py-3 text-[13px] leading-relaxed text-texto">
           <span className="font-semibold">Bono por velocidad:</span> si acierta al menos la
           mitad, gana XP extra por cada minuto que le sobre. Por debajo de la mitad no hay
           bono, así que corra solo hasta donde pueda responder bien.
@@ -155,8 +155,8 @@ export default function TimeTrial() {
         {/* The exam screen plays a ticking clock in this mode. Starting
             audio the learner did not ask for is a WCAG 1.4.2 problem;
             the least we can do is say so before they start. */}
-        <p className="mb-6 flex items-start gap-2 rounded-2xl bg-amber/10 px-4 py-3 text-[13px] leading-relaxed text-slate-700">
-          <Timer aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
+        <p className="mb-6 flex items-start gap-2 rounded-medio bg-fallo-suave px-4 py-3 text-[13px] leading-relaxed text-texto">
+          <Timer aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-fallo" />
           Este modo lleva un tic-tac que se oye mientras responde. Baje el volumen si
           prefiere practicar en silencio.
         </p>
@@ -173,23 +173,23 @@ export default function TimeTrial() {
         ) : null}
 
         <section>
-          <h2 className="mb-3 text-[16px] font-bold tracking-tight text-slate-900">
+          <h2 className="mb-3 text-[16px] font-bold tracking-tight text-texto">
             Retos listos
           </h2>
 
           {isLoadingModes ? (
             <TimeTrialModesSkeleton />
           ) : modes.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center">
-              <p className="text-[14px] text-slate-600">
+            <div className="rounded-medio border border-dashed border-borde-control bg-capa-alta px-6 py-10 text-center">
+              <p className="text-[14px] text-texto-apagado">
                 No hay retos disponibles en este momento.
               </p>
               <button
                 type="button"
                 onClick={() => void cargarModos()}
-                className="mt-4 rounded-full border border-slate-300 px-5 py-2 text-[13.5px] font-semibold text-slate-700
-                  transition-colors hover:bg-slate-50
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                className="mt-4 inline-flex min-h-control items-center rounded-pildora border border-borde-control px-5 text-[13.5px] font-semibold text-texto
+                  transition-colors hover:bg-capa-alta
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
               >
                 Volver a buscar
               </button>
@@ -207,32 +207,32 @@ export default function TimeTrial() {
                 const diferencia = porPregunta - SEGUNDOS_EXAMEN_REAL;
                 return (
                   <li key={mode.id}>
-                    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 rounded-medio border border-linea bg-capa p-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           {mode.nivel ? (
-                            <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-bold text-brand">
+                            <span className="rounded-pildora bg-acento-suave px-2.5 py-0.5 text-[11px] font-bold text-acento-texto">
                               Nivel {mode.nivel}
                             </span>
                           ) : null}
-                          <h3 className="text-[15px] font-bold text-slate-900">{mode.title}</h3>
+                          <h3 className="text-[15px] font-bold text-texto">{mode.title}</h3>
                         </div>
-                        <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">
+                        <p className="mt-1 text-[13.5px] leading-relaxed text-texto-apagado">
                           {mode.description}
                         </p>
-                        <p className="mt-2 text-[12.5px] font-semibold text-slate-500">
+                        <p className="mt-2 text-[12.5px] font-semibold text-texto-apagado">
                           {Math.round(mode.timeLimitSeconds / 60)} min ·{' '}
                           {mode.questions} preguntas · {formatoPorPregunta(porPregunta)}
                         </p>
-                        <p className="mt-1 text-[12px] text-slate-500">
+                        <p className="mt-1 text-[12px] text-texto-apagado">
                           {diferencia === 0 ? (
-                            <span className="font-semibold text-brand-bright">
+                            <span className="font-semibold text-acento-texto">
                               El mismo tiempo que da el examen
                             </span>
                           ) : diferencia > 0 ? (
                             `${diferencia} segundos más que el examen`
                           ) : (
-                            <span className="font-semibold text-amber">
+                            <span className="font-semibold text-fallo">
                               {Math.abs(diferencia)} segundos menos que el examen
                             </span>
                           )}
@@ -242,10 +242,10 @@ export default function TimeTrial() {
                         type="button"
                         onClick={() => handleStartMode(mode)}
                         disabled={isStarting}
-                        className="shrink-0 rounded-full bg-brand-bright px-6 py-2.5 text-[14px] font-semibold text-white
-                          shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-                          disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:scale-100"
+                        className="shrink-0 rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white
+                          shadow-[0_6px_20px_-6px_hsl(var(--acento))] transition-transform hover:scale-[1.02]
+                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
+                          disabled:cursor-not-allowed disabled:bg-capa-alta disabled:border-[1.5px] disabled:border-borde-control disabled:text-texto-apagado disabled:shadow-none disabled:hover:scale-100"
                       >
                         {isStarting ? 'Preparando…' : 'Empezar'}
                       </button>
@@ -257,17 +257,17 @@ export default function TimeTrial() {
           )}
         </section>
 
-        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-[16px] font-bold tracking-tight text-slate-900">
+        <section className="mt-8 rounded-medio border border-linea bg-capa p-6">
+          <h2 className="text-[16px] font-bold tracking-tight text-texto">
             O arme el suyo
           </h2>
-          <p className="mt-1 text-[13px] text-slate-500">
+          <p className="mt-1 text-[13px] text-texto-apagado">
             Elija cuánto tiempo y cuántas preguntas.
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="tt-area" className="text-[13px] font-medium text-slate-700">
+              <Label htmlFor="tt-area" className="text-[13px] font-medium text-texto">
                 Área
               </Label>
               <Select value={customArea} onValueChange={(value) => setCustomArea(value as Area)}>
@@ -285,7 +285,7 @@ export default function TimeTrial() {
             </div>
 
             <div>
-              <Label htmlFor="tt-dif" className="text-[13px] font-medium text-slate-700">
+              <Label htmlFor="tt-dif" className="text-[13px] font-medium text-texto">
                 Qué tan difícil
               </Label>
               <Select
@@ -306,7 +306,7 @@ export default function TimeTrial() {
             </div>
 
             <div>
-              <Label htmlFor="tt-min" className="text-[13px] font-medium text-slate-700">
+              <Label htmlFor="tt-min" className="text-[13px] font-medium text-texto">
                 Minutos en total
               </Label>
               <Input
@@ -320,7 +320,7 @@ export default function TimeTrial() {
             </div>
 
             <div>
-              <Label htmlFor="tt-n" className="text-[13px] font-medium text-slate-700">
+              <Label htmlFor="tt-n" className="text-[13px] font-medium text-texto">
                 Cuántas preguntas
               </Label>
               <Input
@@ -336,7 +336,7 @@ export default function TimeTrial() {
 
           {/* The pace, worked out for them. This is the number that
               decides whether the challenge is hard. */}
-          <p aria-live="polite" className="mt-4 text-[13.5px] font-semibold text-slate-600">
+          <p aria-live="polite" className="mt-4 text-[13.5px] font-semibold text-texto-apagado">
             {segundosPorPregunta !== null ? `Le quedan ${formatoPorPregunta(segundosPorPregunta)}` : ''}
           </p>
 
@@ -344,10 +344,10 @@ export default function TimeTrial() {
             type="button"
             onClick={handleStartCustom}
             disabled={isStarting || !customArea || !customDifficulty}
-            className="mt-5 w-full rounded-full bg-brand-bright px-7 py-3.5 text-[15px] font-semibold text-white
-              shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.01]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-              disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:scale-100"
+            className="mt-5 w-full rounded-pildora bg-acento px-7 py-3.5 text-[15px] font-semibold text-white
+              shadow-[0_6px_20px_-6px_hsl(var(--acento))] transition-transform hover:scale-[1.01]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
+              disabled:cursor-not-allowed disabled:bg-capa-alta disabled:border-[1.5px] disabled:border-borde-control disabled:text-texto-apagado disabled:shadow-none disabled:hover:scale-100"
           >
             {isStarting
               ? 'Preparando…'

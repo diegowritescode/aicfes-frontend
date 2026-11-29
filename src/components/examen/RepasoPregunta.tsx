@@ -34,8 +34,8 @@ export function RepasoPregunta({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border ${
-        acerto ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/40'
+      className={`overflow-hidden rounded-medio border ${
+        acerto ? 'border-linea bg-capa' : 'border-fallo bg-fallo-suave'
       }`}
     >
       <button
@@ -43,13 +43,13 @@ export function RepasoPregunta({
         onClick={() => setAbierto((v) => !v)}
         aria-expanded={abierto}
         aria-controls={idPanel}
-        className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-slate-50/80
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-bright"
+        className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-capa-alta
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
       >
         <span
           aria-hidden
-          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${
-            acerto ? 'bg-lime/25 text-slate-700' : 'bg-rose-500 text-white'
+          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-pildora text-[12px] font-bold ${
+            acerto ? 'bg-ganado-suave text-ganado' : 'bg-fallo-suave text-fallo'
           }`}
         >
           {acerto ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <X className="h-3.5 w-3.5" strokeWidth={3} />}
@@ -57,24 +57,24 @@ export function RepasoPregunta({
 
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-[12px] font-bold text-slate-400">Pregunta {numero}</span>
-            <span className={`text-[12px] font-semibold ${acerto ? 'text-slate-500' : 'text-rose-600'}`}>
+            <span className="text-[12px] font-bold text-texto-apagado">Pregunta {numero}</span>
+            <span className={`text-[12px] font-semibold ${acerto ? 'text-texto-apagado' : 'text-fallo'}`}>
               {acerto ? 'Correcta' : `Respondiste ${elegida}, era ${item.respuesta_correcta}`}
             </span>
           </span>
-          <span className="mt-1 block line-clamp-2 text-[14px] leading-snug text-slate-800">
+          <span className="mt-1 block line-clamp-2 text-[14px] leading-snug text-texto">
             {item.pregunta}
           </span>
         </span>
 
         <ChevronDown
           aria-hidden
-          className={`mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform ${abierto ? 'rotate-180' : ''}`}
+          className={`mt-1 h-4 w-4 shrink-0 text-texto-apagado transition-transform ${abierto ? 'rotate-180' : ''}`}
         />
       </button>
 
       {abierto ? (
-        <div id={idPanel} className="border-t border-slate-200/70 px-4 pb-5 pt-4">
+        <div id={idPanel} className="border-t border-linea px-4 pb-5 pt-4">
           <ul className="space-y-1.5">
             {(['A', 'B', 'C', 'D'] as const).map((letra) => {
               const esCorrecta = letra === item.respuesta_correcta;
@@ -84,20 +84,20 @@ export function RepasoPregunta({
                   key={letra}
                   className={`flex gap-2.5 rounded-lg px-3 py-2 text-[13.5px] leading-snug ${
                     esCorrecta
-                      ? 'bg-lime/15 text-slate-900'
+                      ? 'bg-ganado-suave text-texto'
                       : esTuya
-                        ? 'bg-rose-100/70 text-slate-900'
-                        : 'text-slate-500'
+                        ? 'bg-fallo-suave text-texto'
+                        : 'text-texto-apagado'
                   }`}
                 >
                   <span className="font-bold">{letra}</span>
                   <span className="flex-1">{item.opciones[letra]}</span>
                   {esCorrecta ? (
-                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-texto-apagado">
                       Correcta
                     </span>
                   ) : esTuya ? (
-                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-rose-600">
+                    <span className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-fallo">
                       Tu respuesta
                     </span>
                   ) : null}
@@ -106,11 +106,11 @@ export function RepasoPregunta({
             })}
           </ul>
 
-          <div className="mt-4 rounded-xl bg-white/90 p-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+          <div className="mt-4 rounded-medio bg-capa p-4">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-texto-apagado">
               Por qué
             </h4>
-            <p className="mt-1.5 whitespace-pre-wrap text-[13.5px] leading-[1.7] text-slate-700">
+            <p className="mt-1.5 whitespace-pre-wrap text-[13.5px] leading-[1.7] text-texto">
               {explicacion}
             </p>
           </div>

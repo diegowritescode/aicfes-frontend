@@ -46,6 +46,18 @@ export default {
 			'alerta-suave': 'hsl(var(--alerta-suave))',
 			foco: 'hsl(var(--foco))',
 
+			/* One colour per exam area — `colorDeArea` in the token
+			   file. Identities, not roles: a learner reads a chart by
+			   recognising which bar is theirs, so these must not move
+			   when the accent does. Surfaces only, never text. */
+			area: {
+				MAT: 'hsl(var(--area-MAT))',
+				LC: 'hsl(var(--area-LC))',
+				CN: 'hsl(var(--area-CN))',
+				SOC: 'hsl(var(--area-SOC))',
+				ING: 'hsl(var(--area-ING))'
+			},
+
 			/* ----------------------------------------------------------
 			   The template's names, pointed at the tokens.
 

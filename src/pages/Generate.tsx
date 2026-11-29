@@ -211,10 +211,10 @@ export default function Generate() {
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-8 lg:py-10">
         <header className="mb-7">
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
             Practicar un tema
           </h1>
-          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-texto-apagado">
             Elija el área, qué tan difícil la quiere y cuántas preguntas. Puede mezclar
             varias áreas en una misma práctica.
           </p>
@@ -229,25 +229,25 @@ export default function Generate() {
         {isLoading ? (
           <section
             aria-live="polite"
-            className="rounded-3xl border border-brand-soft bg-gradient-to-br from-wash/80 to-white p-8 text-center"
+            className="rounded-tarjeta border border-acento-suave bg-capa-alta p-8 text-center"
           >
-            <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-brand-bright" />
-            <h2 className="mt-4 text-[17px] font-bold text-slate-900">
+            <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-acento-texto" />
+            <h2 className="mt-4 text-[17px] font-bold text-texto">
               Estamos escribiendo sus preguntas
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-slate-600">
+            <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-texto-apagado">
               Cada pregunta se escribe y se revisa una por una, así que suele tardar entre
               medio minuto y dos minutos. No cierre esta pestaña.
             </p>
-            <p className="mt-5 font-mono text-[22px] tabular-nums text-slate-700">
+            <p className="mt-5 font-mono text-[22px] tabular-nums text-texto">
               {formatElapsed(elapsedSeconds)}
             </p>
             <button
               type="button"
               onClick={handleCancel}
-              className="mt-6 rounded-full border border-slate-300 px-6 py-2.5 text-[14px] font-semibold text-slate-700
-                transition-colors hover:bg-slate-50
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+              className="mt-6 rounded-pildora border border-borde-control px-6 py-2.5 text-[14px] font-semibold text-texto
+                transition-colors hover:bg-capa-alta
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
             >
               Cancelar
             </button>
@@ -257,19 +257,19 @@ export default function Generate() {
             {sections.map((section, index) => (
               <fieldset
                 key={section.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5"
+                className="rounded-medio border border-linea bg-capa p-5"
               >
                 <div className="mb-4 flex items-center justify-between">
-                  <legend className="text-[13px] font-bold text-slate-900">
+                  <legend className="text-[13px] font-bold text-texto">
                     {sections.length > 1 ? `Bloque ${index + 1}` : 'Qué quiere practicar'}
                   </legend>
                   {sections.length > 1 ? (
                     <button
                       type="button"
                       onClick={() => removeSection(section.id)}
-                      className="rounded px-2 py-1 text-[13px] font-semibold text-slate-500 transition-colors
-                        hover:text-rose-600
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                      className="rounded px-2 py-1 text-[13px] font-semibold text-texto-apagado transition-colors
+                        hover:text-alerta
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                     >
                       Quitar
                     </button>
@@ -278,7 +278,7 @@ export default function Generate() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor={`area-${section.id}`} className="text-[13px] font-medium text-slate-700">
+                    <Label htmlFor={`area-${section.id}`} className="text-[13px] font-medium text-texto">
                       Área
                     </Label>
                     <Select
@@ -299,7 +299,7 @@ export default function Generate() {
                   </div>
 
                   <div>
-                    <Label htmlFor={`dif-${section.id}`} className="text-[13px] font-medium text-slate-700">
+                    <Label htmlFor={`dif-${section.id}`} className="text-[13px] font-medium text-texto">
                       Qué tan difícil
                     </Label>
                     <Select
@@ -320,7 +320,7 @@ export default function Generate() {
                   </div>
 
                   <div>
-                    <Label htmlFor={`n-${section.id}`} className="text-[13px] font-medium text-slate-700">
+                    <Label htmlFor={`n-${section.id}`} className="text-[13px] font-medium text-texto">
                       Cuántas preguntas
                     </Label>
                     <Input
@@ -337,8 +337,8 @@ export default function Generate() {
                   </div>
 
                   <div>
-                    <Label htmlFor={`tema-${section.id}`} className="text-[13px] font-medium text-slate-700">
-                      Tema <span className="font-normal text-slate-400">(opcional)</span>
+                    <Label htmlFor={`tema-${section.id}`} className="text-[13px] font-medium text-texto">
+                      Tema <span className="font-normal text-texto-apagado">(opcional)</span>
                     </Label>
                     <Input
                       id={`tema-${section.id}`}
@@ -347,7 +347,7 @@ export default function Generate() {
                       value={section.tema}
                       onChange={(e) => updateSection(section.id, { tema: e.target.value })}
                     />
-                    <p className="mt-1.5 text-[12px] text-slate-500">
+                    <p className="mt-1.5 text-[12px] text-texto-apagado">
                       Déjelo vacío para ver de todo el área
                     </p>
                   </div>
@@ -359,9 +359,9 @@ export default function Generate() {
               <button
                 type="button"
                 onClick={addSection}
-                className="rounded-full border border-slate-300 px-5 py-2 text-[13.5px] font-semibold text-slate-700
-                  transition-colors hover:bg-slate-50
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                className="rounded-pildora border border-borde-control px-5 py-2 text-[13.5px] font-semibold text-texto
+                  transition-colors hover:bg-capa-alta
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
               >
                 Añadir otra área
               </button>
@@ -372,7 +372,7 @@ export default function Generate() {
               <p
                 aria-live="polite"
                 className={`text-[13.5px] font-semibold tabular-nums ${
-                  excede ? 'text-rose-600' : 'text-slate-500'
+                  excede ? 'text-alerta' : 'text-texto-apagado'
                 }`}
               >
                 {totalRequested} de {MAX_ITEMS} preguntas
@@ -380,12 +380,12 @@ export default function Generate() {
               </p>
             </div>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4">
+            <label className="flex cursor-pointer items-center justify-between rounded-medio border border-linea bg-capa px-5 py-4">
               <span>
-                <span className="block text-[14px] font-semibold text-slate-900">
+                <span className="block text-[14px] font-semibold text-texto">
                   Mezclar las preguntas
                 </span>
-                <span className="mt-0.5 block text-[12.5px] text-slate-500">
+                <span className="mt-0.5 block text-[12.5px] text-texto-apagado">
                   Como en el examen real, donde las áreas vienen revueltas
                 </span>
               </span>
@@ -404,10 +404,10 @@ export default function Generate() {
             <button
               type="submit"
               disabled={validSections.length === 0 || excede}
-              className="w-full rounded-full bg-brand-bright px-7 py-3.5 text-[15px] font-semibold text-white
+              className="w-full rounded-pildora bg-acento px-7 py-3.5 text-[15px] font-semibold text-white
                 shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.01]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-                disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:scale-100"
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
+                disabled:cursor-not-allowed disabled:bg-linea disabled:text-texto-apagado disabled:shadow-none disabled:hover:scale-100"
             >
               {validSections.length === 0
                 ? 'Elija un área y un nivel para empezar'

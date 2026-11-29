@@ -119,9 +119,11 @@ function SalirDeLaSesion() {
   const navegar = useNavigate();
   if (!isAuthenticated) return null;
   return (
+    /* Full size, not `compacto`. 40px is for a button inside a row
+       it does not own; the rail is a column with room to spare and
+       this is the only control in it. */
     <Boton
       variante="contorno"
-      tamano="compacto"
       alTocar={() => {
         logout();
         navegar('/login');

@@ -21,11 +21,15 @@ import {
 
 /** The five exam areas, each with its illustration and accent. */
 const AREAS = [
-  { id: 'MAT' as const, nombre: 'Matemáticas', n: 50, acento: 'from-brand-bright/10 to-cyan/10' },
-  { id: 'LC' as const, nombre: 'Lectura Crítica', n: 41, acento: 'from-cyan/12 to-brand-bright/8' },
-  { id: 'CN' as const, nombre: 'Ciencias Naturales', n: 58, acento: 'from-brand-soft/40 to-white' },
-  { id: 'SOC' as const, nombre: 'Sociales y Ciudadanas', n: 50, acento: 'from-brand-bright/8 to-brand-soft/30' },
-  { id: 'ING' as const, nombre: 'Inglés', n: 55, acento: 'from-cyan/10 to-brand-soft/25' },
+  /* The area's own colour, not a generic wash. The five cards used
+     to carry blue-to-cyan gradients that said nothing about which
+     subject they were; `colorDeArea` is the identity a learner
+     already reads in the progress chart. */
+  { id: 'MAT' as const, nombre: 'Matemáticas', n: 50, acento: 'bg-area-MAT' },
+  { id: 'LC' as const, nombre: 'Lectura Crítica', n: 41, acento: 'bg-area-LC' },
+  { id: 'CN' as const, nombre: 'Ciencias Naturales', n: 58, acento: 'bg-area-CN' },
+  { id: 'SOC' as const, nombre: 'Sociales y Ciudadanas', n: 50, acento: 'bg-area-SOC' },
+  { id: 'ING' as const, nombre: 'Inglés', n: 55, acento: 'bg-area-ING' },
 ];
 
 /** Cards that lift and tilt toward the cursor. */
@@ -38,14 +42,14 @@ function TarjetaArea({ area, i }: { area: (typeof AREAS)[number]; i: number }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -6 }}
-      className={`group relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br ${area.acento} p-6`}
+      className={`group relative overflow-hidden rounded-medio border border-linea bg-gradient-to-br ${area.acento} p-6`}
     >
       <div className="h-28 w-full">
         <Ilustracion className="transition-transform duration-500 group-hover:scale-105" />
       </div>
-      <h3 className="mt-5 text-[17px] font-bold tracking-tight text-slate-900">{area.nombre}</h3>
-      <p className="mt-1 text-[13px] text-slate-600">
-        <span className="font-bold text-brand-bright">{area.n}</span> preguntas en el examen real
+      <h3 className="mt-5 text-[17px] font-bold tracking-tight text-texto">{area.nombre}</h3>
+      <p className="mt-1 text-[13px] text-texto-apagado">
+        <span className="font-bold text-acento-texto">{area.n}</span> preguntas en el examen real
       </p>
     </motion.article>
   );
@@ -67,11 +71,11 @@ function Pildora({
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className={`absolute hidden items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap text-slate-700 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.18)] sm:inline-flex ${className}`}
+      className={`absolute hidden items-center gap-1.5 rounded-lg bg-capa px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap text-texto shadow-[0_4px_16px_-4px_rgba(15,23,42,0.18)] sm:inline-flex ${className}`}
     >
-      {flecha === 'izquierda' && <span aria-hidden className="text-brand-bright">◂</span>}
+      {flecha === 'izquierda' && <span aria-hidden className="text-acento-texto">◂</span>}
       {children}
-      {flecha === 'derecha' && <span aria-hidden className="text-brand-bright">▸</span>}
+      {flecha === 'derecha' && <span aria-hidden className="text-acento-texto">▸</span>}
     </motion.span>
   );
 }
@@ -81,10 +85,10 @@ function Eyebrow({ children, light = false }: { children: string; light?: boolea
   return (
     <p
       className={`mb-4 inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.18em] uppercase ${
-        light ? 'text-cyan-light' : 'text-brand-bright'
+        light ? 'text-acento-suave' : 'text-acento-texto'
       }`}
     >
-      <span className={`h-px w-7 ${light ? 'bg-cyan-light/60' : 'bg-brand-bright/50'}`} />
+      <span className={`h-px w-7 ${light ? 'bg-acento-suave' : 'bg-acento'}`} />
       {children}
     </p>
   );
@@ -96,17 +100,17 @@ function Eyebrow({ children, light = false }: { children: string; light?: boolea
  */
 function QuestionMock() {
   return (
-    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white p-5 shadow-2xl shadow-brand/30">
+    <div className="w-full max-w-md rounded-medio border border-linea bg-capa p-5 shadow-[0_20px_40px_-10px_hsl(248_30%_40%/0.30)]">
       <div className="mb-3 flex items-center justify-between">
-        <span className="rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand">
+        <span className="rounded-pildora bg-acento-suave px-2.5 py-1 text-[11px] font-semibold text-acento-texto">
           Matemáticas
         </span>
-        <span className="text-[11px] text-slate-400">Pregunta 3 de 10</span>
+        <span className="text-[11px] text-texto-apagado">Pregunta 3 de 10</span>
       </div>
-      <p className="mb-3 rounded-lg bg-slate-50 p-3 text-[12.5px] leading-relaxed text-slate-600">
+      <p className="mb-3 rounded-lg bg-capa-alta p-3 text-[12.5px] leading-relaxed text-texto-apagado">
         Un pintor cobra 150 000 pesos por pintar una habitación de 4 m por 3 m.
       </p>
-      <p className="mb-4 text-[14px] font-semibold text-slate-900">
+      <p className="mb-4 text-[14px] font-semibold text-texto">
         ¿Cuánto cobrará por un salón de 6 m por 5 m?
       </p>
       <div className="space-y-2">
@@ -120,19 +124,19 @@ function QuestionMock() {
             key={letter as string}
             className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 text-[13px] ${
               correct
-                ? 'border-lime bg-lime/10 font-medium text-slate-900'
-                : 'border-slate-200 text-slate-600'
+                ? 'border-ganado bg-ganado font-medium text-texto'
+                : 'border-linea text-texto-apagado'
             }`}
           >
             <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
-                correct ? 'bg-lime text-slate-900' : 'bg-slate-100 text-slate-500'
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-pildora text-[11px] font-bold ${
+                correct ? 'bg-ganado text-texto' : 'bg-capa-alta text-texto-apagado'
               }`}
             >
               {letter as string}
             </span>
             {text as string}
-            {correct ? <span className="ml-auto text-[11px] font-semibold text-lime">✓</span> : null}
+            {correct ? <span className="ml-auto text-[11px] font-semibold text-ganado">✓</span> : null}
           </div>
         ))}
       </div>
@@ -144,9 +148,13 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* ── Navigation ─────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-lg">
+      <header className="sticky top-0 z-50 border-b border-linea bg-capa backdrop-blur-lg">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3">
-          <Link to="/" aria-label="AICFES, inicio">
+          <Link
+            to="/"
+            aria-label="AICFES, inicio"
+            className="inline-flex min-h-control items-center rounded-medio outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-capa"
+          >
             <Logo />
           </Link>
           <div className="hidden items-center gap-7 lg:flex">
@@ -154,7 +162,7 @@ export default function Landing() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-[13.5px] font-medium text-slate-600 transition-colors hover:text-brand"
+                className="inline-flex min-h-control items-center text-[13.5px] font-medium text-texto-apagado transition-colors hover:text-acento-texto"
               >
                 {l.label}
               </a>
@@ -163,13 +171,13 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <Link
               to="/login"
-              className="rounded-lg px-4 py-2 text-[13.5px] font-semibold text-slate-700 transition-colors hover:text-brand"
+              className="inline-flex min-h-control items-center rounded-lg px-4 text-[13.5px] font-semibold text-texto transition-colors hover:text-acento-texto"
             >
               Entrar
             </Link>
             <Link
               to="/registro"
-              className="rounded-lg bg-brand-bright px-4 py-2 text-[13.5px] font-semibold text-white shadow-lg shadow-brand-bright/25 transition-transform hover:scale-[1.03]"
+              className="inline-flex min-h-control items-center rounded-lg bg-acento px-4 text-[13.5px] font-semibold text-sobre-acento shadow-[0_10px_24px_-6px_hsl(248_30%_40%/0.25)] transition-transform hover:scale-[1.03]"
             >
               Crear cuenta
             </Link>
@@ -206,36 +214,36 @@ export default function Landing() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 py-1.5 pr-3.5 pl-1.5 text-[12.5px] font-medium text-slate-600 shadow-sm backdrop-blur">
-              <span className="rounded-full bg-brand-bright px-2.5 py-1 text-[11px] font-bold text-white">
+            <p className="mb-6 inline-flex items-center gap-2 rounded-pildora border border-white/70 bg-capa py-1.5 pr-3.5 pl-1.5 text-[12.5px] font-medium text-texto-apagado shadow-sm backdrop-blur">
+              <span className="rounded-pildora bg-acento px-2.5 py-1 text-[11px] font-bold text-white">
                 Nuevo
               </span>
               {hero.eyebrow}
-              <span aria-hidden className="text-slate-400">›</span>
+              <span aria-hidden className="text-texto-apagado">›</span>
             </p>
 
-            <h1 className="text-[clamp(2.3rem,6vw,4rem)] leading-[1.05] font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-[clamp(2.3rem,6vw,4rem)] leading-[1.05] font-extrabold tracking-tight text-texto">
               {hero.titleLine1}
               <br />
-              <span className="text-brand-bright">{hero.titleLine2}</span>
+              <span className="text-acento-texto">{hero.titleLine2}</span>
               <br />
               {hero.titleAccent}
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-[15.5px] leading-relaxed text-slate-600">
+            <p className="mx-auto mt-6 max-w-xl text-[15.5px] leading-relaxed text-texto-apagado">
               {hero.body}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/registro"
-                className="rounded-full bg-brand-bright px-7 py-3 text-[14.5px] font-semibold text-white shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.03]"
+                className="rounded-pildora bg-acento px-7 py-3 text-[14.5px] font-semibold text-white shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.03]"
               >
                 {hero.primary}
               </Link>
               <a
                 href="#como"
-                className="rounded-full border border-brand-bright/40 bg-white/70 px-6 py-3 text-[14.5px] font-semibold text-brand-bright backdrop-blur transition-colors hover:bg-white"
+                className="rounded-pildora border border-acento bg-capa px-6 py-3 text-[14.5px] font-semibold text-acento-texto backdrop-blur transition-colors hover:bg-capa"
               >
                 {hero.secondary}
               </a>
@@ -244,13 +252,13 @@ export default function Landing() {
         </div>
 
         {/* The trust bar, on white as in the reference. */}
-        <div className="relative border-t border-slate-200/70 bg-white py-7">
-          <p className="mb-5 text-center text-[12.5px] text-slate-500">
+        <div className="relative border-t border-linea bg-capa py-7">
+          <p className="mb-5 text-center text-[12.5px] text-texto-apagado">
             Construido sobre los cuadernillos oficiales del Saber 11
           </p>
           <ul className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-9 gap-y-4 px-5">
             {ticker.slice(0, 6).map((t) => (
-              <li key={t} className="text-[13.5px] font-semibold text-slate-400">
+              <li key={t} className="text-[13.5px] font-semibold text-texto-apagado">
                 {t}
               </li>
             ))}
@@ -259,27 +267,27 @@ export default function Landing() {
       </section>
 
       {/* ── The problem ────────────────────────────────────────── */}
-      <section id="problema" className="border-b border-slate-200/70 bg-white py-20 lg:py-28">
+      <section id="problema" className="border-b border-linea bg-capa py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <Eyebrow>{problem.eyebrow}</Eyebrow>
-            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               {problem.title}{' '}
-              <span className="text-brand-bright">{problem.titleAccent}</span>
+              <span className="text-acento-texto">{problem.titleAccent}</span>
             </h2>
-            <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-slate-600">
+            <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-texto-apagado">
               {problem.body}
             </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-medio bg-linea sm:grid-cols-2 lg:grid-cols-4">
             {problem.stats.map((s, i) => (
               <Reveal key={s.value} delay={i * 90}>
-                <div className="h-full bg-white p-6">
-                  <p className="text-[2.6rem] leading-none font-extrabold tracking-tight text-brand">
+                <div className="h-full bg-capa p-6">
+                  <p className="text-[2.6rem] leading-none font-extrabold tracking-tight text-acento-texto">
                     {s.value}
                   </p>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{s.label}</p>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-texto-apagado">{s.label}</p>
                 </div>
               </Reveal>
             ))}
@@ -288,13 +296,13 @@ export default function Landing() {
       </section>
 
       {/* ── The five areas ─────────────────────────────────────── */}
-      <section className="border-b border-slate-200/70 bg-white py-20 lg:py-28">
+      <section className="border-b border-linea bg-capa py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <Eyebrow>Las cinco áreas</Eyebrow>
-            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               Todo lo que evalúa el Saber 11,{' '}
-              <span className="bg-gradient-to-r from-brand-bright to-cyan bg-clip-text text-transparent">
+              <span className="text-acento-texto">
                 con el peso que tiene de verdad.
               </span>
             </h2>
@@ -308,13 +316,13 @@ export default function Landing() {
       </section>
 
       {/* ── How it works ───────────────────────────────────────── */}
-      <section id="como" className="border-b border-slate-200/70 py-20 lg:py-28">
+      <section id="como" className="border-b border-linea py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <Eyebrow>{steps.eyebrow}</Eyebrow>
-            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               {steps.title}{' '}
-              <span className="text-brand-bright">{steps.titleAccent}</span>
+              <span className="text-acento-texto">{steps.titleAccent}</span>
             </h2>
           </Reveal>
 
@@ -322,15 +330,15 @@ export default function Landing() {
             {steps.items.map((step, i) => (
               <Reveal key={step.n} delay={i * 80}>
                 <article
-                  className={`grid gap-6 rounded-2xl p-7 sm:grid-cols-[auto_1fr] sm:p-9 ${
+                  className={`grid gap-6 rounded-medio p-7 sm:grid-cols-[auto_1fr] sm:p-9 ${
                     i % 2 === 0
-                      ? 'bg-gradient-to-br from-brand-bright to-cyan text-white'
-                      : 'border border-slate-200 bg-white'
+                      ? 'bg-acento text-sobre-acento'
+                      : 'border border-linea bg-capa'
                   }`}
                 >
                   <span
                     className={`text-[2.8rem] leading-none font-extrabold tracking-tight ${
-                      i % 2 === 0 ? 'text-white/25' : 'text-slate-200'
+                      i % 2 === 0 ? 'text-acento-suave' : 'text-linea'
                     }`}
                   >
                     {step.n}
@@ -338,14 +346,14 @@ export default function Landing() {
                   <div>
                     <h3
                       className={`text-[1.35rem] font-bold tracking-tight ${
-                        i % 2 === 0 ? 'text-white' : 'text-slate-900'
+                        i % 2 === 0 ? 'text-white' : 'text-texto'
                       }`}
                     >
                       {step.title}
                     </h3>
                     <p
                       className={`mt-2.5 max-w-2xl text-[15px] leading-relaxed ${
-                        i % 2 === 0 ? 'text-white/85' : 'text-slate-600'
+                        i % 2 === 0 ? 'text-white/85' : 'text-texto-apagado'
                       }`}
                     >
                       {step.body}
@@ -359,22 +367,22 @@ export default function Landing() {
       </section>
 
       {/* ── What is inside ─────────────────────────────────────── */}
-      <section className="border-b border-slate-200/70 bg-gradient-to-b from-wash/60 to-white py-20 lg:py-28">
+      <section className="border-b border-linea bg-fondo py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal className="text-center">
             <Eyebrow>{features.eyebrow}</Eyebrow>
-            <h2 className="mx-auto max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="mx-auto max-w-3xl text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               {features.title}{' '}
-              <span className="text-brand-bright">{features.titleAccent}</span>
+              <span className="text-acento-texto">{features.titleAccent}</span>
             </h2>
           </Reveal>
 
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {features.items.map((f, i) => (
               <Reveal key={f.title} delay={(i % 4) * 70}>
-                <article className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.12)] transition-all hover:-translate-y-1 hover:border-brand-bright/30 hover:shadow-[0_12px_28px_-12px_rgba(37,99,235,0.3)]">
-                  <h3 className="text-[15px] font-bold text-slate-900">{f.title}</h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">{f.body}</p>
+                <article className="h-full rounded-medio border border-linea bg-capa p-6 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.12)] transition-all hover:-translate-y-1 hover:border-acento hover:shadow-[0_12px_28px_-12px_rgba(37,99,235,0.3)]">
+                  <h3 className="text-[15px] font-bold text-texto">{f.title}</h3>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-texto-apagado">{f.body}</p>
                 </article>
               </Reveal>
             ))}
@@ -383,47 +391,47 @@ export default function Landing() {
       </section>
 
       {/* ── Simulations ────────────────────────────────────────── */}
-      <section id="simulacros" className="border-b border-slate-200/70 bg-white py-20 lg:py-28">
+      <section id="simulacros" className="border-b border-linea bg-capa py-20 lg:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
           <Reveal>
             <Eyebrow>{simulacro.eyebrow}</Eyebrow>
-            <h2 className="text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               {simulacro.title}{' '}
-              <span className="text-brand-bright">{simulacro.titleAccent}</span>
+              <span className="text-acento-texto">{simulacro.titleAccent}</span>
             </h2>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-slate-600">
+            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-texto-apagado">
               {simulacro.body}
             </p>
             <Link
               to="/registro"
-              className="mt-8 inline-block rounded-full bg-brand-bright px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.03]"
+              className="mt-8 inline-block rounded-pildora bg-acento px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.03]"
             >
               Hacer un simulacro
             </Link>
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <p className="mb-5 text-[11px] font-bold tracking-[0.16em] text-slate-400 uppercase">
+            <div className="rounded-medio border border-linea bg-capa-alta p-6">
+              <p className="mb-5 text-[11px] font-bold tracking-[0.16em] text-texto-apagado uppercase">
                 Estructura del examen real
               </p>
               <ul className="space-y-3.5">
                 {simulacro.areas.map((a) => (
                   <li key={a.area}>
                     <div className="mb-1.5 flex items-baseline justify-between">
-                      <span className="text-[14px] font-semibold text-slate-700">{a.area}</span>
-                      <span className="text-[13px] font-bold text-brand tabular-nums">{a.n}</span>
+                      <span className="text-[14px] font-semibold text-texto">{a.area}</span>
+                      <span className="text-[13px] font-bold text-acento-texto tabular-nums">{a.n}</span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+                    <div className="h-2 overflow-hidden rounded-pildora bg-linea">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand to-cyan"
+                        className="h-full rounded-pildora bg-acento"
                         style={{ width: `${(a.n / 58) * 100}%` }}
                       />
                     </div>
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 border-t border-slate-200 pt-4 text-[12.5px] text-slate-500">
+              <p className="mt-6 border-t border-linea pt-4 text-[12.5px] text-texto-apagado">
                 {simulacro.note}
               </p>
             </div>
@@ -432,11 +440,11 @@ export default function Landing() {
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────────── */}
-      <section id="faq" className="border-b border-slate-200/70 py-20 lg:py-28">
+      <section id="faq" className="border-b border-linea py-20 lg:py-28">
         <div className="mx-auto max-w-3xl px-5">
           <Reveal>
             <Eyebrow>{faq.eyebrow}</Eyebrow>
-            <h2 className="text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-[clamp(1.9rem,4vw,2.9rem)] leading-tight font-extrabold tracking-tight text-texto">
               {faq.title}
             </h2>
           </Reveal>
@@ -444,17 +452,17 @@ export default function Landing() {
           <div className="mt-10 space-y-3">
             {faq.items.map((item, i) => (
               <Reveal key={item.q} delay={i * 60}>
-                <details className="group rounded-xl border border-slate-200 bg-white px-5 py-4 transition-colors open:border-brand/30">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-slate-900">
+                <details className="group rounded-medio border border-linea bg-capa px-5 py-4 transition-colors open:border-acento">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-texto">
                     {item.q}
                     <span
                       aria-hidden
-                      className="shrink-0 text-xl leading-none text-brand-bright transition-transform group-open:rotate-45"
+                      className="shrink-0 text-xl leading-none text-acento-texto transition-transform group-open:rotate-45"
                     >
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">{item.a}</p>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-texto-apagado">{item.a}</p>
                 </details>
               </Reveal>
             ))}
@@ -463,24 +471,24 @@ export default function Landing() {
       </section>
 
       {/* ── Closing ────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-bright to-cyan py-20 lg:py-28">
+      <section className="relative overflow-hidden bg-acento py-20 lg:py-28">
         <div aria-hidden className="grid-paper absolute inset-0 opacity-20" />
         <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
           <h2 className="text-[clamp(2rem,5vw,3.2rem)] leading-tight font-extrabold tracking-tight text-white">
             {closing.title}{' '}
-            <span className="text-cyan-light">{closing.titleAccent}</span>
+            <span className="text-acento-suave">{closing.titleAccent}</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-[16.5px] text-white/85">{closing.body}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               to="/registro"
-              className="rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-brand-bright shadow-xl transition-transform hover:scale-[1.03]"
+              className="rounded-pildora bg-capa px-8 py-3.5 text-[15px] font-bold text-acento-texto shadow-xl transition-transform hover:scale-[1.03]"
             >
               {closing.primary}
             </Link>
             <Link
               to="/login"
-              className="rounded-full border border-white/40 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+              className="rounded-pildora border border-white/40 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-capa"
             >
               {closing.secondary}
             </Link>
@@ -489,10 +497,10 @@ export default function Landing() {
       </section>
 
       {/* ── Footer ─────────────────────────────────────────────── */}
-      <footer className="border-t border-slate-200 bg-white py-10">
+      <footer className="border-t border-linea bg-capa py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between">
           <Logo />
-          <p className="max-w-md text-[12px] leading-relaxed text-slate-500">{disclaimer}</p>
+          <p className="max-w-md text-[12px] leading-relaxed text-texto-apagado">{disclaimer}</p>
         </div>
       </footer>
     </div>

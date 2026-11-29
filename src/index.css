@@ -45,6 +45,16 @@
     --alerta-suave: 349 81% 95.9%;  /* #fdecef */
     --foco: 248 69% 61%;  /* #6a57e0 */
 
+    /* One colour per exam area. Identities, not roles: a learner
+       reads a progress chart by recognising which bar is theirs, so
+       these must not move when the accent does. Surfaces only — at
+       these values none carries body text at 4,5:1. */
+    --area-MAT: 228 84% 62.5%;  /* #4f6ef0 */
+    --area-LC: 258 90% 66.3%;  /* #8b5cf6 */
+    --area-CN: 160 84% 33.9%;  /* #0e9f6e */
+    --area-SOC: 31 72% 49.6%;  /* #d98324 */
+    --area-ING: 343 51% 52.4%;  /* #c4476b */
+
     /* --------------------------------------------------------------
        What shadcn's primitives read.
 
