@@ -17,13 +17,28 @@ export function Progreso({
   total,
   recargo = 0,
   etiqueta,
+  dicho,
 }: {
   hechas: number;
   total: number;
   /** Extra questions added by failing. Drawn amber at the tail. */
   recargo?: number;
-  /** Overrides «3 de 10». */
+  /** Overrides the visible «3 de 10». */
   etiqueta?: string;
+  /**
+   * What a screen reader announces instead of «Progreso».
+   *
+   * Separate from `etiqueta`, which is what the eye reads. «3 de
+   * 5» beside the bar is enough when the subject is in the header
+   * above it; a screen reader lands on the bar with no header in
+   * earshot, so «Pregunta 3 de 5, Matemáticas» is the useful
+   * version — and it is too long to print beside a bar.
+   *
+   * The app calls this prop `dicho` and passes exactly these
+   * sentences; keeping the name means a screen ports without
+   * rewording its accessibility.
+   */
+  dicho?: string;
 }) {
   const base = Math.max(total, 1);
   const hechoPorc = Math.min(100, (hechas / base) * 100);
@@ -37,7 +52,7 @@ export function Progreso({
         aria-valuenow={hechas}
         aria-valuemin={0}
         aria-valuemax={total}
-        aria-label="Progreso"
+        aria-label={dicho ?? 'Progreso'}
       >
         <div className="flex h-full">
           <div

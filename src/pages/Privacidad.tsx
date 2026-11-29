@@ -153,7 +153,14 @@ export default function Privacidad() {
               </Texto>
             </div>
             <Interruptor
-              valor={perfil.progresoPublico}
+              /* `?? false`, and the direction matters. The schema
+                 defaults this to false precisely so an older
+                 server never makes the switch read as «on», and
+                 the type is optional on the way in. Showing «on»
+                 over an absent value would tell a minor their
+                 level and subjects are public when nobody said
+                 so — or the reverse. Absent means off. */
+              valor={perfil.progresoPublico ?? false}
               alCambiar={(v) => void perfilDuelos.cambiarProgresoPublico(v)}
               etiqueta="Mostrar mi progreso a quien abra mi perfil"
             />

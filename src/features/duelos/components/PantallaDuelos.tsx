@@ -345,7 +345,16 @@ function Vacio() {
  * someone «no puedes retar» without which one would leave them
  * stuck.
  */
-function Puerta({ perfil }: { perfil: PerfilDeDuelos }) {
+function Puerta({
+  perfil,
+}: {
+  /* Only the two fields it reads, rather than the whole profile.
+     `PerfilDeDuelos` has `progresoPublico` as a Zod output — always
+     present after parsing, optional on the way in — and demanding
+     the full type here made a gate that shows one of two sentences
+     depend on a field it never looks at. */
+  perfil: { alias: string | null; tutorAutorizoEn: string | null };
+}) {
   const faltaAutorizacion = perfil.tutorAutorizoEn === null;
 
   return (
