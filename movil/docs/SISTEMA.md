@@ -17,7 +17,7 @@ src/shared/ui/
   atomos/            Boton Texto Chip Avatar Insignia
   moleculas/         Opcion Explicacion Progreso Tarjeta Cifra
                      Contexto Encabezado FilaMateria BarraRespuesta
-  organismos/        Personaje/ BarraPestanas
+  organismos/        BarraPestanas
   index.ts           the public surface — screens import from here
 ```
 
@@ -91,10 +91,37 @@ exist rather than each screen rolling its own:
     {respondida ? <Explicacion …/> : null}
   </ScrollView>
   <BarraRespuesta>
-    <Boton …>{/* Elige una opción → Responder → Siguiente */}</Boton>
+    <Boton …>{/* Elige una opción → Siguiente */}</Boton>
   </BarraRespuesta>
 </SafeAreaView>
 ```
+
+### Cómo se responde: el toque es la respuesta
+
+En las pantallas de estudio —el peaje, entrenar, repaso, el error del
+día— **tocar una opción la responde**. No hay un segundo toque para
+confirmar, y no se puede cambiar: un intento, veredicto al instante.
+
+La razón está escrita en `TarjetaErrorDelDia`: «dejar que siga
+intentando hasta que el borde se ponga verde le enseña el borde, no la
+pregunta». Y el problema de tocar sin leer, que Diego reportó del peaje
+el primer día, se resolvió **encareciendo el fallo**, no poniendo un
+paso delante.
+
+Hasta el 28 de noviembre de 2026 esta sección decía «Elige una opción →
+Responder → Siguiente», y entrenar era la única pantalla que lo hacía.
+Las otras tres resolvían al tocar. El documento describía una pantalla,
+no una regla compartida — y entrenar se contradecía con su propia
+portada, que promete «Sabes al instante si acertaste». Se unificó con
+el peaje. Lo fija `shared/arquitectura/un-solo-patron-de-respuesta.test.ts`.
+
+**Las pantallas calificadas son otra cosa y no se tocaron.** El duelo y
+el simulacro nunca dan veredicto ahí: en un duelo, decirle al primero
+si acertó mientras el segundo sigue respondiendo sería regalarle la
+respuesta; en un simulacro, pintar la correcta sería filtrar el
+solucionario. La contrarreloj confirma para avanzar y paga el veredicto
+al final, en el repaso de la ronda, porque pararse a leer una
+explicación es lo contrario de lo que ese modo entrena.
 
 The button lives **outside** the scroll view. With a 1200-character stimulus and
 four options it otherwise lands at the end of a screen and a half of scrolling,

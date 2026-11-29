@@ -40,6 +40,13 @@ export default function Test() {
   } = useTest();
 
   const [respondida, setRespondida] = useState(false);
+  /* Which option holds the group's tab stop.
+
+     Was derived from `selectedAnswer`, which worked while choosing
+     and answering were two steps. They are one now: deriving it
+     would mean the focus could only move by answering, so arrow
+     keys would submit. It resets to A on every question. */
+  const [letraFoco, setLetraFoco] = useState<AnswerKey>('A');
   const [elapsedTime, setElapsedTime] = useState(0);
   const [confirmarSalida, setConfirmarSalida] = useState(false);
   const [tutoriaAbierta, setTutoriaAbierta] = useState(false);
@@ -232,36 +239,53 @@ export default function Test() {
 
   const bloqueado = respondida || (timeLimitSeconds !== null && remainingSeconds === 0);
 
-  const handleAnswerClick = useCallback(
-    (key: AnswerKey) => {
+  /**
+   * Answering, in one step.
+   *
+   * This used to be two: `handleAnswerClick` recorded the choice and
+   * a «Responder» button revealed the verdict. The app removed that
+   * same pattern, because the screen that launches a drill promises
+   * «Sabes al instante si acertaste» and a confirm step makes the
+   * promise false. One attempt, the verdict at once: letting a
+   * learner keep trying until the border turns green teaches the
+   * border, not the question.
+   *
+   * Takes the letter rather than reading `selectedAnswer`, because
+   * `selectAnswer` is async state and the submit used to run against
+   * the previous render's value.
+   */
+  const responder = useCallback(
+    (letra: AnswerKey) => {
       if (bloqueado) return;
-      selectAnswer(key);
-    },
-    [bloqueado, selectAnswer]
-  );
-
-  const handleSubmitAnswer = useCallback(() => {
-    if (!selectedAnswer || bloqueado) return;
+      selectAnswer(letra);
 
     /* Getting it right after being tutored closes that conversation.
        Recorded separately from a first-try correct answer: "lo sacó
        tras explicárselo" is a different thing to know about a learner
        than "lo sabía". */
-    if (
-      opcionTutoria &&
-      currentQuestion?.id &&
-      selectedAnswer === currentQuestion.respuesta_correcta
-    ) {
-      void marcarTutoriaResuelta(currentQuestion.id);
-      setOpcionTutoria(null);
-    }
+      if (
+        opcionTutoria &&
+        currentQuestion?.id &&
+        letra === currentQuestion.respuesta_correcta
+      ) {
+        void marcarTutoriaResuelta(currentQuestion.id);
+        setOpcionTutoria(null);
+      }
 
-    confirmAnswer();
-    setRespondida(true);
-  }, [selectedAnswer, bloqueado, confirmAnswer, opcionTutoria, currentQuestion]);
+      /* `confirmAnswer` reads the answer the context just took, so
+         the order here matters: select, then confirm. */
+      confirmAnswer(letra);
+      setRespondida(true);
+    },
+    [bloqueado, selectAnswer, confirmAnswer, opcionTutoria, currentQuestion]
+  );
 
   const handleNext = useCallback(() => {
     setRespondida(false);
+    /* Back to A. Without this the tab stop stays on the letter the
+       last question was answered with, so the next question opens
+       with a different option focused each time. */
+    setLetraFoco('A');
     if (isLastQuestion()) {
       navigate('/results');
     } else {
@@ -269,11 +293,24 @@ export default function Test() {
     }
   }, [isLastQuestion, navigate, nextQuestion]);
 
-  /* Keyboard: A–D choose, arrows move through the group, Enter
-     submits. Arrow support is new — a radiogroup that ignores arrow
-     keys is broken by every accessibility guideline there is, and
-     the shortcuts are now printed on screen so they are findable
-     rather than secret. */
+  /**
+   * Keyboard.
+   *
+   * A–D answer, the same as clicking: the letter IS the answer now,
+   * so a key that only selected would behave differently from the
+   * mouse on the same screen.
+   *
+   * Arrows move the focus and nothing else. A radiogroup that
+   * ignores arrow keys is broken by every accessibility guideline
+   * there is — but arrowing used to call `selectAnswer`, and with
+   * one-step answering that would submit an answer the learner was
+   * only scrolling past. Moving focus is what arrows are for.
+   *
+   * Enter answers whatever has focus, which is how a radio works.
+   *
+   * The shortcuts are printed on screen: a feature nobody can
+   * discover is not a feature.
+   */
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (!currentQuestion || bloqueado) return;
@@ -284,34 +321,35 @@ export default function Test() {
       if (['a', 'b', 'c', 'd'].includes(key)) {
         e.preventDefault();
         const letra = key.toUpperCase() as AnswerKey;
-        selectAnswer(letra);
         opcionesRef.current[letra]?.focus();
+        responder(letra);
         return;
       }
 
       if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) {
         e.preventDefault();
         const paso = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-        const actual = selectedAnswer ? LETRAS.indexOf(selectedAnswer) : -1;
-        const siguiente = (actual + paso + LETRAS.length) % LETRAS.length;
-        const letra = LETRAS[siguiente];
-        selectAnswer(letra);
+        const actual = LETRAS.indexOf(letraFoco);
+        const letra = LETRAS[(actual + paso + LETRAS.length) % LETRAS.length];
+        /* Focus only. Answering here would submit an option the
+           learner is reading past. */
+        setLetraFoco(letra);
         opcionesRef.current[letra]?.focus();
         return;
       }
 
-      if (e.key === 'Enter' && selectedAnswer) {
+      if (e.key === 'Enter') {
         e.preventDefault();
-        handleSubmitAnswer();
+        responder(letraFoco);
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [currentQuestion, bloqueado, selectedAnswer, selectAnswer, handleSubmitAnswer]);
+  }, [currentQuestion, bloqueado, letraFoco, responder]);
 
   if (!currentQuestion) {
     return (
-      <div className="min-h-screen bg-wash/40 p-4 lg:p-8">
+      <div className="min-h-screen bg-fondo p-4 lg:p-8">
         <QuestionSkeleton />
       </div>
     );
@@ -327,12 +365,8 @@ export default function Test() {
     return 'descartada';
   };
 
-  // The tab stop sits on the chosen option, or on A before anything
-  // is chosen, so Tab reaches the group once and arrows do the rest.
-  const letraFoco = selectedAnswer ?? 'A';
-
   return (
-    <div className="flex min-h-screen flex-col bg-wash/40">
+    <div className="flex min-h-screen flex-col bg-fondo">
       <BarraExamen
         numero={currentQuestionIndex + 1}
         total={questions.length}
@@ -354,7 +388,12 @@ export default function Test() {
           : ''}
       </p>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:py-8">
+      {/* 640px: wider than the 560 of `control.anchoMaximo`, which
+          is a column of prose, and narrower than the template's 768.
+          This screen carries a stimulus, sometimes a figure, and
+          four option rows — at 560 the options wrapped to three
+          lines, at 768 the stem ran past a comfortable measure. */}
+      <main className="mx-auto w-full max-w-[640px] flex-1 px-4 py-6 sm:py-8">
         <div className="space-y-5">
           <Enunciado item={currentQuestion} />
 
@@ -372,7 +411,7 @@ export default function Test() {
                 estado={estadoDe(letra)}
                 bloqueada={bloqueado}
                 esFoco={letraFoco === letra}
-                onElegir={() => handleAnswerClick(letra)}
+                onElegir={() => responder(letra)}
                 refBoton={(nodo) => {
                   opcionesRef.current[letra] = nodo;
                 }}
@@ -397,37 +436,22 @@ export default function Test() {
               }
             />
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              {/* The shortcuts were already implemented and entirely
-                  invisible. A feature nobody can discover is not a
-                  feature. */}
-              <p className="text-[12.5px] text-slate-500">
-                Teclas{' '}
-                <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
-                  A
-                </kbd>
-                –
-                <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
-                  D
-                </kbd>{' '}
-                para elegir,{' '}
-                <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
-                  Enter
-                </kbd>{' '}
-                para responder
-              </p>
-              <button
-                type="button"
-                onClick={handleSubmitAnswer}
-                disabled={!selectedAnswer}
-                className="rounded-full bg-brand-bright px-8 py-3 text-[14.5px] font-semibold text-white
-                  shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-                  disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:scale-100"
-              >
-                Responder
-              </button>
-            </div>
+            /* No «Responder» button. The click is the answer, so a
+               button to submit what was already answered has nothing
+               to do. What is left is the shortcut hint, which was
+               implemented and entirely invisible before — a feature
+               nobody can discover is not a feature. */
+            <p className="pt-1 text-[13px] text-texto-apagado">
+              Teclas{' '}
+              <kbd className="rounded-chico border border-linea bg-capa px-1.5 py-0.5 font-mono text-[11px] text-texto">
+                A
+              </kbd>
+              –
+              <kbd className="rounded-chico border border-linea bg-capa px-1.5 py-0.5 font-mono text-[11px] text-texto">
+                D
+              </kbd>{' '}
+              para responder, flechas para moverte
+            </p>
           )}
         </div>
       </main>
@@ -455,6 +479,7 @@ export default function Test() {
                explanation is the honest measure, and overwriting it
                would make the profile read better than the student. */
             setRespondida(false);
+            setLetraFoco('A');
             reintentarPregunta();
           }}
         />

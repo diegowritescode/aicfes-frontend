@@ -10,7 +10,6 @@ import {
   Encabezado,
   Explicacion,
   Opcion,
-  Personaje,
   Progreso,
   Tarjeta,
   Texto,
@@ -168,10 +167,6 @@ export function PantallaPeaje({
     return (
       <SafeAreaView className="flex-1 bg-fondo">
         <View className="flex-1 justify-center gap-5 px-5">
-          <View className="items-center">
-            <Personaje pose="espera" tamano={92} />
-          </View>
-
           <View className="gap-1">
             <Cifra valor={MINUTOS_DESBLOQUEO} unidad="minutos" tono="ganado" />
             {/* "De uso" is load-bearing and was not enough on its own:
@@ -298,24 +293,17 @@ export function PantallaPeaje({
         {/* The explanation, which is the part that teaches. Shown for
             a right answer too: knowing why it was right is not the
             same as having picked it. */}
+        {/* Full width. A 92pt character used to sit beside this in a
+            `flex-row`, and the explanation — the part that actually
+            teaches — got what was left, which on a phone is barely
+            half the screen for the only text here worth reading. */}
         {respondida ? (
-          /* The character beside the explanation, not floating in a
-              corner. At 56pt it was a stamp nobody could read; here
-              it is big enough to see the head go down on a mistake,
-              which is the whole point of having it. It still says
-              nothing — on top of Instagram, a creature that looked
-              pleased would read as mockery. */
-          <View className="flex-row items-start gap-3">
-            <Personaje pose={acerto ? 'acierto' : 'fallo'} tamano={92} />
-            <View className="flex-1">
-              <Explicacion
-                acerto={acerto}
-                titulo={acerto ? 'Esa es' : `Era ${pregunta.respuesta_correcta}`}
-              >
-                {explicacionDe(pregunta, elegida)}
-              </Explicacion>
-            </View>
-          </View>
+          <Explicacion
+            acerto={acerto}
+            titulo={acerto ? 'Esa es' : `Era ${pregunta.respuesta_correcta}`}
+          >
+            {explicacionDe(pregunta, elegida)}
+          </Explicacion>
         ) : null}
 
         {/* Said when a mistake lengthens the block. Without it the

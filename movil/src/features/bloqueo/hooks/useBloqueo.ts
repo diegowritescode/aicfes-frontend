@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 import { objetivosParaDesbloquear, type AppConSaldo } from '../model/saldos';
+import { decidirAplicar } from '../model/aplicar';
 import { nativo } from '../api/nativo';
 import { almacenPeaje } from '@/core/almacenamiento/peaje';
 import { necesitaDivulgacion, yaConsintio } from '../model/divulgacion';
@@ -235,14 +236,29 @@ export function useBloqueo() {
    * separate Block button leaves a state where something is picked
    * and nothing is blocked, and no label makes that clear.
    */
-  const aplicar = useCallback(async () => {
+  const aplicar = useCallback(async (restaurarTiempoGanado = false) => {
     setFallo(null);
 
     const meta = await nativo.cuantasApps(SELECCION);
-    const cuantas = meta.ok ? (meta.valor?.applicationCount ?? 0) : 0;
-    setAppsSeleccionadas(cuantas);
 
-    if (cuantas === 0) {
+    /* The branch decision lives in `decidirAplicar`, tested on its
+       own, because the version inlined here was wrong in a way no
+       test caught: `meta.ok === false` fell through to `cuantas = 0`
+       and called `unblockAll`. «Volver a bloquear» took the shield
+       DOWN, and said nothing. */
+    const decision = decidirAplicar(meta, listoParaBloquear(pasos));
+
+    if (decision.tipo === 'no-se-pudo-leer') {
+      /* Deliberately changes nothing else: not the count, not
+         `bloqueado`. We did not learn anything, so nothing may be
+         written down as if we had. */
+      setFallo('No pudimos leer tus apps escogidas. Intenta de nuevo.');
+      return;
+    }
+
+    setAppsSeleccionadas(decision.tipo === 'bloquear' ? decision.cuantas : 0);
+
+    if (decision.tipo === 'soltar') {
       /* Nothing selected means nothing blocked. Leaving an old block
          up after the learner cleared the list would be the app
          refusing to let go. */
@@ -252,14 +268,13 @@ export function useBloqueo() {
       return;
     }
 
-    /* Checked before blocking, not assumed.
-       `blockSelection` can return without error while the system
-       refuses to act, because Android cannot shield anything without
-       usage access. The screen then said "1 app bloqueada" over a
-       block that was not happening — reported from a real phone, and
-       the worst kind of failure this feature can have: it tells a
-       learner they are protected when they are not. */
-    if (!listoParaBloquear(pasos)) {
+    if (decision.tipo === 'faltan-permisos') {
+      /* `blockSelection` can return without error while the system
+         refuses to act, because Android cannot shield anything
+         without usage access. The screen then said "1 app bloqueada"
+         over a block that was not happening — reported from a real
+         phone, and the worst kind of failure this feature can have:
+         it tells a learner they are protected when they are not. */
       setFallo(
         'Faltan permisos. Concédelos arriba y vuelve a escoger tus apps.',
       );
@@ -282,17 +297,29 @@ export function useBloqueo() {
       return;
     }
 
-    /* `blockSelection` cancels every active unlock — the module says
-       so, and it means ticking one more app in the picker silently
-       took away time already earned. The grants are reissued for
-       what is still on the clock today.
-       
-       Not a loophole: the budget is what was granted, and reissuing
-       it restores what the tick destroyed rather than adding to it.
-       Whatever was already spent is lost, which is the honest cost
-       of a platform that cannot report consumption. */
-    const vivos = await leerSaldos();
-    if (vivos.length > 0) {
+    /* Only when the block was NOT what the learner asked for.
+
+       `blockSelection` cancels every active unlock, so ticking one
+       more app in the picker silently took away time already earned.
+       Reissuing the grants repairs that.
+
+       But «Volver a bloquear» is the opposite intention, and running
+       this there is what made that button useless: the saved balance
+       outlives the minutes it bought — nothing deletes it when the
+       time runs out, only midnight does — so after spending fifteen
+       minutes on Instagram, the record said fifteen still. The block
+       went up and this immediately took it back down, one app at a
+       time. `isBlocked()` then answered false, truthfully, and the
+       screen blamed the permissions.
+
+       Reported from a real phone: «sigue sin bloquear nada ese
+       botón», with every permission granted.
+
+       So the restore belongs to the picker, which is the only caller
+       whose block was a side effect. A learner who asks for the
+       shield gets the shield. */
+    if (restaurarTiempoGanado) {
+      const vivos = await leerSaldos();
       for (const saldo of vivos) {
         await nativo.desbloqueoTemporal(saldo.segundos, {
           handle: saldo.handle,

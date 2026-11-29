@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
 import { Clock, FileText } from 'lucide-react';
 import { getInventarioBanco, iniciarSimulacro, listarSimulacros } from '@/services/api';
 import { Button } from '@/components/ui/button';
@@ -70,17 +71,18 @@ export default function SimulacroInicio() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-[28px] font-bold tracking-tight text-slate-900">Simulacro</h1>
-      <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+    <Layout>
+      <div>
+      <h1 className="text-[28px] font-bold tracking-tight text-texto">Simulacro</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-texto-apagado">
         Como el examen real: puede saltar preguntas, volver atrás y cambiar lo que respondió. No
         sabrá si acertó hasta entregar.
       </p>
 
       {abierto ? (
-        <section className="mt-6 rounded-2xl border border-brand-bright/40 bg-brand-soft/20 p-5">
-          <h2 className="text-[14.5px] font-bold text-slate-800">Tiene un simulacro sin terminar</h2>
-          <p className="mt-1 text-[13.5px] text-slate-600">
+        <section className="mt-6 rounded-medio border border-acento bg-acento-suave p-5">
+          <h2 className="text-[14.5px] font-bold text-texto">Tiene un simulacro sin terminar</h2>
+          <p className="mt-1 text-[13.5px] text-texto-apagado">
             De {abierto.totalPreguntas} preguntas. El tiempo sigue corriendo desde que lo empezó.
           </p>
           <Button className="mt-3" asChild>
@@ -95,12 +97,12 @@ export default function SimulacroInicio() {
           return (
           <li key={largo.preguntas}>
             <div
-              className={`flex h-full flex-col rounded-2xl border p-5 ${
-                alcanza ? 'border-slate-200 bg-white' : 'border-slate-200 bg-slate-50'
+              className={`flex h-full flex-col rounded-medio border p-5 ${
+                alcanza ? 'border-linea bg-capa' : 'border-linea bg-capa-alta'
               }`}
             >
-              <p className="text-[15px] font-bold text-slate-900">{largo.titulo}</p>
-              <p className="mt-1 flex items-center gap-3 text-[12.5px] font-semibold text-slate-500">
+              <p className="text-[15px] font-bold text-texto">{largo.titulo}</p>
+              <p className="mt-1 flex items-center gap-3 text-[12.5px] font-semibold text-texto-apagado">
                 <span className="inline-flex items-center gap-1">
                   <FileText aria-hidden className="h-3.5 w-3.5" />
                   {largo.preguntas} preguntas
@@ -110,7 +112,7 @@ export default function SimulacroInicio() {
                   {largo.minutos} min
                 </span>
               </p>
-              <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-slate-600">{largo.para}</p>
+              <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-texto-apagado">{largo.para}</p>
               {alcanza ? (
                 <Button
                   className="mt-4"
@@ -123,7 +125,7 @@ export default function SimulacroInicio() {
               ) : (
                 /* Said plainly, because the reason is ours and not
                    theirs: the bank is still being filled. */
-                <p className="mt-4 rounded-xl bg-white px-3 py-2.5 text-[12.5px] leading-relaxed text-slate-500">
+                <p className="mt-4 rounded-medio bg-capa px-3 py-2.5 text-[12.5px] leading-relaxed text-texto-apagado">
                   Todavía no hay preguntas suficientes para este largo. Estamos llenando el
                   banco.
                 </p>
@@ -135,10 +137,11 @@ export default function SimulacroInicio() {
       </ul>
 
       {error ? (
-        <p role="alert" className="mt-5 rounded-xl bg-rose-50 px-4 py-3 text-[13.5px] text-rose-700">
+        <p role="alert" className="mt-5 rounded-medio bg-alerta-suave px-4 py-3 text-[13.5px] text-alerta">
           {error}
         </p>
       ) : null}
-    </div>
+      </div>
+    </Layout>
   );
 }

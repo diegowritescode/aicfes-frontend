@@ -23,8 +23,6 @@ export { Contexto } from './moleculas/Contexto';
 export { Encabezado } from './moleculas/Encabezado';
 export { FilaMateria } from './moleculas/FilaMateria';
 export { BarraRespuesta } from './moleculas/BarraRespuesta';
-export { Personaje } from './organismos/Personaje/Personaje';
 export { PESTANAS, PestanaBoton, type Pestana, type RutaPestana } from './organismos/BarraPestanas';
-export { POSES, type Pose } from './organismos/Personaje/poses';
 export { sombra } from './sombras';
 export { color, espacio, radio, control, tipo, duracion } from './tokens';

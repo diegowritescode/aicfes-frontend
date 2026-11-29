@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
 import { AREA_LABELS, Area } from '@/types/icfes';
 import { EstadoSimulacro, getSimulacro } from '@/services/api';
 import { Button } from '@/components/ui/button';
@@ -31,13 +32,13 @@ export default function SimulacroResultados() {
     };
   }, [id]);
 
-  if (cargando) return <p className="p-8 text-[14px] text-slate-500">Cargando resultados…</p>;
+  if (cargando) return <p className="p-8 text-[14px] text-texto-apagado">Cargando resultados…</p>;
 
   const resultados = estado?.resultados;
   if (!resultados) {
     return (
       <div className="mx-auto max-w-lg p-8">
-        <p className="text-[14px] text-slate-600">No encontramos los resultados de este simulacro.</p>
+        <p className="text-[14px] text-texto-apagado">No encontramos los resultados de este simulacro.</p>
         <Button className="mt-4" asChild>
           <Link to="/dashboard">Volver al inicio</Link>
         </Button>
@@ -48,38 +49,39 @@ export default function SimulacroResultados() {
   const flojas = resultados.areas.filter((a) => a.porcentaje < 70);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
-      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-400">
+    <Layout>
+      <div>
+      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-texto-apagado">
         Simulacro terminado
       </p>
-      <h1 className="mt-2 text-[32px] font-bold tracking-tight text-slate-900">
+      <h1 className="mt-2 text-[32px] font-bold tracking-tight text-texto">
         {resultados.correctas} de {resultados.total}
       </h1>
-      <p className="mt-1 text-[15px] text-slate-600">
+      <p className="mt-1 text-[15px] text-texto-apagado">
         {resultados.porcentaje}% de respuestas correctas.
         {estado?.expirado ? ' Se acabó el tiempo antes de terminar.' : ''}
       </p>
 
       <section className="mt-8">
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-slate-500">
+        <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-texto-apagado">
           Por área, de la más floja a la más firme
         </h2>
         <ul className="mt-4 space-y-3">
           {resultados.areas.map((a) => (
-            <li key={a.area} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <li key={a.area} className="rounded-medio border border-linea bg-capa p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-[14.5px] font-semibold text-slate-800">
+                <p className="text-[14.5px] font-semibold text-texto">
                   {AREA_LABELS[a.area as Area] ?? a.area}
                 </p>
-                <p className="text-[14px] font-bold tabular-nums text-slate-700">{a.porcentaje}%</p>
+                <p className="text-[14px] font-bold tabular-nums text-texto">{a.porcentaje}%</p>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+              <div className="mt-2 h-2 overflow-hidden rounded-pildora bg-capa-alta">
                 <div
-                  className={`h-full rounded-full ${a.porcentaje < 70 ? 'bg-amber-400' : 'bg-lime'}`}
+                  className={`h-full rounded-pildora ${a.porcentaje < 70 ? 'bg-fallo' : 'bg-ganado'}`}
                   style={{ width: `${Math.max(2, a.porcentaje)}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-[12.5px] text-slate-500">
+              <p className="mt-1.5 text-[12.5px] text-texto-apagado">
                 {a.correctas} de {a.total} correctas
               </p>
             </li>
@@ -88,9 +90,9 @@ export default function SimulacroResultados() {
       </section>
 
       {flojas.length > 0 ? (
-        <section className="mt-8 rounded-2xl border border-amber/40 bg-amber/[0.06] p-5">
-          <h2 className="text-[14px] font-bold text-slate-800">Por dónde empezar</h2>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+        <section className="mt-8 rounded-medio border border-fallo bg-fallo-suave] p-5">
+          <h2 className="text-[14px] font-bold text-texto">Por dónde empezar</h2>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-texto-apagado">
             {flojas.map((a) => AREA_LABELS[a.area as Area] ?? a.area).join(', ')}. Son las que
             quedaron por debajo del 70%.
           </p>
@@ -105,6 +107,7 @@ export default function SimulacroResultados() {
           <Link to="/simulacro">Hacer otro simulacro</Link>
         </Button>
       </div>
-    </div>
+      </div>
+    </Layout>
   );
 }

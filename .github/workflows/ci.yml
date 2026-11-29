@@ -24,6 +24,10 @@ jobs:
       # config, so it always passed. It let an undefined component
       # reach production and hid ten real errors behind it.
       - run: npm run typecheck
+      # The web had no tests when this job was written. It has 271
+      # now, and a job that typechecks them without running them
+      # lets a red suite merge.
+      - run: npm test
       - run: npm run build
         env:
           VITE_API_URL: https://aicfes-backend.deviego.xyz

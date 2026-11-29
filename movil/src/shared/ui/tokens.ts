@@ -141,7 +141,7 @@ export const tipo = {
   texto: 'Inter',
 } as const;
 
-/** Milliseconds. Shared so the character and the screens agree. */
+/** Milliseconds. Shared so every screen animates at one speed. */
 export const duracion = {
   pose: 420,
   parpadeoBaja: 110,

@@ -255,9 +255,21 @@ export function PantallaBloqueo({
                   Quitar el bloqueo de todas
                 </Boton>
               ) : (
-                <Boton variante="principal" alTocar={() => void bloqueo.aplicar()}>
-                  Volver a bloquear
-                </Boton>
+                <>
+                  <Boton variante="principal" alTocar={() => void bloqueo.aplicar()}>
+                    Volver a bloquear
+                  </Boton>
+                  {/* The failure belongs next to the button that
+                      caused it. There is an `Aviso` at the top of
+                      this screen already, and it is why the first
+                      version of this button looked dead: tapping it
+                      failed, the card appeared a full screen above
+                      the fold, and all the learner saw was the
+                      layout shift down a little. Reported exactly
+                      that way — «solo cambia el scroll, lo sube un
+                      poco, pero no bloquea nada». */}
+                  {bloqueo.fallo ? <Aviso mensaje={bloqueo.fallo} /> : null}
+                </>
               )
             ) : null}
           </>

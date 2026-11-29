@@ -143,10 +143,10 @@ export default function Feedback() {
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-8 lg:py-12">
         <header className="mb-7">
-          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
             Qué le dejó esta práctica
           </h1>
-          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-slate-600">
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-texto-apagado">
             Lo que vimos en sus respuestas y qué estudiar después.
           </p>
         </header>
@@ -171,25 +171,25 @@ export default function Feedback() {
 
         {/* The headline reading, first. "Resumen ejecutivo" was a
             board-meeting word on a page for a seventeen-year-old. */}
-        <section className="rounded-3xl border border-brand-soft bg-gradient-to-br from-wash/80 to-white p-7">
-          <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-slate-900">
-            <Sparkles aria-hidden className="h-4 w-4 text-brand-bright" />
+        <section className="rounded-tarjeta border border-acento-suave bg-capa-alta p-7">
+          <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-texto">
+            <Sparkles aria-hidden className="h-4 w-4 text-acento-texto" />
             En resumen
           </h2>
 
           <div aria-live="polite" className="mt-3">
             {feedback?.summary ? (
-              <p className="text-[15px] leading-[1.75] text-slate-700">{feedback.summary}</p>
+              <p className="text-[15px] leading-[1.75] text-texto">{feedback.summary}</p>
             ) : esperando ? (
               <div className="space-y-2">
-                <p className="text-[14px] text-slate-500">
+                <p className="text-[14px] text-texto-apagado">
                   Estamos leyendo sus respuestas. Tarda unos segundos.
                 </p>
-                <div aria-hidden className="h-3 w-4/5 animate-pulse rounded bg-slate-200/70" />
-                <div aria-hidden className="h-3 w-3/5 animate-pulse rounded bg-slate-200/70" />
+                <div aria-hidden className="h-3 w-4/5 animate-pulse rounded bg-capa-alta" />
+                <div aria-hidden className="h-3 w-3/5 animate-pulse rounded bg-capa-alta" />
               </div>
             ) : (
-              <p className="text-[14px] text-slate-500">
+              <p className="text-[14px] text-texto-apagado">
                 Todavía no hay un análisis de esta práctica.
               </p>
             )}
@@ -198,16 +198,16 @@ export default function Feedback() {
           {/* Two numbers, not four cards for three facts: accuracy
               already carries correct-out-of-total. */}
           {cifrasCorresponden || ritmo !== null ? (
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-brand-soft/70 pt-5">
+            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-acento-suave pt-5">
               {cifrasCorresponden ? (
                 <div>
-                  <dt className="text-[12.5px] font-medium text-slate-500">Precisión</dt>
+                  <dt className="text-[12.5px] font-medium text-texto-apagado">Precisión</dt>
                   <dd className="mt-0.5 flex items-baseline gap-1.5">
-                    <span className="text-[1.75rem] leading-none font-extrabold tracking-tight text-brand-bright">
+                    <span className="text-[1.75rem] leading-none font-extrabold tracking-tight text-acento-texto">
                       {accuracyDisplay}
                     </span>
-                    <span className="text-[14px] font-semibold text-slate-400">%</span>
-                    <span className="ml-1 text-[12.5px] text-slate-500">
+                    <span className="text-[14px] font-semibold text-texto-apagado">%</span>
+                    <span className="ml-1 text-[12.5px] text-texto-apagado">
                       {results.correct} de {results.total}
                     </span>
                   </dd>
@@ -216,13 +216,13 @@ export default function Feedback() {
 
               {ritmo !== null ? (
                 <div>
-                  <dt className="text-[12.5px] font-medium text-slate-500">Ritmo</dt>
+                  <dt className="text-[12.5px] font-medium text-texto-apagado">Ritmo</dt>
                   <dd className="mt-0.5 flex items-baseline gap-1.5">
-                    <span className="text-[1.75rem] leading-none font-extrabold tracking-tight text-slate-900">
+                    <span className="text-[1.75rem] leading-none font-extrabold tracking-tight text-texto">
                       {ritmo}
                     </span>
-                    <span className="text-[14px] font-semibold text-slate-400">s</span>
-                    <span className="ml-1 text-[12.5px] text-slate-500">por pregunta</span>
+                    <span className="text-[14px] font-semibold text-texto-apagado">s</span>
+                    <span className="ml-1 text-[12.5px] text-texto-apagado">por pregunta</span>
                   </dd>
                 </div>
               ) : null}
@@ -230,7 +230,7 @@ export default function Feedback() {
           ) : null}
 
           {feedback?.insights?.speedNote ? (
-            <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600">
+            <p className="mt-4 text-[13.5px] leading-relaxed text-texto-apagado">
               {feedback.insights.speedNote}
             </p>
           ) : null}
@@ -241,22 +241,22 @@ export default function Feedback() {
             side-by-side columns, which on a phone put the plan — the
             part that says what to do — last of all. */}
         {groupedWeaknesses.length ? (
-          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-slate-900">
-              <Target aria-hidden className="h-4 w-4 text-amber" />
+          <section className="mt-5 rounded-medio border border-linea bg-capa p-6">
+            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-texto">
+              <Target aria-hidden className="h-4 w-4 text-fallo" />
               Qué reforzar
             </h2>
             <div className="mt-4 space-y-4">
               {groupedWeaknesses.map(([areaLabel, notes]) => (
                 <div key={areaLabel}>
-                  <h3 className="text-[13.5px] font-bold text-slate-900">{areaLabel}</h3>
+                  <h3 className="text-[13.5px] font-bold text-texto">{areaLabel}</h3>
                   <ul className="mt-1.5 space-y-1.5">
                     {notes.map((note, idx) => (
                       <li
                         key={`${areaLabel}-${idx}`}
-                        className="flex gap-2 text-[14px] leading-relaxed text-slate-700"
+                        className="flex gap-2 text-[14px] leading-relaxed text-texto"
                       >
-                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-amber" />
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-pildora bg-fallo" />
                         {note}
                       </li>
                     ))}
@@ -268,9 +268,9 @@ export default function Feedback() {
         ) : null}
 
         {feedback?.plan?.length ? (
-          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-slate-900">
-              <BookOpen aria-hidden className="h-4 w-4 text-brand-bright" />
+          <section className="mt-5 rounded-medio border border-linea bg-capa p-6">
+            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-texto">
+              <BookOpen aria-hidden className="h-4 w-4 text-acento-texto" />
               Qué estudiar ahora
             </h2>
             <ol className="mt-4 space-y-4">
@@ -278,13 +278,13 @@ export default function Feedback() {
                 <li key={`${item.title}-${idx}`} className="flex gap-3.5">
                   <span
                     aria-hidden
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[12px] font-bold text-brand"
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-pildora bg-acento-suave text-[12px] font-bold text-acento-texto"
                   >
                     {idx + 1}
                   </span>
                   <div>
-                    <h3 className="text-[14px] font-bold text-slate-900">{item.title}</h3>
-                    <p className="mt-0.5 text-[14px] leading-relaxed text-slate-700">
+                    <h3 className="text-[14px] font-bold text-texto">{item.title}</h3>
+                    <p className="mt-0.5 text-[14px] leading-relaxed text-texto">
                       {item.detail}
                     </p>
                   </div>
@@ -295,22 +295,22 @@ export default function Feedback() {
         ) : null}
 
         {groupedStrengths.length ? (
-          <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-slate-900">
-              <TrendingUp aria-hidden className="h-4 w-4 text-lime" />
+          <section className="mt-5 rounded-medio border border-linea bg-capa p-6">
+            <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-texto">
+              <TrendingUp aria-hidden className="h-4 w-4 text-ganado" />
               Lo que ya le sale bien
             </h2>
             <div className="mt-4 space-y-4">
               {groupedStrengths.map(([areaLabel, notes]) => (
                 <div key={areaLabel}>
-                  <h3 className="text-[13.5px] font-bold text-slate-900">{areaLabel}</h3>
+                  <h3 className="text-[13.5px] font-bold text-texto">{areaLabel}</h3>
                   <ul className="mt-1.5 space-y-1.5">
                     {notes.map((note, idx) => (
                       <li
                         key={`${areaLabel}-${idx}`}
-                        className="flex gap-2 text-[14px] leading-relaxed text-slate-700"
+                        className="flex gap-2 text-[14px] leading-relaxed text-texto"
                       >
-                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-lime" />
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-pildora bg-ganado" />
                         {note}
                       </li>
                     ))}
@@ -329,16 +329,16 @@ export default function Feedback() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/generacion-especializada"
-            className="rounded-full bg-brand-bright px-7 py-3 text-[14.5px] font-semibold text-white
-              shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+            className="rounded-pildora bg-acento px-7 py-3 text-[14.5px] font-semibold text-white
+              shadow-[0_6px_20px_-6px_hsl(var(--acento))] transition-transform hover:scale-[1.02]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
           >
             Practicar lo que falta
           </Link>
           <Link
             to="/dashboard"
-            className="rounded-full px-5 py-3 text-[14px] font-semibold text-slate-600 transition-colors hover:text-slate-900
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+            className="rounded-pildora px-5 py-3 text-[14px] font-semibold text-texto-apagado transition-colors hover:text-texto
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           >
             Volver a mi progreso
           </Link>

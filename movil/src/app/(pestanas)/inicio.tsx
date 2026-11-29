@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, useRouter } from 'expo-router';
-import { Atajo, Avatar, Boton, Personaje, Tarjeta, Texto } from '@/shared/ui';
+import { Atajo, Avatar, Boton, Tarjeta, Texto } from '@/shared/ui';
 import { Aviso } from '@/shared/ui/Aviso';
 import { AvisoConexion } from '@/shared/conexion/AvisoConexion';
 import { EsqueletoPanel } from '@/shared/ui/Esqueleto';
@@ -33,7 +33,7 @@ import { areaMasFloja, misionesPendientes, muestraRacha } from '@/features/panel
  * three things the validated design puts on a home screen, in its
  * order:
  *
- *   1. **Continue.** The big card with the character. One subject,
+ *   1. **Continue.** The big accent card. One subject,
  *      named, and the button that opens it. This is the screen's
  *      reason to exist and it is above everything else.
  *   2. **Today's goal.** The day's challenges as a single progress
@@ -166,26 +166,22 @@ export default function RutaInicio() {
 
         {cargando && !panel ? <EsqueletoPanel /> : null}
 
-        {/* 1. Continue. The design's hero card, with the character
-            where the illustration sits. Accent-tinted and the only
-            one on the screen: it is what the dashboard is for. */}
+        {/* 1. Continue. The design's hero card: accent-tinted and the
+            only one on the screen, because it is what the dashboard
+            is for. The character used to sit beside this text in a
+            `flex-row`; with it gone the row had one child and the
+            text now takes the full width. */}
         <Tarjeta variante="acento" className="gap-3">
-          <View className="flex-row items-center gap-3">
-            <View className="flex-1 gap-1">
-              <Texto estilo="apoyo">
-                {floja ? 'Sigue por donde vas flojo' : 'Sigue donde quedaste'}
-              </Texto>
-              <Texto estilo="titulo">
-                {floja ? NOMBRE_AREA[floja.area] : 'Practicar'}
-              </Texto>
-              {floja && floja.medida ? (
-                <Texto estilo="apoyo">{floja.porcentaje}% de acierto</Texto>
-              ) : null}
-            </View>
-            {/* Decoration, so it does not take a tap of its own:
-                the button below is the target and a second one
-                inside the card would split the gesture. */}
-            <Personaje pose="espera" tamano={72} />
+          <View className="gap-1">
+            <Texto estilo="apoyo">
+              {floja ? 'Sigue por donde vas flojo' : 'Sigue donde quedaste'}
+            </Texto>
+            <Texto estilo="titulo">
+              {floja ? NOMBRE_AREA[floja.area] : 'Practicar'}
+            </Texto>
+            {floja && floja.medida ? (
+              <Texto estilo="apoyo">{floja.porcentaje}% de acierto</Texto>
+            ) : null}
           </View>
 
           <Boton

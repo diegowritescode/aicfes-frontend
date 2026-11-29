@@ -5,7 +5,6 @@ import { Redirect, useRouter } from 'expo-router';
 import {
   Boton,
   Chip,
-  Personaje,
   Tarjeta,
   Texto,
 } from '@/shared/ui';
@@ -257,24 +256,20 @@ export default function RutaRepaso() {
           </Tarjeta>
         ) : null}
 
-        {/* Nothing to review is good news, and the screen says so. The
-            character is in `espera`: there is no failure to record.
+        {/* Nothing to review is good news, and the screen says so.
             Two different kinds of nothing, and they are not the same
             message — one learner cleared their list, the other has not
             started. */}
         {!cargando && errores.length === 0 ? (
-          <View className="items-center gap-4 py-6">
-            <Personaje pose="espera" tamano={88} />
-            <View className="gap-1.5">
-              <Texto estilo="pregunta" className="text-center">
-                Nada que repasar
-              </Texto>
-              <Texto estilo="apoyo" className="text-center">
-                {resumen && resumen.corregidos > 0
-                  ? 'Los que fallaste ya te salen. Entrena un rato y vuelve.'
-                  : 'Aparecen aquí las que falles al entrenar.'}
-              </Texto>
-            </View>
+          <View className="items-center gap-1.5 py-6">
+            <Texto estilo="pregunta" className="text-center">
+              Nada que repasar
+            </Texto>
+            <Texto estilo="apoyo" className="text-center">
+              {resumen && resumen.corregidos > 0
+                ? 'Los que fallaste ya te salen. Entrena un rato y vuelve.'
+                : 'Aparecen aquí las que falles al entrenar.'}
+            </Texto>
           </View>
         ) : null}
 

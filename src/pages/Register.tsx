@@ -58,7 +58,7 @@ export default function Register() {
       footer={
         <p>
           ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="font-semibold text-brand-bright hover:underline">
+          <Link to="/login" className="font-semibold text-acento-texto hover:underline">
             Entra aquí
           </Link>
         </p>
@@ -68,7 +68,7 @@ export default function Register() {
         {error ? <ErrorAlert message={error.message} code={error.code} /> : null}
 
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-[13.5px] font-semibold text-slate-700">
+          <Label htmlFor="email" className="text-[13.5px] font-semibold text-texto">
             Correo
           </Label>
           <Input
@@ -79,12 +79,12 @@ export default function Register() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="tucorreo@ejemplo.com"
-            className="h-12 rounded-xl border-slate-200 bg-slate-50/60 text-[15px] focus-visible:border-brand-bright focus-visible:bg-white"
+            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password" className="text-[13.5px] font-semibold text-slate-700">
+          <Label htmlFor="password" className="text-[13.5px] font-semibold text-texto">
             Contraseña
           </Label>
           <Input
@@ -96,12 +96,12 @@ export default function Register() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Mínimo 8 caracteres"
-            className="h-12 rounded-xl border-slate-200 bg-slate-50/60 text-[15px] focus-visible:border-brand-bright focus-visible:bg-white"
+            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="passwordConfirm" className="text-[13.5px] font-semibold text-slate-700">
+          <Label htmlFor="passwordConfirm" className="text-[13.5px] font-semibold text-texto">
             Repite la contraseña
           </Label>
           <Input
@@ -112,19 +112,19 @@ export default function Register() {
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             placeholder="••••••••"
-            className="h-12 rounded-xl border-slate-200 bg-slate-50/60 text-[15px] focus-visible:border-brand-bright focus-visible:bg-white"
+            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
           />
         </div>
 
         <Button
           type="submit"
           disabled={isLoading}
-          className="h-12 w-full rounded-full bg-brand-bright text-[15px] font-bold shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02] hover:bg-brand-bright"
+          className="h-12 w-full rounded-pildora bg-acento text-[15px] font-bold shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02] hover:bg-acento"
         >
           {isLoading ? 'Creando tu cuenta…' : 'Crear mi cuenta gratis'}
         </Button>
 
-        <p className="text-center text-[12px] leading-relaxed text-slate-500">
+        <p className="text-center text-[12px] leading-relaxed text-texto-apagado">
           Al crear la cuenta aceptas que esto es una plataforma de práctica independiente,
           sin relación con el ICFES.
         </p>

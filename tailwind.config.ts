@@ -15,25 +15,103 @@ export default {
   	},
   	extend: {
 		colors: {
-  				brand: {
-  					DEFAULT: 'hsl(var(--brand))',
-  					bright: 'hsl(var(--brand-bright))',
-  					soft: 'hsl(var(--brand-soft))',
-  					foreground: 'hsl(var(--brand-foreground))'
-  				},
-  				cyan: {
-  					DEFAULT: 'hsl(var(--accent-cyan))',
-  					light: 'hsl(var(--accent-cyan-light))'
-  				},
-  				lime: { DEFAULT: 'hsl(var(--lime))' },
-  				wash: 'hsl(var(--wash))',
-  				violeta: { DEFAULT: 'hsl(var(--violeta))' },
-  				magenta: { DEFAULT: 'hsl(var(--magenta))' },
-  				ink: {
-  					DEFAULT: 'hsl(var(--ink))',
-  					soft: 'hsl(var(--ink-soft))'
-  				},
-  				amber: { DEFAULT: 'hsl(var(--amber))' },
+			/* ----------------------------------------------------------
+			   The design system, by role.
+
+			   These names match `src/shared/ui/tokens.ts` and the app's
+			   `tailwind.config.js`, so `bg-capa` means the same thing on
+			   both platforms. `tokens.test.ts` fails if the values drift.
+
+			   Written as `hsl(var(--x))` rather than as hex so a
+			   primitive that reads `--capa` and a class that writes
+			   `bg-capa` resolve to one value, not two.
+			   ---------------------------------------------------------- */
+			fondo: 'hsl(var(--fondo))',
+			capa: 'hsl(var(--capa))',
+			'capa-alta': 'hsl(var(--capa-alta))',
+			linea: 'hsl(var(--linea))',
+			'borde-control': 'hsl(var(--borde-control))',
+			texto: 'hsl(var(--texto))',
+			'texto-apagado': 'hsl(var(--texto-apagado))',
+			acento: 'hsl(var(--acento))',
+			'sobre-acento': 'hsl(var(--sobre-acento))',
+			'acento-texto': 'hsl(var(--acento-texto))',
+			'acento-suave': 'hsl(var(--acento-suave))',
+			ganado: 'hsl(var(--ganado))',
+			'sobre-ganado': 'hsl(var(--sobre-ganado))',
+			'ganado-suave': 'hsl(var(--ganado-suave))',
+			fallo: 'hsl(var(--fallo))',
+			'fallo-suave': 'hsl(var(--fallo-suave))',
+			alerta: 'hsl(var(--alerta))',
+			'alerta-suave': 'hsl(var(--alerta-suave))',
+			foco: 'hsl(var(--foco))',
+
+			/* One colour per exam area — `colorDeArea` in the token
+			   file. Identities, not roles: a learner reads a chart by
+			   recognising which bar is theirs, so these must not move
+			   when the accent does. Surfaces only, never text. */
+			area: {
+				MAT: 'hsl(var(--area-MAT))',
+				LC: 'hsl(var(--area-LC))',
+				CN: 'hsl(var(--area-CN))',
+				SOC: 'hsl(var(--area-SOC))',
+				ING: 'hsl(var(--area-ING))'
+			},
+
+			/* The eight avatar colours — `colorAvatar` in the token
+			   module. Written out rather than built from an index:
+			   `bg-avatar-${n}` is a class Tailwind never sees in the
+			   source and never compiles, so the tile would render
+			   with no fill at all. That has already happened in this
+			   repo with `h-control`, which resolved to nothing and
+			   shipped a 16px button. */
+			avatar: {
+				'0': 'hsl(var(--avatar-0))',
+				'1': 'hsl(var(--avatar-1))',
+				'2': 'hsl(var(--avatar-2))',
+				'3': 'hsl(var(--avatar-3))',
+				'4': 'hsl(var(--avatar-4))',
+				'5': 'hsl(var(--avatar-5))',
+				'6': 'hsl(var(--avatar-6))',
+				'7': 'hsl(var(--avatar-7))',
+				'sin-nombre': 'hsl(var(--avatar-sin-nombre))',
+				tinta: 'hsl(var(--avatar-tinta))'
+			},
+
+			/* ----------------------------------------------------------
+			   The template's names, pointed at the tokens.
+
+			   241 class uses across 28 files still spell these. Deleting
+			   the names would leave those files colourless, so instead
+			   every one is an alias: the app turns purple immediately and
+			   the renaming happens per screen, with
+			   `nombres-del-template.test.ts` counting what is left.
+
+			   `cyan`, `lime` and `amber` collapse onto the three roles
+			   the design system actually has. That the template needed
+			   five accents and the system needs one is the whole point
+			   of the redesign.
+			   ---------------------------------------------------------- */
+			brand: {
+				DEFAULT: 'hsl(var(--acento))',
+				bright: 'hsl(var(--acento))',
+				soft: 'hsl(var(--acento-suave))',
+				foreground: 'hsl(var(--sobre-acento))'
+			},
+			cyan: {
+				DEFAULT: 'hsl(var(--acento))',
+				light: 'hsl(var(--acento-suave))'
+			},
+			lime: { DEFAULT: 'hsl(var(--ganado))' },
+			amber: { DEFAULT: 'hsl(var(--fallo))' },
+			wash: 'hsl(var(--acento-suave))',
+			ink: {
+				DEFAULT: 'hsl(var(--texto))',
+				soft: 'hsl(var(--texto-apagado))'
+			},
+
+			/* shadcn's primitives. Each one aliases a token in
+			   `index.css`; none holds a colour of its own. */
 			border: 'hsl(var(--border))',
 			input: 'hsl(var(--input))',
 			ring: 'hsl(var(--ring))',
@@ -86,10 +164,41 @@ export default {
 				ring: 'hsl(var(--sidebar-ring))'
 			}
 		},
+  		/* `radio` in the token file: 12 / 16 / 20, and a pill. The
+  		   template's `calc(--radius - 2px)` produced three values two
+  		   pixels apart that nobody could tell apart. */
   		borderRadius: {
+  			chico: '0.75rem',
+  			medio: '1rem',
+  			tarjeta: '1.25rem',
+  			pildora: '9999px',
   			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			md: 'calc(var(--radius) - 4px)',
+  			sm: 'calc(var(--radius) - 8px)'
+  		},
+  		/* `control` in the token file. Nothing touchable is smaller
+  		   than 44px, and a column of reading text stops at 560.
+
+  		   `height` and `width` as well as `minHeight`: a square
+  		   icon button needs `h-control w-control`, and without
+  		   these the classes resolve to nothing. That shipped — the
+  		   exam's exit button declared them and measured 16×16 on a
+  		   phone, found by measuring the page rather than reading
+  		   it. */
+  		minHeight: {
+  			control: '44px',
+  			boton: '56px',
+  			opcion: '60px'
+  		},
+  		height: {
+  			control: '44px',
+  			boton: '56px'
+  		},
+  		width: {
+  			control: '44px'
+  		},
+  		maxWidth: {
+  			lectura: '560px'
   		},
   		keyframes: {
   			'accordion-down': {
@@ -124,36 +233,28 @@ export default {
   		},
   		fontFamily: {
   			sans: [
-  				'Montserrat',
+  				'Inter',
   				'ui-sans-serif',
   				'system-ui',
   				'-apple-system',
   				'BlinkMacSystemFont',
   				'Segoe UI',
   				'Roboto',
-  				'Helvetica Neue',
-  				'Arial',
-  				'Noto Sans',
   				'sans-serif'
   			],
-  			serif: [
-  				'Cormorant Garamond',
-  				'ui-serif',
-  				'Georgia',
-  				'Cambria',
-  				'Times New Roman',
-  				'Times',
-  				'serif'
+  			/* The mark, and only the mark. `tipo.marca`. */
+  			marca: [
+  				'Nunito',
+  				'Inter',
+  				'ui-sans-serif',
+  				'system-ui',
+  				'sans-serif'
   			],
   			mono: [
-  				'IBM Plex Mono',
+  				'JetBrains Mono',
   				'ui-monospace',
   				'SFMono-Regular',
   				'Menlo',
-  				'Monaco',
-  				'Consolas',
-  				'Liberation Mono',
-  				'Courier New',
   				'monospace'
   			]
   		}

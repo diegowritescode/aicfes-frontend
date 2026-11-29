@@ -540,7 +540,19 @@ export async function getTimeTrialModes(): Promise<{
 
 export async function startTimeTrial(params: {
   modeId?: string;
-  custom?: { area: Area; dificultad: Dificultad; timeLimitSeconds: number; questions: number };
+  custom?: {
+    area: Area;
+    dificultad: Dificultad;
+    timeLimitSeconds: number;
+    questions: number;
+    /* Aims the round at one topic, which is what makes the weekly
+       plan actionable: an action names `{area, tema}`, and without
+       this the drill could only be aimed at an area — «practicar
+       ángulos» would serve mixed Matemáticas and the plan would be
+       decoration. The server reads it inside `custom`; verified
+       against the deployed API. */
+    tema?: string;
+  };
 }): Promise<TimeTrialStartResult> {
   try {
     const response = await apiClient.post('/api/time-trial/start', params, {

@@ -1,20 +1,61 @@
-import { Check, X } from 'lucide-react';
 import { AnswerKey } from '@/types/icfes';
+import { Texto } from '@/shared/ui';
 
 /**
  * One answer option, as a real radio in a real radiogroup.
  *
- * The previous version was a plain <button>, which meant a screen
- * reader announced four unrelated buttons instead of "option B,
- * 2 of 4", and arrow keys did nothing. Answering a multiple-choice
- * question is choosing one of a set, so the markup says that.
+ * Keeps the keyboard behaviour this component already had and that
+ * `shared/ui`'s `Opcion` does not: a screen reader announces «option
+ * B, 2 of 4» instead of four unrelated buttons, and arrow keys move
+ * inside the group. Only the checked option is in the tab order, so
+ * Tab moves past the whole group.
  *
- * Only the checked option is in the tab order (roving tabindex),
- * which is how a radiogroup is meant to behave: Tab moves past the
- * whole group, arrows move inside it.
+ * The styling is the design system's. States, colours and the 60px
+ * floor come from the tokens, not from the template's slate-and-blue
+ * — `rose-400` and `slate-50` were two of the loose colours that kept
+ * this page looking like a different product from the app.
+ *
+ * **The click is the answer.** One attempt, the verdict at once. The
+ * page used to select on click and reveal on a «Responder» button,
+ * which is the pattern the app removed: the screen that launches a
+ * drill promises «Sabes al instante si acertaste», and a confirm step
+ * makes that false.
  */
 
 export type EstadoOpcion = 'pendiente' | 'correcta' | 'elegida-mal' | 'descartada';
+
+/* The design system's four states, reached from this component's
+   names. Kept as a map rather than renamed through the page, because
+   `estadoDe` in `Test.tsx` and the simulacro both speak this
+   vocabulary and one rename is cheaper than two. */
+const MARCO: Record<EstadoOpcion, string> = {
+  pendiente: 'bg-capa border-transparent',
+  correcta: 'bg-ganado-suave border-ganado',
+  /* No tinted fill: the correct answer should win the eye, and two
+     filled rows made the mistake louder than the right answer. */
+  'elegida-mal': 'bg-capa border-fallo',
+  descartada: 'bg-capa border-transparent opacity-[0.42]',
+};
+
+const ELEGIDA = 'bg-acento-suave border-acento';
+
+const INSIGNIA: Record<EstadoOpcion, string> = {
+  pendiente: 'bg-capa-alta text-texto-apagado',
+  correcta: 'bg-ganado text-sobre-ganado',
+  /* Outline, not a fill. With both filled, amber outweighed green on
+     screen and the eye went to the mistake first. */
+  'elegida-mal': 'bg-transparent border-2 border-fallo text-fallo',
+  descartada: 'bg-capa-alta text-texto-apagado',
+};
+
+const SOMBRA = 'shadow-[0_1px_2px_rgba(26,26,36,.05),0_6px_16px_-10px_rgba(26,26,36,.22)]';
+
+const DICHO: Record<EstadoOpcion, string> = {
+  pendiente: '',
+  correcta: 'respuesta correcta',
+  'elegida-mal': 'tu respuesta, incorrecta',
+  descartada: 'descartada',
+};
 
 export function OpcionRespuesta({
   letra,
@@ -36,23 +77,11 @@ export function OpcionRespuesta({
   onElegir: () => void;
   refBoton?: (nodo: HTMLButtonElement | null) => void;
 }) {
-  const marco = {
-    pendiente: elegida
-      ? 'border-brand-bright bg-brand-soft/40 ring-2 ring-brand-bright/25'
-      : 'border-slate-200 bg-white hover:border-brand-bright/45 hover:bg-brand-soft/15',
-    correcta: 'border-lime bg-lime/10',
-    'elegida-mal': 'border-rose-400 bg-rose-50',
-    descartada: 'border-slate-200 bg-slate-50 opacity-55',
-  }[estado];
-
-  const insignia = {
-    pendiente: elegida
-      ? 'bg-brand-bright text-white'
-      : 'bg-slate-100 text-slate-500 group-hover:bg-brand-soft group-hover:text-brand',
-    correcta: 'bg-lime text-slate-900',
-    'elegida-mal': 'bg-rose-500 text-white',
-    descartada: 'bg-slate-100 text-slate-400',
-  }[estado];
+  const marco = estado === 'pendiente' && elegida ? ELEGIDA : MARCO[estado];
+  const insignia = estado === 'pendiente' && elegida
+    ? 'bg-acento text-sobre-acento'
+    : INSIGNIA[estado];
+  const dicho = DICHO[estado];
 
   return (
     <button
@@ -63,39 +92,30 @@ export function OpcionRespuesta({
       tabIndex={esFoco ? 0 : -1}
       ref={refBoton}
       onClick={bloqueada ? undefined : onElegir}
-      className={`group flex w-full items-start gap-4 rounded-2xl border-2 p-4 text-left transition-colors
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-        ${marco} ${bloqueada ? 'cursor-default' : 'cursor-pointer'}`}
+      className={[
+        'flex w-full min-h-opcion items-center gap-[13px] rounded-medio border-[1.5px] px-[15px] py-3 text-left',
+        'outline-none transition-colors duration-150',
+        'focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2 focus-visible:ring-offset-fondo',
+        marco,
+        estado === 'descartada' ? '' : SOMBRA,
+        bloqueada ? 'cursor-default' : 'cursor-pointer hover:border-acento hover:bg-acento-suave',
+      ].join(' ')}
     >
       <span
-        aria-hidden
-        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[15px] font-bold transition-colors ${insignia}`}
+        aria-hidden="true"
+        className={`grid h-[29px] w-[29px] shrink-0 place-items-center rounded-[9px] font-marca text-[13px] font-bold ${insignia}`}
       >
-        {estado === 'correcta' ? (
-          <Check className="h-4 w-4" strokeWidth={3} />
-        ) : estado === 'elegida-mal' ? (
-          <X className="h-4 w-4" strokeWidth={3} />
-        ) : (
-          letra
-        )}
+        {letra}
       </span>
-      <span className="flex-1 pt-1">
-        {/* The letter is hidden from the badge above and restored
-            here, so a screen reader reads "B. <text>" once rather
-            than reading a lone letter and then the text. */}
+      <span className="flex-1">
+        {/* The letter is hidden on the badge and restored here, so a
+            screen reader reads «B. <texto>» once rather than a lone
+            letter followed by the text. */}
         <span className="sr-only">{letra}. </span>
-        <span
-          className={`text-[15px] leading-relaxed ${
-            estado === 'descartada' ? 'text-slate-500' : 'text-slate-800'
-          }`}
-        >
+        <Texto estilo="opcion" como="span">
           {texto}
-        </span>
-        {estado === 'correcta' ? (
-          <span className="sr-only"> (respuesta correcta)</span>
-        ) : estado === 'elegida-mal' ? (
-          <span className="sr-only"> (tu respuesta, incorrecta)</span>
-        ) : null}
+        </Texto>
+        {dicho ? <span className="sr-only"> ({dicho})</span> : null}
       </span>
     </button>
   );

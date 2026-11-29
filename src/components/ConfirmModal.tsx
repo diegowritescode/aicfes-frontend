@@ -27,7 +27,7 @@ export function ConfirmModal({
     >
       <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
         <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm flex-shrink-0">
+          <div className="w-8 h-8 rounded-pildora bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm flex-shrink-0">
             {selectedAnswer}
           </div>
           <p className="text-sm text-foreground leading-relaxed pt-1">{answerText}</p>

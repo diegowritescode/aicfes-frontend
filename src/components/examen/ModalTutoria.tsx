@@ -160,20 +160,20 @@ export function ModalTutoria({
       role="dialog"
       aria-modal="true"
       aria-label="Repasemos esta pregunta"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(26,26,36,0.4)] p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-t-3xl bg-white sm:rounded-3xl"
+        className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-t-3xl bg-capa sm:rounded-tarjeta"
       >
-        <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
+        <header className="flex items-start justify-between gap-3 border-b border-linea px-6 py-4">
           <div>
-            <h2 className="text-[17px] font-bold tracking-tight text-slate-900">
+            <h2 className="text-[17px] font-bold tracking-tight text-texto">
               Repasemos esta pregunta
             </h2>
-            <p className="mt-0.5 text-[13px] text-slate-500">
+            <p className="mt-0.5 text-[13px] text-texto-apagado">
               {esperaDefensa
                 ? 'Primero cuénteme qué pensó usted'
                 : `Le quedan ${estado?.turnosRestantes ?? 0} mensajes`}
@@ -183,8 +183,8 @@ export function ModalTutoria({
             type="button"
             onClick={intentarSalir}
             aria-label="Cerrar y seguir"
-            className="shrink-0 rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+            className="shrink-0 rounded-pildora p-2 text-texto-apagado transition-colors hover:bg-capa-alta hover:text-texto
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           >
             <X className="h-4 w-4" />
           </button>
@@ -192,7 +192,7 @@ export function ModalTutoria({
 
         {/* Two columns will not fit on a phone, and a squeezed pair is
             worse than either alone: tabs there, both panels above it. */}
-        <div className="flex shrink-0 gap-1 border-b border-slate-200 px-4 py-2 lg:hidden">
+        <div className="flex shrink-0 gap-1 border-b border-linea px-4 py-2 lg:hidden">
           {([
             ['pregunta', 'La pregunta'],
             ['repaso', 'Repaso'],
@@ -202,11 +202,11 @@ export function ModalTutoria({
               type="button"
               onClick={() => setPestana(clave)}
               aria-current={pestana === clave}
-              className={`flex-1 rounded-full px-4 py-2 text-[13.5px] font-semibold transition-colors
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright ${
+              className={`flex-1 rounded-pildora px-4 py-2 text-[13.5px] font-semibold transition-colors
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco ${
                   pestana === clave
-                    ? 'bg-brand-soft/50 text-brand'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-acento-suave text-acento-texto'
+                    : 'text-texto-apagado hover:text-texto'
                 }`}
             >
               {etiqueta}
@@ -217,7 +217,7 @@ export function ModalTutoria({
         <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
           <section
             aria-label="La pregunta"
-            className={`min-h-0 overflow-y-auto border-slate-200 px-6 py-5 lg:block lg:w-[46%] lg:border-r ${
+            className={`min-h-0 overflow-y-auto border-linea px-6 py-5 lg:block lg:w-[46%] lg:border-r ${
               pestana === 'pregunta' ? 'block' : 'hidden'
             }`}
           >
@@ -232,7 +232,7 @@ export function ModalTutoria({
           >
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-6 py-5">
               {!estado && !error ? (
-                <p className="text-[14px] text-slate-500">Abriendo…</p>
+                <p className="text-[14px] text-texto-apagado">Abriendo…</p>
               ) : null}
 
               {estado?.mensajes.map((m, i) => (
@@ -241,10 +241,10 @@ export function ModalTutoria({
                   className={`flex ${m.autor === 'estudiante' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-[14px] leading-relaxed ${
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-medio px-4 py-3 text-[14px] leading-relaxed ${
                       m.autor === 'estudiante'
-                        ? 'bg-brand-bright text-white'
-                        : 'bg-slate-100 text-slate-800'
+                        ? 'bg-acento text-white'
+                        : 'bg-capa-alta text-texto'
                     }`}
                   >
                     <span className="sr-only">
@@ -256,13 +256,13 @@ export function ModalTutoria({
               ))}
 
               {enviando ? (
-                <p aria-live="polite" className="text-[13px] text-slate-500">
+                <p aria-live="polite" className="text-[13px] text-texto-apagado">
                   Pensando…
                 </p>
               ) : null}
 
               {error ? (
-                <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-[13.5px] text-rose-700">
+                <p role="alert" className="rounded-medio bg-alerta-suave px-4 py-3 text-[13.5px] text-alerta">
                   {error}
                 </p>
               ) : null}
@@ -270,9 +270,9 @@ export function ModalTutoria({
               <div ref={finRef} />
             </div>
 
-            <footer className="border-t border-slate-200 px-6 py-4">
+            <footer className="border-t border-linea px-6 py-4">
               {sinTurnos ? (
-                <p className="mb-3 rounded-xl bg-slate-100 px-4 py-3 text-[13.5px] text-slate-600">
+                <p className="mb-3 rounded-medio bg-capa-alta px-4 py-3 text-[13.5px] text-texto-apagado">
                   Hasta aquí llega esta conversación. Vuelva a intentar la pregunta con lo que
                   acaban de hablar.
                 </p>
@@ -298,17 +298,17 @@ export function ModalTutoria({
                         : 'Escriba su duda'
                     }
                     aria-label={esperaDefensa ? 'Por qué eligió esa opción' : 'Su mensaje'}
-                    className="flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-3 text-[14px] text-slate-800
-                      placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                    className="flex-1 resize-none rounded-medio border border-linea px-4 py-3 text-[14px] text-texto
+                      placeholder:text-texto-apagado focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                   />
                   <button
                     type="button"
                     onClick={() => void enviar()}
                     disabled={enviando || !texto.trim() || !estado}
                     aria-label="Enviar"
-                    className="shrink-0 rounded-full bg-brand-bright p-3 text-white transition-transform hover:scale-[1.04]
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2
-                      disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:hover:scale-100"
+                    className="shrink-0 rounded-pildora bg-acento p-3 text-white transition-transform hover:scale-[1.04]
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
+                      disabled:cursor-not-allowed disabled:bg-linea disabled:text-texto-apagado disabled:hover:scale-100"
                   >
                     <Send className="h-4 w-4" />
                   </button>
@@ -319,8 +319,8 @@ export function ModalTutoria({
                 <button
                   type="button"
                   onClick={intentarSalir}
-                  className="rounded-full px-3 py-2 text-[13.5px] font-semibold text-slate-500 transition-colors hover:text-slate-800
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                  className="rounded-pildora px-3 py-2 text-[13.5px] font-semibold text-texto-apagado transition-colors hover:text-texto
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                 >
                   Seguir sin repasar
                   <ArrowRight aria-hidden className="ml-1 inline h-3.5 w-3.5" />
@@ -328,9 +328,9 @@ export function ModalTutoria({
                 <button
                   type="button"
                   onClick={onReintentar}
-                  className="inline-flex items-center gap-2 rounded-full border border-brand-bright px-5 py-2 text-[13.5px] font-semibold text-brand-bright
-                    transition-colors hover:bg-brand-soft/40
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                  className="inline-flex items-center gap-2 rounded-pildora border border-acento px-5 py-2 text-[13.5px] font-semibold text-acento-texto
+                    transition-colors hover:bg-acento-suave
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
                 >
                   <RotateCcw aria-hidden className="h-3.5 w-3.5" />
                   Volver a intentar
@@ -371,21 +371,21 @@ function ConfirmarSalida({
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="salir-titulo"
-      className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+      className="absolute inset-0 z-10 flex items-center justify-center bg-[rgba(26,26,36,0.4)] p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-        <h3 id="salir-titulo" className="text-[16px] font-bold text-slate-900">
+      <div className="w-full max-w-sm rounded-medio bg-capa p-6 shadow-xl">
+        <h3 id="salir-titulo" className="text-[16px] font-bold text-texto">
           ¿Salir del repaso?
         </h3>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+        <p className="mt-2 text-[13.5px] leading-relaxed text-texto-apagado">
           Su conversación se guarda. Si vuelve a fallar esta pregunta, la retoma donde la dejó.
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <button
             type="button"
             onClick={onSalir}
-            className="rounded-full px-4 py-2 text-[13.5px] font-semibold text-slate-500 transition-colors hover:text-slate-800
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+            className="rounded-pildora px-4 py-2 text-[13.5px] font-semibold text-texto-apagado transition-colors hover:text-texto
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           >
             Salir
           </button>
@@ -393,8 +393,8 @@ function ConfirmarSalida({
             type="button"
             autoFocus
             onClick={onVolver}
-            className="rounded-full bg-brand-bright px-5 py-2 text-[13.5px] font-semibold text-white transition-transform hover:scale-[1.02]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+            className="rounded-pildora bg-acento px-5 py-2 text-[13.5px] font-semibold text-white transition-transform hover:scale-[1.02]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
           >
             Seguir repasando
           </button>

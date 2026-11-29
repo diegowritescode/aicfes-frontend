@@ -89,10 +89,16 @@ const FRAGMENT = `
     vec3 n = normalize(vNormal);
     // Fresnel: edges brighten, which is what makes glass read as glass.
     float fres = pow(1.0 - abs(dot(n, vec3(0.0, 0.0, 1.0))), 2.2);
-    // Two blues over a near-white core.
-    vec3 hondo  = vec3(0.24, 0.56, 0.98);
-    vec3 medio  = vec3(0.56, 0.82, 1.00);
-    vec3 claro  = vec3(0.93, 0.98, 1.00);
+    // The accent, over a near-white core. Two blues before, which
+    // is how the first thing on the marketing page advertised a
+    // product that is purple. The values are acento-texto, acento
+    // and acento-suave from the token file, normalised: GLSL cannot
+    // read a CSS variable, so they are written here and a test pins
+    // them. No backticks in this string -- it is a template literal
+    // and one closes the shader.
+    vec3 hondo  = vec3(0.36, 0.28, 0.83);
+    vec3 medio  = vec3(0.42, 0.34, 0.88);
+    vec3 claro  = vec3(0.94, 0.93, 0.99);
     // Light pools at the top, as in frosted glass lit from above.
     float h = smoothstep(-1.2, 0.9, vPos.y);
     vec3 c = mix(hondo, medio, h);

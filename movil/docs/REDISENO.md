@@ -55,6 +55,10 @@ no compila.
    tienen pruebas.
 2. **El personaje.** Su componente y sus animaciones, en
    `shared/ui/organismos/Personaje`. Se prueba en una pantalla sola.
+   — *Hecho, y retirado el 28 de noviembre de 2026. El componente ya
+   no existe y no aparece en ninguna pantalla; sigue en los iconos y
+   el splash. El porqué está en `PERSONAJE.md`. Este plan se queda
+   como se escribió: es lo que se decidió entonces.*
 3. **El peaje.** Primero porque es la pantalla que define el producto
    y la que Diego usa a diario: si algo está mal, se nota en horas.
 4. **Entrenar, repaso, pregunta del día.** Comparten casi todo.

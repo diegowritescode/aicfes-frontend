@@ -425,24 +425,24 @@ export default function Results() {
             cards for total, correct and incorrect — two numbers
             stretched into three tiles, with the one figure that
             answers "how did I do" pushed below them. */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9">
-          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-brand-bright">
+        <section className="rounded-tarjeta border border-linea bg-capa p-7 sm:p-9">
+          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-acento-texto">
             {results.area ? AREA_LABELS[results.area] : 'Práctica'}
           </p>
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="flex items-baseline gap-2">
-                <span className="text-[4rem] leading-none font-extrabold tracking-tight text-slate-900">
+                <span className="text-[4rem] leading-none font-extrabold tracking-tight text-texto">
                   {results.accuracy}
                 </span>
-                <span className="text-[1.75rem] font-bold text-slate-400">%</span>
+                <span className="text-[1.75rem] font-bold text-texto-apagado">%</span>
               </p>
-              <p className="mt-2 text-[14.5px] text-slate-600">
+              <p className="mt-2 text-[14.5px] text-texto-apagado">
                 {results.correct} de {results.total} correctas
               </p>
             </div>
-            <p className="text-[15px] font-semibold text-slate-700">{performance.label}</p>
+            <p className="text-[15px] font-semibold text-texto">{performance.label}</p>
           </div>
 
           <div
@@ -451,15 +451,15 @@ export default function Results() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="Precisión de esta sesión"
-            className="mt-6 h-2.5 overflow-hidden rounded-full bg-slate-100"
+            className="mt-6 h-2.5 overflow-hidden rounded-pildora bg-capa-alta"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand-bright to-cyan transition-all duration-700"
+              className="h-full rounded-pildora bg-acento transition-all duration-700"
               style={{ width: `${results.accuracy}%` }}
             />
           </div>
 
-          <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600">
+          <p className="mt-4 text-[13.5px] leading-relaxed text-texto-apagado">
             {falladas === 0
               ? 'No falló ninguna. Suba la dificultad o pase a otra área.'
               : `Hay ${falladas} ${falladas === 1 ? 'pregunta' : 'preguntas'} para repasar abajo. Son las que más le van a subir el puntaje.`}
@@ -469,14 +469,14 @@ export default function Results() {
         {/* What the AI saw, without the sales copy that used to wrap
             it. The learner is already inside the product; they need
             the reading, not the pitch for it. */}
-        <section className="mt-5 rounded-3xl border border-brand-soft bg-gradient-to-br from-wash/80 to-white p-7">
-          <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-slate-900">
-            <Sparkles aria-hidden className="h-4 w-4 text-brand-bright" />
+        <section className="mt-5 rounded-tarjeta border border-acento-suave bg-capa-alta p-7">
+          <h2 className="flex items-center gap-2 text-[16px] font-bold tracking-tight text-texto">
+            <Sparkles aria-hidden className="h-4 w-4 text-acento-texto" />
             Qué dice su sesión
           </h2>
 
           {feedback?.summary ? (
-            <p className="mt-3 text-[14.5px] leading-[1.75] text-slate-700">{feedback.summary}</p>
+            <p className="mt-3 text-[14.5px] leading-[1.75] text-texto">{feedback.summary}</p>
           ) : feedbackError ? (
             <div className="mt-4">
               <ErrorAlert
@@ -488,22 +488,22 @@ export default function Results() {
             </div>
           ) : (
             <div className="mt-3 space-y-2" aria-live="polite">
-              <p className="text-[14px] text-slate-500">
+              <p className="text-[14px] text-texto-apagado">
                 {feedbackLoading || !sessionCompleted
                   ? 'Estamos leyendo sus respuestas. Tarda unos segundos.'
                   : 'Preparando el análisis de esta sesión.'}
               </p>
-              <div aria-hidden className="h-3 w-4/5 animate-pulse rounded bg-slate-200/70" />
-              <div aria-hidden className="h-3 w-3/5 animate-pulse rounded bg-slate-200/70" />
+              <div aria-hidden className="h-3 w-4/5 animate-pulse rounded bg-linea" />
+              <div aria-hidden className="h-3 w-3/5 animate-pulse rounded bg-linea" />
             </div>
           )}
 
           {studySessionId && feedback && !feedbackLoading ? (
             <Link
               to={`/feedback/${studySessionId}`}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-bright px-6 py-2.5 text-[14px] font-semibold text-white
+              className="mt-5 inline-flex items-center gap-2 rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white
                 shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
             >
               Ver el análisis completo
             </Link>
@@ -515,10 +515,10 @@ export default function Results() {
             through thirteen pages of always-expanded cards. */}
         <section className="mt-5">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[16px] font-bold tracking-tight text-slate-900">
+            <h2 className="text-[16px] font-bold tracking-tight text-texto">
               Repase sus respuestas
             </h2>
-            <p className="text-[13px] text-slate-500">
+            <p className="text-[13px] text-texto-apagado">
               {falladas > 0
                 ? 'Las falladas van primero y ya están abiertas'
                 : 'Toque una pregunta para ver la explicación'}
@@ -553,17 +553,17 @@ export default function Results() {
               <button
                 type="button"
                 onClick={handleNewTest}
-                className="inline-flex items-center gap-2 rounded-full bg-brand-bright px-7 py-3 text-[14.5px] font-semibold text-white
+                className="inline-flex items-center gap-2 rounded-pildora bg-acento px-7 py-3 text-[14.5px] font-semibold text-white
                   shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
               >
                 <RotateCcw aria-hidden className="h-4 w-4" />
                 Practicar otra ronda
               </button>
               <Link
                 to="/dashboard"
-                className="rounded-full px-5 py-3 text-[14px] font-semibold text-slate-600 transition-colors hover:text-slate-900
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                className="rounded-pildora px-5 py-3 text-[14px] font-semibold text-texto-apagado transition-colors hover:text-texto
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
               >
                 Volver a mi progreso
               </Link>
@@ -572,17 +572,17 @@ export default function Results() {
             <>
               <Link
                 to="/dashboard"
-                className="inline-flex items-center rounded-full bg-brand-bright px-7 py-3 text-[14.5px] font-semibold text-white
+                className="inline-flex items-center rounded-pildora bg-acento px-7 py-3 text-[14.5px] font-semibold text-white
                   shadow-[0_6px_20px_-6px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright focus-visible:ring-offset-2"
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2"
               >
                 Volver a mi progreso
               </Link>
               <button
                 type="button"
                 onClick={handleNewTest}
-                className="rounded-full px-5 py-3 text-[14px] font-semibold text-slate-600 transition-colors hover:text-slate-900
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-bright"
+                className="rounded-pildora px-5 py-3 text-[14px] font-semibold text-texto-apagado transition-colors hover:text-texto
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
               >
                 Otra ronda
               </button>

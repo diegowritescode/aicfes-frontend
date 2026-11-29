@@ -51,9 +51,32 @@ export function PantallaExamen({
   const item = examen.item;
   if (!item) return null;
 
-  const confirmar = () => {
-    if (!elegida || respondida) return;
-    examen.responder(elegida);
+  /**
+   * The tap IS the answer. One attempt, revealed at once.
+   *
+   * This screen used to need a second tap on «Responder». It was the
+   * only one that did — the toll, repaso and the daily error all
+   * resolve on the tap — and nothing in the code or the docs ever
+   * said why. The screen that launches this one promises the toll's
+   * behaviour in so many words: «Sabes al instante si acertaste»
+   * (`app/(pestanas)/entrenar.tsx`). It did not.
+   *
+   * `docs/SISTEMA.md` presented the confirm step as the skeleton all
+   * four answering screens shared. Three of the four never followed
+   * it. The doc described this screen, not a shared rule.
+   *
+   * One attempt, and no changing it: the same guard the other three
+   * use. Letting a learner retouch until the border turns green
+   * teaches the border, not the question — `TarjetaErrorDelDia` says
+   * exactly that. And the tap-without-reading problem, which Diego
+   * reported from the toll on its first day, was answered there by
+   * making the mistake cost something, not by adding a step in front
+   * of it.
+   */
+  const confirmar = (letra: Letra) => {
+    if (elegida !== null || respondida) return;
+    setElegida(letra);
+    examen.responder(letra);
     setRespondida(true);
     /* The panel does NOT open by itself.
     
@@ -125,7 +148,7 @@ export function PantallaExamen({
               /* No handler once answered: `Opcion` disables itself on
                  a resolved state, and leaving one attached would make
                  a dead row look tappable. */
-              alTocar={respondida ? undefined : () => setElegida(letra)}
+              alTocar={respondida ? undefined : () => confirmar(letra)}
             >
               {item.opciones[letra] ?? ''}
             </Opcion>
@@ -157,17 +180,24 @@ export function PantallaExamen({
           /> : null}
       </ScrollView>
 
+      {/* Held in both states, answered and not, for the reason the
+          toll holds it: a bar that appears only after an answer moves
+          the row the thumb is resting on at the moment of the tap.
+          
+          Before, the unanswered state offered «Responder». Now the
+          tap already answered, so the only thing left to say is what
+          is missing — and that is a label, not a target. */}
       <BarraRespuesta>
         {respondida ? (
           <Boton alTocar={siguiente}>
             {examen.esUltima ? 'Ver resultados' : 'Siguiente'}
           </Boton>
         ) : (
-          /* Named even while it is disabled. A greyed-out «Responder»
-             reads as broken and gets tapped; «Elige una opción» says
-             what is missing. */
-          <Boton alTocar={confirmar} deshabilitado={!elegida}>
-            {elegida ? 'Responder' : 'Elige una opción'}
+          /* Named even while it is disabled. A greyed-out button
+             reads as broken and gets tapped; this says what is
+             missing instead. */
+          <Boton alTocar={() => {}} deshabilitado>
+            Elige una opción
           </Boton>
         )}
       </BarraRespuesta>

@@ -16,11 +16,15 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
+      /* 44px floor, from `control.minimo` in the token file.
+         shadcn ships 40 and 36; a browser found them under the
+         floor on all seven routes. `sm` keeps its tighter padding
+         and loses only the short height. */
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "min-h-control px-4 py-2",
+        sm: "min-h-control rounded-md px-3",
+        lg: "min-h-boton rounded-md px-8",
+        icon: "h-control w-control",
       },
     },
     defaultVariants: {

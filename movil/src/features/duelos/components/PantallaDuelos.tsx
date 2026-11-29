@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, Text, TextInput, View } from 'react-native';
-import { Avatar, Boton, Chip, Personaje, Tarjeta, Texto } from '@/shared/ui';
+import { Avatar, Boton, Chip, Tarjeta, Texto } from '@/shared/ui';
 import { Aviso } from '@/shared/ui/Aviso';
 import { EsqueletoLista } from '@/shared/ui/Esqueleto';
 import { useAmigos, useBuscarJugadores, useMisDuelos, useModeracion, usePerfilDeDuelos } from '../hooks/useDuelos';
@@ -307,23 +307,19 @@ export function PantallaDuelos({
 /**
  * Nobody has challenged them yet.
  *
- * Not an error, and not written as one. The character is in `espera`,
- * which is what `docs/PERSONAJE.md` allows it here: it records the
- * result of a duel and has nothing to record. It does not speak.
+ * Not an error, and not written as one: it says what to do next
+ * rather than reporting a lack.
  */
 function Vacio() {
   return (
-    <View className="items-center gap-4 py-6">
-      <Personaje pose="espera" tamano={88} />
-      <View className="gap-1.5">
-        <Texto estilo="pregunta" className="text-center">
-          Todavía nadie lo ha retado
-        </Texto>
-        <Texto estilo="apoyo" className="text-center">
-          Busque a un compañero por su nombre en la app. Los dos resuelven las mismas 5
-          preguntas cuando puedan.
-        </Texto>
-      </View>
+    <View className="items-center gap-1.5 py-6">
+      <Texto estilo="pregunta" className="text-center">
+        Todavía nadie lo ha retado
+      </Texto>
+      <Texto estilo="apoyo" className="text-center">
+        Busque a un compañero por su nombre en la app. Los dos resuelven las mismas 5
+        preguntas cuando puedan.
+      </Texto>
     </View>
   );
 }

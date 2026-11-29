@@ -269,12 +269,50 @@ describe('una pregunta en pantalla no se recarga sola', () => {
       hook.indexOf('const aplicar'),
       hook.indexOf('const quitarTodo'),
     );
-    expect(aplicar).toMatch(/if \(!listoParaBloquear\(pasos\)\)/);
+    /* The readiness check reaches the decision, and the decision has
+       a branch for refusing. Written as «this value is consulted»
+       rather than as one exact `if`, because pinning the spelling is
+       what this file got wrong: the guard broke on a refactor that
+       kept the behaviour intact, while a button that silently
+       UNBLOCKED passed every source-reading test there was. What the
+       branch does is pinned in `model/aplicar.test.ts`, which runs
+       it instead of reading it. */
+    expect(aplicar).toMatch(/listoParaBloquear\(pasos\)/);
+    expect(aplicar).toMatch(/faltan-permisos/);
     expect(aplicar).toMatch(/estaBloqueado\(\)/);
     /* And the refusal happens before the native call, not after. */
     expect(aplicar.indexOf('listoParaBloquear')).toBeLessThan(
       aplicar.indexOf('nativo.bloquear'),
     );
+
+    /* Blocking must not immediately unblock.
+
+       The grants are reissued only for a block that was a side
+       effect of ticking an app, never for one the learner asked
+       for. Without the flag, «Volver a bloquear» put the shield up
+       and handed every app its stale balance back — the record
+       outlives the minutes it bought, since only midnight clears
+       it — so the block came straight down and the screen blamed
+       the permissions. Reported from a real phone with every
+       permission granted. */
+    expect(aplicar).toMatch(/if \(restaurarTiempoGanado\)/);
+    expect(aplicar.indexOf('restaurarTiempoGanado')).toBeLessThan(
+      aplicar.indexOf('desbloqueoTemporal'),
+    );
+    /* Default off: asking for the shield gets the shield. */
+    expect(aplicar).toMatch(/restaurarTiempoGanado = false/);
+  });
+
+  it('solo el selector devuelve el tiempo ganado', () => {
+    /* The picker's block is a side effect of `blockSelection`, which
+       cancels active unlocks, so it alone repairs them. Every other
+       caller means it. */
+    const ruta = leer('app/bloqueo.tsx');
+    expect(ruta).toMatch(/alCambiar=\{\(\) => void bloqueo\.aplicar\(true\)\}/);
+
+    const pantalla = leer('features/bloqueo/components/PantallaBloqueo.tsx');
+    expect(pantalla).toContain('bloqueo.aplicar()');
+    expect(pantalla).not.toContain('bloqueo.aplicar(true)');
   });
 
   it('seleccionar una app la bloquea, sin botón de por medio', () => {
@@ -282,7 +320,11 @@ describe('una pregunta en pantalla no se recarga sola', () => {
        Block button leaves a state where something is picked and
        nothing is blocked, and no label makes that clear. */
     const ruta = leer('app/bloqueo.tsx');
-    expect(ruta).toMatch(/alCambiar=\{\(\) => void bloqueo\.aplicar\(\)\}/);
+    /* The argument says whether to hand earned time back, not
+       whether to block. Pinned in «solo el selector devuelve el
+       tiempo ganado» below; what matters here is that a change in
+       the picker blocks at all, with no button in between. */
+    expect(ruta).toMatch(/alCambiar=\{\(\) => void bloqueo\.aplicar\(/);
   });
 
   it('el selector nativo recibe una altura', () => {

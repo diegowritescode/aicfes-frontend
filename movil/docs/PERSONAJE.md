@@ -1,3 +1,32 @@
+> **RETIRADO — 28 de noviembre de 2026.**
+>
+> El personaje ya no aparece en ninguna pantalla. Su componente
+> (`shared/ui/organismos/Personaje`) fue borrado y sus seis usos
+> quitados: inicio, repaso (vacío y análisis), duelos (vacío), y el
+> peaje (resumen y explicación).
+>
+> Decisión de Diego, con el MVP ya funcionando: «lo que no me termina
+> de gustar es la mascota, quítala de las vistas, que no funcionó».
+> No es un fallo técnico — las cuatro poses y la regla del notario
+> funcionaban como están escritas aquí. Es que no aportaba.
+>
+> Lo que sí costó: en el peaje estaba en un `flex-row` al lado de la
+> explicación, a 92pt, y aplastaba contra el borde derecho el único
+> texto de esa pantalla que enseña algo. Quitarlo devolvió el ancho
+> completo a la explicación.
+>
+> **Sigue en los iconos y el splash** (`assets/icon.png`,
+> `assets/splash-icon.png`, los adaptativos de Android), que es donde
+> Diego la quiso conservar. Esta decisión es sobre las vistas, no
+> sobre la marca.
+>
+> El documento se queda como estaba escrito debajo, sin editar. Es el
+> registro de una decisión de producto que se probó y se revirtió, y
+> eso vale más que un archivo borrado: quien proponga traer un
+> personaje de vuelta debería leer primero qué se intentó y qué pasó.
+
+---
+
 # El que anota: dónde sale y cómo reacciona
 
 Written for whoever builds or changes the character's appearances.

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
-import { TarjetaErrorDelDia } from '@/components/dashboard/TarjetaErrorDelDia';
+import { ErrorDelDiaConectado } from '@/features/panel/components/ErrorDelDiaConectado';
+import { FilaEnlace } from '@/shared/ui';
+import { TarjetaInforme } from '@/features/informe/components/TarjetaInforme';
 import {
   EmptyState,
   ModeCard,
@@ -128,17 +130,21 @@ export default function Dashboard() {
 
   const areaProgress = useMemo(() => {
     if (!data) return [];
+    /* `colorDeArea` in the token file, as classes. Identities
+       rather than roles: Matemáticas must not change colour when
+       the accent does, because a learner reads this chart by
+       recognising which bar is theirs. */
     const colorMap: Record<string, string> = {
-      MAT: 'bg-blue-500',
-      LC: 'bg-purple-500',
-      CN: 'bg-green-500',
-      SOC: 'bg-amber-500',
-      ING: 'bg-red-500',
+      MAT: 'bg-area-MAT',
+      LC: 'bg-area-LC',
+      CN: 'bg-area-CN',
+      SOC: 'bg-area-SOC',
+      ING: 'bg-area-ING',
     };
     return data.areaProgress.map((item) => ({
       ...item,
       label: AREA_LABELS[item.area as Area] || item.area,
-      color: colorMap[item.area] || 'bg-primary',
+      color: colorMap[item.area] || 'bg-acento',
     }));
   }, [data]);
 
@@ -220,19 +226,17 @@ export default function Dashboard() {
   return (
     <Layout>
       <div className="mx-auto max-w-6xl px-5 py-8">
-        {/* It was passed `error={...}` against a component that takes
-            `message`, so a failed dashboard load drew an empty box.
-            Nothing caught it: the typecheck command in use was
-            resolving no files at all. */}
-        {error ? (
-          <div className="mb-6">
-            <ErrorAlert
-              title="No pudimos cargar tu progreso"
-              message={error.message}
-              code={error.code}
-            />
-          </div>
-        ) : null}
+        {/* No error block here.
+
+            There was one, and it could never run: `if (error ||
+            !data)` above already returns, so by this line `error`
+            is `null` — TypeScript says `never` once narrowing is
+            on. It carried a comment about an earlier bug in the
+            same spot, where it was passed `error={...}` against a
+            component that takes `message` and drew an empty box.
+            The first fix repaired markup that nothing reaches.
+
+            Turning on `strictNullChecks` is what found it. */}
 
         <PageHeader
           titulo={sinDatos ? 'Empecemos' : 'Tu progreso'}
@@ -251,8 +255,8 @@ export default function Dashboard() {
           }}
         >
           {realtimeStatus === 'live' ? (
-            <span className="hidden items-center gap-1.5 text-[12.5px] text-slate-500 sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+            <span className="hidden items-center gap-1.5 text-[12.5px] text-texto-apagado sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-pildora bg-ganado" />
               En vivo
             </span>
           ) : null}
@@ -263,7 +267,43 @@ export default function Dashboard() {
             thirty seconds. It renders nothing when there is no honest
             question to show. */}
         <div className="mb-6">
-          <TarjetaErrorDelDia />
+          <ErrorDelDiaConectado />
+        </div>
+
+        {/* Once a week: what is going badly and what to do about
+            it. Below the daily question, because the question is
+            the next thirty seconds and this is the next seven
+            days. It renders nothing while it loads — a skeleton
+            for a card that may not exist is a promise the screen
+            might not keep. */}
+        <div className="mb-8">
+          <TarjetaInforme />
+        </div>
+
+        {/* The doors to the two screens that had none.
+
+            `/logros` and `/pregunta-del-dia` were written, routed
+            and reachable from nowhere — two screens nobody could
+            open. `rutas-alcanzables.test.ts` now fails the build on
+            that, and it found these two rather than me.
+
+            Rows and not cards: neither is a study mode, and the
+            section below is where the modes live. A fifth card
+            there would make «otras formas de practicar» mean
+            something it does not. */}
+        <div className="mb-8 rounded-tarjeta bg-capa p-2">
+          <FilaEnlace a="/pregunta-del-dia" titulo="La pregunta de hoy">
+            Un error tuyo, con la explicación.
+          </FilaEnlace>
+          <FilaEnlace a="/logros" titulo="Mis logros">
+            Lo que llevas conseguido y lo que falta.
+          </FilaEnlace>
+          {/* The toll, which only the app can run. Here rather
+              than hidden in a footer: it is what AICFES is about,
+              and until now it appeared nowhere on the site. */}
+          <FilaEnlace a="/peaje" titulo="Cobrarle a Instagram">
+            Cinco preguntas antes de abrir la app que te distrae.
+          </FilaEnlace>
         </div>
 
         {sinDatos ? (
@@ -349,7 +389,7 @@ export default function Dashboard() {
 
               <Section titulo="Misiones de hoy" descripcion="Cada una suma XP.">
                 {data.missions.items.length === 0 ? (
-                  <p className="text-[13.5px] text-slate-500">
+                  <p className="text-[13.5px] text-texto-apagado">
                     No hay misiones pendientes. Vuelve mañana.
                   </p>
                 ) : (
@@ -357,19 +397,19 @@ export default function Dashboard() {
                     {data.missions.items.slice(0, 5).map((m) => (
                       <li
                         key={m.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3"
+                        className="flex items-center justify-between gap-3 rounded-medio border border-linea px-4 py-3"
                       >
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-medium text-slate-800">
+                          <p className="truncate text-[13.5px] font-medium text-texto">
                             {m.title}
                           </p>
-                          <p className="text-[12px] text-slate-500">+{m.xpReward} XP</p>
+                          <p className="text-[12px] text-texto-apagado">+{m.xpReward} XP</p>
                         </div>
                         <span
-                          className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                          className={`shrink-0 rounded-pildora px-2.5 py-1 text-[11px] font-bold ${
                             m.status === 'done'
-                              ? 'bg-lime/15 text-lime'
-                              : 'bg-slate-100 text-slate-500'
+                              ? 'bg-ganado-suave text-ganado'
+                              : 'bg-capa-alta text-texto-apagado'
                           }`}
                         >
                           {m.status === 'done' ? 'Lista' : 'Pendiente'}
@@ -386,7 +426,7 @@ export default function Dashboard() {
         {/* The study modes live here only. They used to appear in the
             sidebar, in the header and again as cards: three doors to
             the same room. */}
-        <h2 className="mt-10 mb-4 text-[16px] font-bold tracking-tight text-slate-900">
+        <h2 className="mt-10 mb-4 text-[16px] font-bold tracking-tight text-texto">
           Otras formas de practicar
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
