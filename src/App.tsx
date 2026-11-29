@@ -24,6 +24,12 @@ import Repaso from "./pages/Repaso";
 import Logros from "./pages/Logros";
 import PreguntaDelDia from "./pages/PreguntaDelDia";
 import Perfil from "./pages/Perfil";
+import Duelos from "./pages/Duelos";
+import RondaDeDuelo from "./pages/RondaDeDuelo";
+import Jugador from "./pages/Jugador";
+import Jugar from "./pages/Jugar";
+import Amigos from "./pages/Amigos";
+import Privacidad from "./pages/Privacidad";
 
 const queryClient = new QueryClient();
 
@@ -158,6 +164,54 @@ const App = () => (
                 element={
                   <ProtectedRoute>
                     <Perfil />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/duelos"
+                element={
+                  <ProtectedRoute>
+                    <Duelos />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/duelos/:id"
+                element={
+                  <ProtectedRoute>
+                    <RondaDeDuelo />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/jugador/:id"
+                element={
+                  <ProtectedRoute>
+                    <Jugador />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/jugar"
+                element={
+                  <ProtectedRoute>
+                    <Jugar />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/amigos"
+                element={
+                  <ProtectedRoute>
+                    <Amigos />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/privacidad"
+                element={
+                  <ProtectedRoute>
+                    <Privacidad />
                   </ProtectedRoute>
                 }
               />

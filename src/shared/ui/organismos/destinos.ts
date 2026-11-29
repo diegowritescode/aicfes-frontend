@@ -39,7 +39,16 @@ export const DESTINOS: readonly Destino[] = [
     nombre: 'Entrenar',
     tambien: ['/generacion-libre', '/generacion-mixta'],
   },
-  { ruta: '/contrarreloj', icono: 'mando', nombre: 'Jugar' },
+  /* `/jugar` and not `/contrarreloj`. The web's Jugar went straight
+     to the time trial, which left duels unreachable from the
+     navigation entirely — the app groups both modes behind one
+     destination and the browser had half of it. */
+  {
+    ruta: '/jugar',
+    icono: 'mando',
+    nombre: 'Jugar',
+    tambien: ['/contrarreloj', '/duelos', '/amigos'],
+  },
   { ruta: '/repaso', icono: 'reloj', nombre: 'Repaso', tambien: ['/results'] },
   { ruta: '/simulacro', icono: 'yo', nombre: 'Simulacro' },
 ];
@@ -57,7 +66,12 @@ const SIN_NAVEGACION = ['/', '/login', '/registro', '/test'];
 
 /** A sitting in progress. `/simulacro` itself is a start screen. */
 const ES_TAREA = (ruta: string) =>
-  SIN_NAVEGACION.includes(ruta) || /^\/simulacro\/[^/]+$/.test(ruta);
+  SIN_NAVEGACION.includes(ruta) ||
+  /^\/simulacro\/[^/]+$/.test(ruta) ||
+  /* A duel round is scored and one task: a bar under it invites
+     abandoning it halfway, and the round cannot be resumed from
+     where it was left. */
+  /^\/duelos\/[^/]+$/.test(ruta);
 
 export function hayNavegacion(ruta: string): boolean {
   return !ES_TAREA(ruta);

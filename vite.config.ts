@@ -46,16 +46,6 @@ export default defineConfig(({ mode }) => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
-    /* Vitest shares this config. The DOM is NOT the default
-       environment: the 137 tests that existed before duels are pure
-       node — schemas, pure models, source-reading guards — and
-       booting jsdom for each of those files costs seconds for
-       nothing. The handful of files that render a hook declare it
-       themselves with a `@vitest-environment jsdom` comment on their
-       first line. */
-    test: {
-      environment: "node",
-    },
     build: {
       target: "es2018",
       sourcemap: false,

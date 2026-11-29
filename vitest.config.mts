@@ -19,7 +19,16 @@ export default defineConfig({
     alias: { '@': new URL('./src', import.meta.url).pathname },
   },
   test: {
+    /* Node by default, and deliberately. Most tests here are pure —
+       schemas, pure models, source-reading guards — and booting
+       jsdom for each of those files costs seconds for nothing. The
+       few that render declare `@vitest-environment jsdom` on their
+       own first line. */
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    /* `.tsx` as well as `.ts`. A component test has to be `.tsx` to
+       write JSX, and with only `.ts` here vitest reported «No test
+       files found» for a file that existed — a test that does not
+       run is worse than no test, because the suite stays green. */
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

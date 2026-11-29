@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { soloCodigo } from './leer-fuente';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { color as colorTokens } from '../ui/tokens';
@@ -246,7 +247,11 @@ describe('la opacidad no se le pone a un token', () => {
       ...archivos(path.join(RAIZ, 'components')),
       ...archivos(path.join(RAIZ, 'shared')),
     ]) {
-      for (const m of readFileSync(archivo, 'utf-8').matchAll(patron)) {
+      /* Comments stripped. This guard matched `bg-fondo/95` inside
+         the comment in `BarraRespuesta.tsx` that exists to say why
+         that class was removed — the eighth guard in this repo to
+         read its own documentation and report it as a defect. */
+      for (const m of soloCodigo(readFileSync(archivo, 'utf-8')).matchAll(patron)) {
         malos.push(`${relativo(archivo)}: ${m[0]}`);
       }
     }

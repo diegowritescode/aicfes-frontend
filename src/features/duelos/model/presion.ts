@@ -27,13 +27,18 @@ export const SEGUNDOS_DEL_EXAMEN = 64;
  * Names the rival, because «tu rival» is nobody. A learner plays
  * harder against Camilo than against an abstraction.
  */
+/* Tuteo, unlike the app's copy this was ported from.
+   The web addresses the learner as «tú» everywhere else — every one
+   of the fourteen migrated screens does — and two sentences in
+   «usted» inside a duel read as text borrowed from somewhere else.
+   The app keeps its own voice; this is the web's. */
 export function lineaDeMarca(
   marca: MarcaDelRival | null,
   contra: string,
 ): string {
   /* Whoever opens first has nobody to beat yet, and must not be shown
      a zero: «Camilo: 0 de 5» reads as the rival having failed. */
-  if (!marca) return `${contra} todavía no ha jugado. Pone usted la marca.`;
+  if (!marca) return `${contra} todavía no ha jugado. Tú pones la marca.`;
 
   const minutos = Math.floor(marca.segundos / 60);
   const resto = marca.segundos % 60;
@@ -61,7 +66,7 @@ export function loQueHaceFalta(marca: MarcaDelRival | null): string | null {
   }
 
   const necesita = marca.aciertos + 1;
-  return `Con ${necesita} aciertos le gana. Con ${marca.aciertos}, gana quien haya sido más rápido.`;
+  return `Con ${necesita} aciertos le ganas. Con ${marca.aciertos}, gana quien haya sido más rápido.`;
 }
 
 /**

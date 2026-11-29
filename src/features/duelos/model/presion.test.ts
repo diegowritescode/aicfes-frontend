@@ -35,7 +35,7 @@ describe('la línea de la marca', () => {
 
 describe('lo que hace falta', () => {
   it('dice cuántos aciertos ganan', () => {
-    expect(loQueHaceFalta(MARCA)).toContain('Con 4 aciertos le gana');
+    expect(loQueHaceFalta(MARCA)).toContain('Con 4 aciertos le ganas');
   });
 
   it('dice que empatar lo decide el tiempo', () => {

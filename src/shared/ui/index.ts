@@ -16,6 +16,7 @@
 export { Avatar } from './atomos/Avatar';
 export { Boton } from './atomos/Boton';
 export { Chip } from './atomos/Chip';
+export { Interruptor } from './atomos/Interruptor';
 export { Insignia, type EstadoInsignia } from './atomos/Insignia';
 export { Texto } from './atomos/Texto';
 export { colorDe, inicialesDe, ranuraDe } from './atomos/color-de-avatar';
@@ -33,6 +34,7 @@ export { Progreso } from './moleculas/Progreso';
 export { Tarjeta } from './moleculas/Tarjeta';
 export { Vacio } from './moleculas/Vacio';
 
+export { BarraRespuesta } from './organismos/BarraRespuesta';
 export { Marco } from './organismos/Marco';
 export { BarraInferior, RielLateral } from './organismos/Navegacion';
 export { DESTINOS, hayNavegacion, type Destino } from './organismos/destinos';
