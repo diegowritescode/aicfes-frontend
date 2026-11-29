@@ -28,4 +28,8 @@ export { Progreso } from './moleculas/Progreso';
 export { Tarjeta } from './moleculas/Tarjeta';
 export { Vacio } from './moleculas/Vacio';
 
+export { Marco } from './organismos/Marco';
+export { BarraInferior, RielLateral } from './organismos/Navegacion';
+export { DESTINOS, hayNavegacion, type Destino } from './organismos/destinos';
+
 export * from './tokens';

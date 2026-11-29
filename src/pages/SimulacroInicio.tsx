@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
 import { Clock, FileText } from 'lucide-react';
 import { getInventarioBanco, iniciarSimulacro, listarSimulacros } from '@/services/api';
 import { Button } from '@/components/ui/button';
@@ -70,7 +71,8 @@ export default function SimulacroInicio() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <Layout>
+      <div>
       <h1 className="text-[28px] font-bold tracking-tight text-slate-900">Simulacro</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
         Como el examen real: puede saltar preguntas, volver atrás y cambiar lo que respondió. No
@@ -139,6 +141,7 @@ export default function SimulacroInicio() {
           {error}
         </p>
       ) : null}
-    </div>
+      </div>
+    </Layout>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
 import { AREA_LABELS, Area } from '@/types/icfes';
 import { EstadoSimulacro, getSimulacro } from '@/services/api';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,8 @@ export default function SimulacroResultados() {
   const flojas = resultados.areas.filter((a) => a.porcentaje < 70);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <Layout>
+      <div>
       <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-400">
         Simulacro terminado
       </p>
@@ -105,6 +107,7 @@ export default function SimulacroResultados() {
           <Link to="/simulacro">Hacer otro simulacro</Link>
         </Button>
       </div>
-    </div>
+      </div>
+    </Layout>
   );
 }
