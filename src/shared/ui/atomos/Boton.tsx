@@ -144,6 +144,28 @@ export function Boton({
   const clase = clases({ variante, tamano, inactivo, ancho });
 
   if (a && !inactivo) {
+    /* An absolute URL is a real `<a>`, not a router `Link`.
+       React Router does hand absolute URLs to the browser —
+       measured, the click does leave the site — but a `Link` to
+       one still cannot open in a new tab, and the one external
+       link this app has is a 107 MB download. Sending a learner
+       out of their session to fetch it loses them the site. */
+    if (/^https?:\/\//.test(a)) {
+      return (
+        <a
+          href={a}
+          target="_blank"
+          /* `noopener` closes the window.opener hole; `noreferrer`
+             keeps this app's URL out of the destination's logs. */
+          rel="noopener noreferrer"
+          className={clase}
+          aria-label={etiqueta}
+        >
+          <span className={ETIQUETA}>{children}</span>
+        </a>
+      );
+    }
+
     return (
       <Link to={a} className={clase} aria-label={etiqueta}>
         <span className={ETIQUETA}>{children}</span>

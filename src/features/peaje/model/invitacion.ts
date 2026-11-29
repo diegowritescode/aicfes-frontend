@@ -43,21 +43,23 @@ export const DESCARGA_APK =
 /**
  * Whether the link is ready to show.
  *
- * **False today, and measured rather than assumed.**
- * `aicfes-frontend` has no releases yet: `/releases/latest`
- * answers 302 to an empty list, so a download button would send a
- * learner to a page with nothing on it.
+ * **True since v25 was published, and verified without a session
+ * rather than assumed.** `/releases/latest` answers 302 to the v25
+ * tag and the asset itself answers 200 with 107 331 798 bytes —
+ * the same size and the same `sha256:17f24ef0…` as the build that
+ * was already shipped privately.
  *
- * That is a worse failure than it sounds. The learner who clicks
- * «Descargar» and lands on an empty GitHub page does not conclude
- * «no hay release todavía»; they conclude the app does not exist.
+ * It was false before that, and the reason is worth keeping: the
+ * repository had no releases, so `/releases/latest` redirected to
+ * an empty list. A learner who clicks «Descargar» and lands on an
+ * empty GitHub page does not conclude «no hay release todavía»;
+ * they conclude the app does not exist.
  *
- * Flip this to `true` in the same change that publishes the first
- * release. One constant, so the copy does not have to be rewritten
- * — and `invitacion.test.ts` pins that nothing offers a download
- * while it is false.
+ * Set it back to `false` if the releases are ever withdrawn.
+ * `invitacion.test.ts` pins that nothing offers a download while
+ * it is false.
  */
-export const HAY_APK = false;
+export const HAY_APK = true;
 
 /** What a learner gets by installing, in the app's own words. */
 export interface Promesa {

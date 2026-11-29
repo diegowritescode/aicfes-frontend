@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { soloCodigo } from '@/shared/arquitectura/leer-fuente';
 import {
   DESCARGA_APK,
-  HAY_APK,
   LO_QUE_HACE,
   POR_QUE_NO_AQUI,
   SOLO_ANDROID,
@@ -62,21 +61,33 @@ describe('el enlace de descarga', () => {
 });
 
 describe('no se ofrece lo que no existe', () => {
-  it('sin APK, la página no pinta un botón de descarga', () => {
-    /* The assertion that matters. Everything else here is about
-       the link being right; this is about it not being shown
-       before it works. */
-    if (HAY_APK) return;
+  it('el botón de descarga vive dentro del condicional, siempre', () => {
+    /* The assertion that matters, and it must hold whatever
+       `HAY_APK` says today.
 
-    const botonesDeDescarga = pagina.match(/<Boton[^>]*a=\{DESCARGA_APK\}/g) ?? [];
-    expect(botonesDeDescarga.length).toBeGreaterThan(0);
-    /* …and every one of them sits behind the flag. A download
-       button outside the `HAY_APK` branch is the failure. */
+       An earlier version opened with `if (HAY_APK) return;`, which
+       made the whole check evaporate the moment the flag was
+       turned on — exactly when a stray download button would do
+       damage. A test that only runs in the state nobody is in is
+       not a test. */
+    const botones = pagina.match(/<Boton[^>]*a=\{DESCARGA_APK\}/g) ?? [];
+    expect(botones, 'la página ya no ofrece la descarga en ninguna rama').toHaveLength(1);
+
+    /* And it sits after the flag is read, so it cannot render
+       while there is nothing to download. */
     const antesDelCondicional = pagina.slice(0, pagina.indexOf('HAY_APK'));
-    expect(antesDelCondicional).not.toContain('DESCARGA_APK');
-    /* Exactly one, inside the branch: a second one anywhere is a
-       download offered without the flag. */
-    expect(botonesDeDescarga).toHaveLength(1);
+    expect(
+      antesDelCondicional,
+      'hay un botón de descarga fuera del condicional: se mostraría aunque no haya APK',
+    ).not.toContain('DESCARGA_APK');
+  });
+
+  it('las dos ramas existen: con APK y sin APK', () => {
+    /* Whichever way the flag points, the other branch has to be
+       there — otherwise flipping it back leaves a page with a hole
+       where the download used to be. */
+    expect(pagina, 'falta la rama con descarga').toContain('Descargar para Android');
+    expect(pagina, 'falta la rama sin descarga').toContain('Todavía no está para descargar');
   });
 
   it('la página lee la bandera en vez de decidir por su cuenta', () => {
