@@ -235,10 +235,30 @@ export function PantallaBloqueo({
               </Pressable>
             )}
 
+            {/* Lifting the block is reversible, and it has to be from
+                here. «Lo escogido está bloqueado» is the rule, and
+                `quitarTodo` is the one thing that breaks it: it leaves
+                apps selected and unblocked. The only way back used to
+                be a CHANGE in the picker — opening it and leaving
+                without touching anything fires no `onSelectionChange`,
+                so nothing re-applied and the learner was stuck with
+                «2 apps, escogidas, sin bloquear» for good. Reported
+                from a real phone.
+
+                No flag records that the button was pressed, because
+                the state already says it: selected apps and no block
+                IS that situation, however it was reached — including a
+                system that dropped the block on its own. */}
             {bloqueo.appsSeleccionadas > 0 ? (
-              <Boton variante="plano" alTocar={() => void bloqueo.quitarTodo()}>
-                Quitar el bloqueo de todas
-              </Boton>
+              bloqueo.bloqueado ? (
+                <Boton variante="plano" alTocar={() => void bloqueo.quitarTodo()}>
+                  Quitar el bloqueo de todas
+                </Boton>
+              ) : (
+                <Boton variante="principal" alTocar={() => void bloqueo.aplicar()}>
+                  Volver a bloquear
+                </Boton>
+              )
             ) : null}
           </>
         ) : (

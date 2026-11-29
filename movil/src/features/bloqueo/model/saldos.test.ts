@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   objetivosParaDesbloquear,
   resumenDeSaldos,
-  saldosVigentes,
   textoDeSaldos,
 } from './saldos';
 
@@ -39,25 +38,26 @@ describe('lo que se muestra', () => {
     expect(textoDeSaldos([{ handle: 'a', segundos: 0 }])).toBeNull();
   });
 
-  it('con una app, da el número', () => {
-    expect(textoDeSaldos([{ handle: 'a', segundos: 480 }])).toBe('Te quedan 8 minutos');
+  it('con una app, dice que hay tiempo y no cuántos minutos', () => {
+    const texto = textoDeSaldos([{ handle: 'a', segundos: 480 }]);
+    expect(texto).toBe('Tienes tiempo en 1 app');
+    /* The figure is the thing that lied: granted 480 seconds and
+       still 480 after seven minutes of use, because nothing updates
+       it. No digits at all is the guard — «8» would be the old bug
+       and «15» the one Diego reported. */
+    expect(texto).not.toMatch(/\d+\s*min/);
   });
 
-  it('un minuto va en singular', () => {
-    expect(textoDeSaldos([{ handle: 'a', segundos: 30 }])).toBe('Te queda 1 minuto');
-  });
-
-  it('con varias, no los suma', () => {
-    /* Adding them would imply they can be spent together, and they
-       cannot: each only runs down inside its own app. Saying "23
-       minutos" over 8 and 15 is the same kind of lie that started
-       this. */
+  it('con varias, tampoco pone minutos', () => {
     const texto = textoDeSaldos([
       { handle: 'a', segundos: 480 },
       { handle: 'b', segundos: 900 },
     ]);
-    expect(texto).toBe('Tienes tiempo en 2 apps, hasta 15 min en una');
+    expect(texto).toBe('Tienes tiempo en 2 apps');
+    /* Neither the sum nor the largest: 23 implies they can be spent
+       together and 15 implies it is still 15. */
     expect(texto).not.toContain('23');
+    expect(texto).not.toContain('15');
   });
 
   it('las agotadas no cuentan', () => {
@@ -65,7 +65,23 @@ describe('lo que se muestra', () => {
       { handle: 'a', segundos: 0 },
       { handle: 'b', segundos: 600 },
     ]);
-    expect(texto).toBe('Te quedan 10 minutos');
+    expect(texto).toBe('Tienes tiempo en 1 app');
+  });
+
+  it('ningún texto lleva una cifra de minutos', () => {
+    /* The whole decision, as one guard. Anyone putting the figure
+       back has to delete this and say why. */
+    const casos = [
+      [{ handle: 'a', segundos: 30 }],
+      [{ handle: 'a', segundos: 900 }],
+      [
+        { handle: 'a', segundos: 60 },
+        { handle: 'b', segundos: 900 },
+      ],
+    ];
+    for (const caso of casos) {
+      expect(textoDeSaldos(caso)).not.toMatch(/\d+\s*(min|minuto)/);
+    }
   });
 });
 
@@ -80,44 +96,37 @@ describe('el resumen', () => {
 });
 
 /**
- * The shield beats the disk.
+ * `isBlocked()` is global, and that is why there is no
+ * `saldosVigentes` here any more.
  *
- * Reported from a real phone: fifteen minutes earned, spent on
- * Instagram, Instagram shielded again — and the home screen still
- * said «15 min que te quedan». The disk records what was granted and
- * nothing updates it, because the module cannot be asked what is left
- * on a targeted grant.
+ * It existed for a day, hiding every balance while the shield was up.
+ * A second session on a real phone showed the cost: Instagram
+ * shielded again, Facebook still inside its own grant, and the card
+ * vanished — because "whether ANYTHING is currently shielded" is one
+ * flag for the whole block, not one per app.
+ *
+ * This describe stays as the record. The module has no per-app
+ * remaining time and no per-app blocked flag, so nothing in this file
+ * may claim either.
  */
-describe('saldos vigentes', () => {
-  const QUINCE = [{ handle: 'instagram', segundos: 900 }];
-
-  it('con el escudo puesto, no queda nada que ofrecer', () => {
-    /* The exact bug. The grant is still on disk, unspent as far as
-       the disk knows, and the card must not offer it. */
-    expect(saldosVigentes(QUINCE, true)).toEqual([]);
-    expect(textoDeSaldos(saldosVigentes(QUINCE, true))).toBeNull();
+describe('lo que no se puede saber', () => {
+  it('el texto no promete minutos que nadie puede medir', () => {
+    /* Diego's report, as a guard: fifteen granted, fifteen spent,
+       and the card still said fifteen. Now it says neither fifteen
+       nor zero — it says which apps have time. */
+    const quince = [{ handle: 'instagram', segundos: 900 }];
+    expect(textoDeSaldos(quince)).toBe('Tienes tiempo en 1 app');
   });
 
-  it('sin escudo, el saldo se respeta', () => {
-    /* The other half: this must not become a card that never shows.
-       Time was earned and the shield is down, so it is running. */
-    expect(saldosVigentes(QUINCE, false)).toEqual(QUINCE);
-    expect(textoDeSaldos(saldosVigentes(QUINCE, false))).toBe('Te quedan 15 minutos');
-  });
-
-  it('el escudo tapa todas las apps, no solo la que se gastó', () => {
-    /* `relock`, `blockSelection` and a budget running out all end
-       every targeted grant, so a shield that is up means none is
-       running — not «the one I was using». */
-    const dos = [
-      { handle: 'instagram', segundos: 900 },
+  it('una app agotada y otra viva cuentan por separado', () => {
+    /* The bug the `isBlocked()` gate introduced: Facebook's time
+       disappeared along with Instagram's. Balances are per app, and
+       only the ones at zero drop out. */
+    const texto = textoDeSaldos([
+      { handle: 'instagram', segundos: 0 },
       { handle: 'facebook', segundos: 600 },
-    ];
-    expect(saldosVigentes(dos, true)).toEqual([]);
-  });
-
-  it('sin saldo y sin escudo sigue sin decir nada', () => {
-    expect(saldosVigentes([], false)).toEqual([]);
-    expect(textoDeSaldos(saldosVigentes([], false))).toBeNull();
+    ]);
+    expect(texto).toBe('Tienes tiempo en 1 app');
+    expect(texto).not.toBeNull();
   });
 });
