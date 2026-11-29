@@ -1,6 +1,33 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+/* The fonts ship in the bundle; they are not fetched from Google.
+   Measured in production: the `@import`s that used to be here were
+   blocked by the site's own Content-Security-Policy
+   (`style-src 'self' 'unsafe-inline'`, `font-src 'self' data:`),
+   so every visitor got the system font and the whole type scale
+   — built on Inter and Nunito — rendered in something else.
+
+   The failure was invisible three ways over. It does not happen in
+   `npm run dev`, which serves no CSP. It logs a console warning
+   that reads like noise next to real errors. And
+   `document.fonts.check('700 16px Nunito')` answers `true` either
+   way, which is what made the first reading of this a false all
+   clear — the honest test is measuring the width of a string and
+   comparing it against the fallback.
+
+   Bundling rather than widening the CSP, and the reason is not
+   only hygiene: every visitor hitting fonts.googleapis.com is one
+   more third party told that this minor opened a study app.
+
+   Only the weights the design uses: Inter 400/500/600/700,
+   Nunito 800 (`font-marca`), JetBrains Mono 400/700 (`font-mono`,
+   for clocks and keycaps). A full family is five files nobody
+   renders. */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/nunito/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
