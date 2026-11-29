@@ -21,6 +21,8 @@ import Simulacro from "./pages/Simulacro";
 import SimulacroResultados from "./pages/SimulacroResultados";
 import NotFound from "./pages/NotFound";
 import Repaso from "./pages/Repaso";
+import Logros from "./pages/Logros";
+import PreguntaDelDia from "./pages/PreguntaDelDia";
 
 const queryClient = new QueryClient();
 
@@ -131,6 +133,22 @@ const App = () => (
                 element={
                   <ProtectedRoute>
                     <Repaso />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/logros"
+                element={
+                  <ProtectedRoute>
+                    <Logros />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/pregunta-del-dia"
+                element={
+                  <ProtectedRoute>
+                    <PreguntaDelDia />
                   </ProtectedRoute>
                 }
               />

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
-import { TarjetaErrorDelDia } from '@/components/dashboard/TarjetaErrorDelDia';
+import { ErrorDelDiaConectado } from '@/features/panel/components/ErrorDelDiaConectado';
 import {
   EmptyState,
   ModeCard,
@@ -265,7 +265,7 @@ export default function Dashboard() {
             thirty seconds. It renders nothing when there is no honest
             question to show. */}
         <div className="mb-6">
-          <TarjetaErrorDelDia />
+          <ErrorDelDiaConectado />
         </div>
 
         {sinDatos ? (
