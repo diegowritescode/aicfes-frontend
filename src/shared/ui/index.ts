@@ -13,11 +13,15 @@
  * one thing.
  */
 
+export { Avatar } from './atomos/Avatar';
 export { Boton } from './atomos/Boton';
 export { Chip } from './atomos/Chip';
 export { Insignia, type EstadoInsignia } from './atomos/Insignia';
 export { Texto } from './atomos/Texto';
+export { colorDe, inicialesDe, ranuraDe } from './atomos/color-de-avatar';
+export { FIGURAS, esFigura, type Figura } from './atomos/figuras-de-avatar';
 
+export { Aviso } from './moleculas/Aviso';
 export { Cifra } from './moleculas/Cifra';
 export { Contexto } from './moleculas/Contexto';
 export { Encabezado } from './moleculas/Encabezado';

@@ -23,6 +23,7 @@ import NotFound from "./pages/NotFound";
 import Repaso from "./pages/Repaso";
 import Logros from "./pages/Logros";
 import PreguntaDelDia from "./pages/PreguntaDelDia";
+import Perfil from "./pages/Perfil";
 
 const queryClient = new QueryClient();
 
@@ -149,6 +150,14 @@ const App = () => (
                 element={
                   <ProtectedRoute>
                     <PreguntaDelDia />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/perfil"
+                element={
+                  <ProtectedRoute>
+                    <Perfil />
                   </ProtectedRoute>
                 }
               />

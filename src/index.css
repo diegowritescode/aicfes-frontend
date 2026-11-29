@@ -55,6 +55,27 @@
     --area-SOC: 31 72% 49.6%;  /* #d98324 */
     --area-ING: 343 51% 52.4%;  /* #c4476b */
 
+    /* The eight colours an avatar can be, plus the grey for nobody
+       yet and the ink on top. Identities like the areas above, and
+       apart from the palette for the same reason: a learner picks a
+       friend out of a list of twenty by this colour, so it must NOT
+       move when the accent does.
+
+       `colorAvatar` in `src/shared/ui/tokens.ts` holds the same
+       values as hex, and `avatar.test.ts` fails the build if the two
+       drift — a colour defined twice is a colour that gets changed
+       once. */
+    --avatar-0: 238.7 83.5% 66.7%;  /* #6366F1 índigo */
+    --avatar-1: 191.6 91.4% 36.5%;  /* #0891B2 cian */
+    --avatar-2: 161.4 93.5% 30.4%;  /* #059669 esmeralda */
+    --avatar-3: 32.1 94.6% 43.7%;  /* #D97706 ámbar */
+    --avatar-4: 0 72.2% 50.6%;  /* #DC2626 rojo */
+    --avatar-5: 262.1 83.3% 57.8%;  /* #7C3AED violeta */
+    --avatar-6: 333.3 71.4% 50.6%;  /* #DB2777 rosa */
+    --avatar-7: 221.2 83.2% 53.3%;  /* #2563EB azul */
+    --avatar-sin-nombre: 215.4 16.3% 46.9%;  /* #64748B nadie todavía */
+    --avatar-tinta: 0 0% 100%;  /* #FFFFFF */
+
     /* --------------------------------------------------------------
        What shadcn's primitives read.
 

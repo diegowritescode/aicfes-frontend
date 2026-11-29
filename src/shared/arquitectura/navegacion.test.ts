@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { soloClases } from './leer-fuente';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DESTINOS, hayNavegacion } from '../ui/organismos/destinos';
@@ -105,12 +106,9 @@ describe('una sola lista de destinos', () => {
       own explaining comment — `lg:pb-7`, `sticky` — and passed a
       planted regression because of it. A check that reads
       documentation is not reading behaviour. */
-  const soloClases = (fuente: string) =>
-    fuente
-      .split('\n')
-      .filter((l) => !/^\s*(?:\*|\/\*|\/\/)/.test(l))
-      .filter((l) => /className=|'[\w:[\]-]*(?:flex|grid|px-|py-|pt-|pb-|pl-|w-|h-|fixed|sticky)/.test(l))
-      .join('\n');
+  /* Shared with the other guards that need it. The local copy had
+     already begun to differ from the one in
+     `explicacion-sobrevive.test.ts`. */
 
   it('la barra y el riel leen la misma constante', () => {
     const fuente = leer('shared/ui/organismos/Navegacion.tsx');

@@ -58,6 +58,26 @@ export default {
 				ING: 'hsl(var(--area-ING))'
 			},
 
+			/* The eight avatar colours — `colorAvatar` in the token
+			   module. Written out rather than built from an index:
+			   `bg-avatar-${n}` is a class Tailwind never sees in the
+			   source and never compiles, so the tile would render
+			   with no fill at all. That has already happened in this
+			   repo with `h-control`, which resolved to nothing and
+			   shipped a 16px button. */
+			avatar: {
+				'0': 'hsl(var(--avatar-0))',
+				'1': 'hsl(var(--avatar-1))',
+				'2': 'hsl(var(--avatar-2))',
+				'3': 'hsl(var(--avatar-3))',
+				'4': 'hsl(var(--avatar-4))',
+				'5': 'hsl(var(--avatar-5))',
+				'6': 'hsl(var(--avatar-6))',
+				'7': 'hsl(var(--avatar-7))',
+				'sin-nombre': 'hsl(var(--avatar-sin-nombre))',
+				tinta: 'hsl(var(--avatar-tinta))'
+			},
+
 			/* ----------------------------------------------------------
 			   The template's names, pointed at the tokens.
 
