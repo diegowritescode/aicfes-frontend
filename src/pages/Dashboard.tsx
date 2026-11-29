@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { ErrorDelDiaConectado } from '@/features/panel/components/ErrorDelDiaConectado';
 import { FilaEnlace } from '@/shared/ui';
+import { TarjetaInforme } from '@/features/informe/components/TarjetaInforme';
 import {
   EmptyState,
   ModeCard,
@@ -267,6 +268,16 @@ export default function Dashboard() {
             question to show. */}
         <div className="mb-6">
           <ErrorDelDiaConectado />
+        </div>
+
+        {/* Once a week: what is going badly and what to do about
+            it. Below the daily question, because the question is
+            the next thirty seconds and this is the next seven
+            days. It renders nothing while it loads — a skeleton
+            for a card that may not exist is a promise the screen
+            might not keep. */}
+        <div className="mb-8">
+          <TarjetaInforme />
         </div>
 
         {/* The doors to the two screens that had none.

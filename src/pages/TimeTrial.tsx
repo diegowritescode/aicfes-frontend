@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -10,12 +10,17 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ErrorAlert } from '@/components/ErrorAlert';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTest } from '@/context/TestContext';
 import { Area, Dificultad, AREA_LABELS, DIFICULTAD_LABELS } from '@/types/icfes';
 import { getTimeTrialModes, startTimeTrial, TimeTrialMode } from '@/services/api';
 import { Timer } from 'lucide-react';
 import { TimeTrialModesSkeleton } from '@/components/LoadingSkeleton';
+import {
+  cuerpoDeRonda,
+  rondaPedida,
+  temaLegible,
+} from '@/features/informe/model/ronda-del-plan';
 
 const AREAS: Area[] = ['MAT', 'LC', 'CN', 'SOC', 'ING'];
 /** The real exam: 270 minutes for 254 questions. Every mode is read
@@ -25,7 +30,16 @@ const DIFICULTADES: Dificultad[] = ['facil', 'media', 'alta'];
 
 export default function TimeTrial() {
   const navigate = useNavigate();
+  const [parametros] = useSearchParams();
   const { startTest, setStudySessionId } = useTest();
+
+  /* `/contrarreloj?area=MAT&tema=ángulos` — what the weekly plan's
+     «Practicar» button links to. Until this existed the screen read
+     no parameters at all, so the plan could not be made actionable
+     here: the link would have opened an empty chooser and the
+     learner would have had to find the topic themselves, which is
+     the thing the plan is for. */
+  const delPlan = rondaPedida(parametros);
 
   const [modes, setModes] = useState<TimeTrialMode[]>([]);
   const [isStarting, setIsStarting] = useState(false);
@@ -36,6 +50,48 @@ export default function TimeTrial() {
   const [customDifficulty, setCustomDifficulty] = useState<Dificultad | ''>('');
   const [customTime, setCustomTime] = useState(10);
   const [customQuestions, setCustomQuestions] = useState(10);
+
+  /* Started from the plan, once. `useRef` and not state: this must
+     not fire twice if anything re-renders before the request
+     answers, and a second round would charge the learner for a
+     drill they did not ask for. */
+  const yaArranco = useRef(false);
+
+  const arrancarDelPlan = useCallback(async () => {
+    if (!delPlan || yaArranco.current) return;
+    yaArranco.current = true;
+
+    setError(null);
+    setIsStarting(true);
+    const result = await startTimeTrial(cuerpoDeRonda(delPlan));
+    setIsStarting(false);
+
+    if (!result.success || !result.data) {
+      /* Named, not swallowed. A learner who clicked «Practicar
+         ángulos» and landed on the generic chooser would think the
+         plan did nothing; this says the round could not start and
+         leaves the chooser below as the way forward. */
+      setError(
+        result.error ?? {
+          message: `No pudimos abrir la práctica de ${temaLegible(delPlan.tema)}.`,
+        },
+      );
+      return;
+    }
+
+    setStudySessionId(result.data.sessionId);
+    startTest(result.data.items, delPlan.area, {
+      mode: 'contrarreloj',
+      sessionId: result.data.sessionId,
+      dificultad: 'media',
+      timeLimitSeconds: result.data.timeLimitSeconds,
+    });
+    navigate('/test');
+  }, [delPlan, navigate, setStudySessionId, startTest]);
+
+  useEffect(() => {
+    void arrancarDelPlan();
+  }, [arrancarDelPlan]);
 
   const cargarModos = useCallback(async () => {
     setError(null);
@@ -242,7 +298,7 @@ export default function TimeTrial() {
                         type="button"
                         onClick={() => handleStartMode(mode)}
                         disabled={isStarting}
-                        className="shrink-0 rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white
+                        className="min-h-control shrink-0 rounded-pildora bg-acento px-6 py-2.5 text-[14px] font-semibold text-white
                           shadow-[0_6px_20px_-6px_hsl(var(--acento))] transition-transform hover:scale-[1.02]
                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco focus-visible:ring-offset-2
                           disabled:cursor-not-allowed disabled:bg-capa-alta disabled:border-[1.5px] disabled:border-borde-control disabled:text-texto-apagado disabled:shadow-none disabled:hover:scale-100"
