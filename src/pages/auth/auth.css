@@ -73,10 +73,35 @@
 .landing.auth .auth-error small { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 
 .landing.auth .auth-foot { width: 100%; max-width: 420px; margin: 0 auto; font-size: 0.95rem; color: var(--ink-soft); }
-.landing.auth .auth-foot a,
-.landing.auth .auth-error a { text-decoration: none; color: var(--acento-texto); font-weight: 650; }
-.landing.auth .auth-foot a:hover,
-.landing.auth .auth-error a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* 44 px of target, not 19.
+   The link is inline inside a sentence, so it inherited the line's height.
+   Padding alone does not fix it: an inline box grows visually while its hit
+   area and the line box stay where they were. `inline-flex` with a min-height
+   is what actually enlarges the target.
+
+   A first attempt pulled the extra height back with a negative margin, to keep
+   the sentence the same height. Measured, the link then stuck 24 px out of its
+   own paragraph — a 49 px hit area overlapping whatever sits above and below,
+   which is a worse bug than the small target. So the line is allowed to grow
+   instead, and the paragraph is centred to absorb it. */
+.landing.auth .auth-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.33em;
+  min-height: 44px;
+}
+.landing.auth .auth-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  text-decoration: none;
+  color: var(--acento-texto);
+  font-weight: 650;
+}
+.landing.auth .auth-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- A field ---------- */
 .landing.auth .campo label { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
