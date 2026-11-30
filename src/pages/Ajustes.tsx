@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Marco, Boton, FilaEnlace, Tarjeta, Texto } from '@/shared/ui';
 import { useAuth } from '@/context/AuthContext';
+import { PanelDeAvisos } from '@/features/avisos/components/PanelDeAvisos';
 
 /**
  * Settings, which are not a section of any other screen.
@@ -59,6 +60,13 @@ export default function Ajustes() {
               Las personas que no pueden contactarte.
             </FilaEnlace>
           </div>
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <Texto estilo="rotulo" como="h2">
+            Avisos
+          </Texto>
+          <PanelDeAvisos />
         </section>
 
         <section className="flex flex-col gap-3">
