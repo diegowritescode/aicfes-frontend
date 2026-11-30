@@ -112,11 +112,13 @@ export function PantallaDuelos({
           most of the time — a learner with one finished duel and
           nothing pending is the common case, not the edge.
 
-          So the sections stack, and the stack is held to
-          `max-w-lectura`. `Marco ancho` is still right: the page may
-          grow wider than the reading measure, and the empty state
-          and the search below use that room. */}
-      <div className="flex max-w-lectura flex-col gap-6">
+          So the sections stack. The cap used to be written here as
+          `max-w-lectura` inside a frame opened to 1100px, which left
+          560px of content with 24px of space on its left and 516px
+          on its right — the page looked crooked because it was.
+          `Marco forma="lectura"` caps it now, centred, and this
+          element just stacks. */}
+      <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-6">
           {duelos.porAceptar.length > 0 ? (
             <Seccion rotulo="Te están esperando">
@@ -282,10 +284,13 @@ export function PantallaDuelos({
           the answer then is the «Jugar» inside a card above, and a
           second filled button would make neither of them the
           answer. */}
-      {/* Held to the same measure as the sections above. A button
-          stretched to 1100px over cards that stop at 560 reads as
-          belonging to a different page. */}
-      <div className="flex max-w-lectura flex-col gap-6">
+      {/* No cap of its own any more. This used to read «held to the
+          same measure as the sections above», because the frame was
+          opened to 1100px and a button stretched to that over cards
+          stopping at 560 looked like a different page. The frame is
+          `lectura` now, so the measure is the same for everything
+          here without anybody re-stating it. */}
+      <div className="flex flex-col gap-6">
         {buscando ? (
           <Buscador
             onRetar={duelos.retar}

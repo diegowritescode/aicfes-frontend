@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { riel } from '../ui/tokens';
 import { soloClases } from './leer-fuente';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -185,16 +186,21 @@ describe('una sola lista de destinos', () => {
 
   it('el contenido reserva exactamente el ancho del riel', () => {
     /* The rail is `fixed`, so nothing reserves its strip
-       automatically. The two numbers have to stay equal: if the
-       padding is smaller the column slides under the rail, which is
-       what an earlier attempt shipped and a screenshot caught. */
+       automatically. The two have to stay equal: if the padding is
+       smaller the column slides under the rail, which is what an
+       earlier attempt shipped and a screenshot caught.
+
+       Both read `riel.ancho` now — the rail still writes the pixel
+       value, the frame uses the `pl-riel` utility built from the
+       same token. `ancho-de-pagina.test.ts` pins the utility to the
+       token; this pins the rail's own width to it too, so the pair
+       cannot drift from either end. */
     const nav = soloClases(leer('shared/ui/organismos/Navegacion.tsx'));
     const marco = soloClases(leer('shared/ui/organismos/Marco.tsx'));
     const anchoRiel = nav.match(/\bw-\[(\d+)px\]/);
-    const hueco = marco.match(/lg:pl-\[(\d+)px\]/);
     expect(anchoRiel, 'el riel no declara un ancho fijo').not.toBeNull();
-    expect(hueco, 'el marco no reserva sitio para el riel').not.toBeNull();
-    expect(hueco![1]).toBe(anchoRiel![1]);
+    expect(Number(anchoRiel![1])).toBe(riel.ancho);
+    expect(marco, 'el marco no reserva sitio para el riel').toMatch(/lg:pl-riel/);
   });
 
   it('la barra inferior se aparta del gesto del iPhone', () => {
@@ -207,7 +213,19 @@ describe('una sola lista de destinos', () => {
 
   it('la columna de lectura tiene tope', () => {
     /* Content ran the full width of the window: a question on a
-       27-inch monitor was one line of text 1600px wide. */
-    expect(leer('shared/ui/organismos/Marco.tsx')).toMatch(/max-w-lectura/);
+       27-inch monitor was one line of text 1600px wide.
+
+       The cap is `max-w-pagina-lectura` now, not `max-w-lectura`:
+       560px is a paragraph measure the app also uses, and a browser
+       page gets 720. What this guard cares about is unchanged —
+       that the frame caps SOMETHING, and that a page cannot opt out
+       of being capped at all. */
+    const marco = leer('shared/ui/organismos/Marco.tsx');
+    expect(marco).toMatch(/max-w-pagina-lectura/);
+    expect(marco).toMatch(/max-w-pagina-rejilla/);
+    /* No third option, and no escape hatch: every value of
+       `FormaDePagina` has a cap. A `forma` that fell through to no
+       class would put the page back to full window width. */
+    expect(marco).not.toMatch(/max-w-none|max-w-full/);
   });
 });

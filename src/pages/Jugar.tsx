@@ -33,13 +33,9 @@ export default function Jugar() {
   const porResponder = amigos.porResponder.length;
 
   return (
-    /* `ancho`, because this page is a grid and not a column. Without
-       it `Marco` caps the content at the 560px reading measure and
-       three cards resolve to about 155px each — the chip overflows
-       its card and the copy comes out three words per line. Measured
-       in the browser; it is the same mistake the profile screen made
-       first. */
-    <Marco ancho>
+    /* `rejilla`: this page IS a grid — three cards across
+       from `lg`. A column measure would stack them. */
+    <Marco forma="rejilla">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <Texto estilo="titulo-grande">Jugar</Texto>

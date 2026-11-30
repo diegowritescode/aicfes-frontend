@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Boton, Marco, Texto } from '@/shared/ui';
+import type { FormaDePagina } from '@/shared/ui/organismos/Marco';
 import { DashboardData, getDashboard } from '@/services/api';
 
 /**
@@ -18,9 +19,9 @@ import { DashboardData, getDashboard } from '@/services/api';
  * recursos» containing nothing, and how the fourth destination ended
  * up off-screen on a phone until you dragged the strip.
  *
- * `ancho` is new. Six pages shared one frame that had no reading
- * column at all, so a question on a wide monitor ran the full width
- * of the window.
+ * `forma` is passed straight through to `Marco`, which is where the
+ * two page widths live. This file used to decide the width itself,
+ * from a list of two route names — see `Marco` for why that went.
  */
 
 /**
@@ -136,22 +137,17 @@ function SalirDeLaSesion() {
 
 export function Layout({
   children,
-  ancho,
+  forma,
   enTarea,
 }: {
   children: ReactNode;
-  ancho?: boolean;
+  /** What the page is for. See `FormaDePagina` in `Marco`. */
+  forma?: FormaDePagina;
   /** One task, no navigation. A review session, for instance. */
   enTarea?: boolean;
 }) {
-  const { pathname } = useLocation();
-  /* Pages that are a grid rather than a column. Listed here instead
-     of passed by each page so the migration can move them one at a
-     time without every page learning about the flag at once. */
-  const anchoPorRuta = ['/dashboard', '/results'].includes(pathname);
-
   return (
-    <Marco ancho={ancho ?? anchoPorRuta} enTarea={enTarea} pieDelRiel={<PanelDeNivel />}>
+    <Marco forma={forma} enTarea={enTarea} pieDelRiel={<PanelDeNivel />}>
       {children}
     </Marco>
   );

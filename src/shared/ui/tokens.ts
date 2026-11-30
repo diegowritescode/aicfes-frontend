@@ -151,6 +151,47 @@ export const control = {
   anchoMaximo: 560,
 } as const;
 
+/**
+ * How wide a page is allowed to get, by what the page is FOR.
+ *
+ * Two numbers, and which one a page uses is decided by the page
+ * itself — not by a list of routes kept somewhere else.
+ *
+ * What this replaces: `Marco` carried `['/dashboard', '/results']`
+ * and widened exactly those two, while `/duelos` and `/jugar`
+ * reached the same 1100px by calling `Marco` directly. Three ways
+ * to be wide, no way to read off which a page was. Measured at
+ * 1440px, neighbouring destinations jumped 560 → 1100 → 560, and
+ * that jump is what reads as a page being "crooked" — the content
+ * is centred in every case (measured: 0px off), it is the width
+ * that lurches.
+ *
+ * `lectura` is for text somebody reads or answers: a question, a
+ * form, an explanation. 720px rather than the app's 560 because a
+ * browser is not a phone — 560px on a 1440px monitor is a ribbon
+ * with 300px of dead margin either side. 720px holds roughly 90
+ * characters of Inter at 16px, near the top of what stays
+ * comfortable, and no wider.
+ *
+ * `rejilla` is for pages that list or compare: a dashboard, a duel
+ * list, achievements. 1200px fits four cards at a readable size
+ * with the rail already subtracted.
+ */
+export const anchoDePagina = {
+  lectura: 720,
+  rejilla: 1200,
+} as const;
+
+/**
+ * The side rail's width, as a number the layout and its test share.
+ *
+ * The rail is `fixed`, so nothing reserves its space automatically:
+ * the frame has to pad the content by exactly this much or the
+ * column slides under it. Two hand-written `248`s used to say so in
+ * a comment; now they say so in one place.
+ */
+export const riel = { ancho: 248 } as const;
+
 export const tipo = {
   marca: 'Nunito',
   texto: 'Inter',

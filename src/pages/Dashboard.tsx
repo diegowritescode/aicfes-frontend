@@ -167,8 +167,8 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <Layout>
-        <div className="container mx-auto px-4 py-10">
+      <Layout forma="rejilla">
+        <div className="py-6">
           <DashboardSkeleton />
         </div>
       </Layout>
@@ -177,8 +177,8 @@ export default function Dashboard() {
 
   if (error || !data) {
     return (
-      <Layout>
-        <div className="container mx-auto px-4 py-10">
+      <Layout forma="rejilla">
+        <div className="py-6">
           <ErrorAlert
             title="No pudimos cargar tu dashboard"
             message={error?.message || 'Intenta de nuevo en unos segundos.'}
@@ -224,8 +224,8 @@ export default function Dashboard() {
   const porEmpezar = [...areaProgress].sort((a, b) => a.accuracy - b.accuracy)[0];
 
   return (
-    <Layout>
-      <div className="mx-auto max-w-6xl px-5 py-8">
+    <Layout forma="rejilla">
+      <div className="py-2">
         {/* No error block here.
 
             There was one, and it could never run: `if (error ||
