@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { BarraInferior, RielLateral } from './Navegacion';
 import { hayNavegacion } from './destinos';
@@ -53,6 +53,32 @@ import { hayNavegacion } from './destinos';
  */
 export type FormaDePagina = 'lectura' | 'rejilla';
 
+/**
+ * What goes at the bottom of the rail, provided once for the whole
+ * app.
+ *
+ * It is a context and not a prop because of who may import what: the
+ * footer needs the signed-in learner's profile, which lives in a
+ * feature, and a design-system organism may not reach into one —
+ * `sistema-de-diseno.test.ts` fails the build on that import.
+ *
+ * Passing it per page was the shape before, and it is why ten of the
+ * twelve signed-in pages had no footer at all: only the two that went
+ * through `Layout` passed one, and the rest ended the rail at the
+ * fifth destination with about 350px of empty white below it.
+ */
+const PieDelRielContexto = createContext<ReactNode>(null);
+
+export function ProveedorDePieDelRiel({
+  pie,
+  children,
+}: {
+  pie: ReactNode;
+  children: ReactNode;
+}) {
+  return <PieDelRielContexto.Provider value={pie}>{children}</PieDelRielContexto.Provider>;
+}
+
 const ANCHO: Record<FormaDePagina, string> = {
   lectura: 'max-w-pagina-lectura',
   rejilla: 'max-w-pagina-rejilla',
@@ -83,13 +109,17 @@ export function Marco({
 }) {
   const { pathname } = useLocation();
   const conNavegacion = hayNavegacion(pathname) && !enTarea;
+  /* The prop still wins where one is passed, so a page can override
+     it; the context is what makes the footer universal. */
+  const pieDelContexto = useContext(PieDelRielContexto);
+  const pie = pieDelRiel ?? pieDelContexto;
 
   return (
     /* `lg:pl-riel` is the rail's width, and the two have to stay
        equal: the rail is `fixed`, so nothing reserves that space
        automatically. Both read `riel.ancho`, and a test pins it. */
     <div className={`min-h-screen bg-fondo ${conNavegacion ? 'lg:pl-riel' : ''}`}>
-      {conNavegacion ? <RielLateral pie={pieDelRiel} /> : null}
+      {conNavegacion ? <RielLateral pie={pie} /> : null}
 
       <div className="flex min-h-screen flex-col">
         <main

@@ -50,7 +50,24 @@ export const DESTINOS: readonly Destino[] = [
     tambien: ['/contrarreloj', '/duelos', '/amigos'],
   },
   { ruta: '/repaso', icono: 'reloj', nombre: 'Repaso', tambien: ['/results'] },
-  { ruta: '/simulacro', icono: 'yo', nombre: 'Simulacro' },
+  /* «Yo» and not «Simulacro» in the fifth slot.
+
+     Both wanted it and five is the ceiling. A sitting is something
+     a learner does every week or two, and it already has a door on
+     the dashboard — a card under «otras formas de practicar» that
+     says what it is and how long it takes. «Yo» is opened daily and
+     had no door at all: the web's `/perfil` was the alias form, and
+     the level and streak lived in a panel wedged into the bottom of
+     the rail.
+
+     The glyph was already the person — it sat on «Simulacro», where
+     it never meant anything. */
+  {
+    ruta: '/yo',
+    icono: 'yo',
+    nombre: 'Yo',
+    tambien: ['/perfil', '/materias', '/retos', '/informe', '/ajustes', '/logros', '/avatar'],
+  },
 ];
 
 /**

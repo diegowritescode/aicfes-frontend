@@ -41,7 +41,8 @@ export { Tarjeta } from './moleculas/Tarjeta';
 export { Vacio } from './moleculas/Vacio';
 
 export { BarraRespuesta } from './organismos/BarraRespuesta';
-export { Marco } from './organismos/Marco';
+export { Marco, ProveedorDePieDelRiel, type FormaDePagina } from './organismos/Marco';
+export { PieDelRiel } from './organismos/PieDelRiel';
 export { BarraInferior, RielLateral } from './organismos/Navegacion';
 export { DESTINOS, hayNavegacion, type Destino } from './organismos/destinos';
 
