@@ -8,7 +8,6 @@ import { Cierre, Entrena, Estado } from "./Entrena";
 import { Fallar } from "./Fallar";
 import { Minutos } from "./Minutos";
 import { Precio } from "./Precio";
-import { Ribbon } from "./Decor";
 import "./sections.css";
 
 /* `light` is the system's page background; `dark` is the landing's own closing
@@ -50,10 +49,8 @@ export function Sections() {
   return (
     <motion.div className="cycle" ref={ref} style={{ backgroundColor: background }}>
       <Precio />
-      <Ribbon words={["Instagram en pausa", "Cinco preguntas y entras", "Un fallo suma una", "Nunca más de ocho"]} />
       <Fallar />
       <Minutos />
-      <Ribbon words={["15 minutos de uso", "No de reloj", "Sales y se pausa", "Cuando se acaban, vuelve el peaje"]} tilt={2} reverse tone="luz" />
       <Entrena />
       <Estado />
       <Cierre />
