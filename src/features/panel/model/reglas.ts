@@ -83,7 +83,20 @@ export function avanceDeNivel(panel: Panel): number {
 /** Missions still worth doing, the closest to done first. */
 export function misionesPendientes(panel: Panel): Mision[] {
   return panel.missions.items
-    .filter((m) => m.status !== 'completed' && m.progress < m.target)
+    /* Both conditions, and they agree today.
+
+       The server sends `'done'` or `'pending'`, never `'completed'`
+       — `dashboard.service.ts` derives the string from
+       `cappedProgress >= mission.target`, so `status` and the
+       numbers cannot disagree. This file used to compare against
+       `'completed'`, a value that has never existed: the comparison
+       was always true, and only `progress < target` was keeping
+       finished challenges out of the list.
+
+       Keeping both is deliberate. They are two sources for one
+       fact, and a server that later marks one without the other
+       should not put a finished challenge back on the list. */
+    .filter((m) => m.status !== 'done' && m.progress < m.target)
     .sort((a, b) => b.progress / b.target - a.progress / a.target);
 }
 

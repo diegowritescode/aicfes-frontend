@@ -118,11 +118,28 @@ describe('los retos', () => {
     ({ ...base, missions: { total: items.length, completed: 0, items } }) as unknown as Panel;
 
   it('deja fuera los terminados', () => {
+    /* `'done'` and `'pending'` are the only two values the server
+       sends — `dashboard.service.ts` writes them from
+       `cappedProgress >= mission.target`. An earlier version of
+       this test used `'completed'`, a string that has never
+       existed, so it passed for the wrong reason: the filter it
+       was checking compared against that same invented value and
+       was therefore always true. */
     const p = conMisiones([
-      { id: 'a', title: 'A', status: 'completed', progress: 5, target: 5, xpReward: 10 },
-      { id: 'b', title: 'B', status: 'active', progress: 1, target: 5, xpReward: 10 },
+      { id: 'a', title: 'A', status: 'done', progress: 5, target: 5, xpReward: 10 },
+      { id: 'b', title: 'B', status: 'pending', progress: 1, target: 5, xpReward: 10 },
     ]);
     expect(misionesPendientes(p).map((m) => m.id)).toEqual(['b']);
+  });
+
+  it('deja fuera el marcado como terminado aunque los números no lo digan', () => {
+    /* The half this test could not see before. With `'completed'`
+       in the filter, a mission the server had marked done would
+       stay on the list unless its numbers also said so. */
+    const p = conMisiones([
+      { id: 'a', title: 'A', status: 'done', progress: 2, target: 5, xpReward: 10 },
+    ]);
+    expect(misionesPendientes(p)).toEqual([]);
   });
 
   it('deja fuera el que llegó a su meta aunque el estado no lo diga', () => {
@@ -130,15 +147,15 @@ describe('los retos', () => {
        forgets `status` would otherwise show a finished challenge as
        pending forever. */
     const p = conMisiones([
-      { id: 'a', title: 'A', status: 'active', progress: 5, target: 5, xpReward: 10 },
+      { id: 'a', title: 'A', status: 'pending', progress: 5, target: 5, xpReward: 10 },
     ]);
     expect(misionesPendientes(p)).toEqual([]);
   });
 
   it('pone primero el más cerca de terminar', () => {
     const p = conMisiones([
-      { id: 'lejos', title: 'A', status: 'active', progress: 1, target: 10, xpReward: 10 },
-      { id: 'cerca', title: 'B', status: 'active', progress: 4, target: 5, xpReward: 10 },
+      { id: 'lejos', title: 'A', status: 'pending', progress: 1, target: 10, xpReward: 10 },
+      { id: 'cerca', title: 'B', status: 'pending', progress: 4, target: 5, xpReward: 10 },
     ]);
     expect(misionesPendientes(p).map((m) => m.id)).toEqual(['cerca', 'lejos']);
   });
