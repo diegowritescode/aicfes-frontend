@@ -218,19 +218,44 @@ function Cuerpo({
             Sus materias
           </Texto>
           <Tarjeta className="flex flex-col gap-[14px]">
-            {perfil.progreso.areas.map((a) => (
-              <div key={a.area} className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <Texto estilo="cuerpo">{NOMBRE_AREA[a.area]}</Texto>
-                  <Texto estilo="apoyo">{Math.round(a.accuracy)}%</Texto>
+            {perfil.progreso.areas.map((a) => {
+              const porcentaje = Math.round(a.accuracy);
+              const aciertos = Math.round((a.accuracy / 100) * a.questions);
+              return (
+                <div key={a.area} className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <Texto estilo="cuerpo">{NOMBRE_AREA[a.area]}</Texto>
+                    <Texto estilo="apoyo">{porcentaje}%</Texto>
+                  </div>
+                  {/* A plain bar, not `Progreso`.
+
+                      `Progreso` is the exam's component: its label
+                      reads «31 de 100» and means questions answered
+                      out of a total. It was being handed a
+                      percentage as `hechas` and a literal 100 as
+                      `total`, so a learner with 52 questions
+                      answered read «31 de 100» — a denominator this
+                      screen invented. The real count is below the
+                      bar now and says what it counts. */}
+                  <div
+                    className="h-1.5 overflow-hidden rounded-pildora bg-capa-alta"
+                    role="progressbar"
+                    aria-label={`${NOMBRE_AREA[a.area]}: ${porcentaje}% de aciertos en ${a.questions} ${a.questions === 1 ? 'pregunta' : 'preguntas'}`}
+                    aria-valuenow={porcentaje}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <div
+                      className="h-full rounded-pildora bg-acento"
+                      style={{ width: `${porcentaje}%` }}
+                    />
+                  </div>
+                  <Texto estilo="apoyo">
+                    {aciertos} de {a.questions} {a.questions === 1 ? 'pregunta' : 'preguntas'}
+                  </Texto>
                 </div>
-                <Progreso
-                  hechas={Math.round(a.accuracy)}
-                  total={100}
-                  dicho={`${NOMBRE_AREA[a.area]}, ${Math.round(a.accuracy)} por ciento`}
-                />
-              </div>
-            ))}
+              );
+            })}
           </Tarjeta>
         </section>
       ) : null}
