@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { ErrorDelDiaConectado } from '@/features/panel/components/ErrorDelDiaConectado';
 import { FilaEnlace } from '@/shared/ui';
+import { NOMBRE_AREA, area } from '@/shared/model/icfes';
+import { areaMasFloja, misionesPendientes } from '@/features/panel/model/reglas';
 import { TarjetaInforme } from '@/features/informe/components/TarjetaInforme';
 import {
   EmptyState,
@@ -165,10 +167,35 @@ export default function Dashboard() {
     return date.toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
   }, [data]);
 
+  /* Narrowed, not cast.
+
+     This page reads through `services/api.ts`, whose `area` is a
+     bare `string`; `reglas.ts` takes the validated enum from
+     `shared/model/icfes`. Casting would silence the compiler and
+     keep the risk: an area code this build does not know would
+     reach `NOMBRE_AREA[...]` and render `undefined`.
+
+     `area.safeParse` drops what it cannot name instead. Dropping is
+     the honest failure here — a subject the client cannot label is
+     a subject it cannot give advice about either.
+
+     Migrating this page to the validated client is the real fix and
+     is its own piece of work; this is the boundary until then. */
+  const panelParaReglas = useMemo(() => {
+    if (!data) return null;
+    return {
+      ...data,
+      areaProgress: data.areaProgress.flatMap((a) => {
+        const r = area.safeParse(a.area);
+        return r.success ? [{ ...a, area: r.data }] : [];
+      }),
+    };
+  }, [data]);
+
   if (isLoading) {
     return (
-      <Layout>
-        <div className="container mx-auto px-4 py-10">
+      <Layout forma="rejilla">
+        <div className="py-6">
           <DashboardSkeleton />
         </div>
       </Layout>
@@ -177,8 +204,8 @@ export default function Dashboard() {
 
   if (error || !data) {
     return (
-      <Layout>
-        <div className="container mx-auto px-4 py-10">
+      <Layout forma="rejilla">
+        <div className="py-6">
           <ErrorAlert
             title="No pudimos cargar tu dashboard"
             message={error?.message || 'Intenta de nuevo en unos segundos.'}
@@ -221,11 +248,25 @@ export default function Dashboard() {
   const sinDatos =
     !data || (data.timeStudied.weekMinutes === 0 && data.streak.currentDays === 0);
 
-  const porEmpezar = [...areaProgress].sort((a, b) => a.accuracy - b.accuracy)[0];
+  /* The subject to name, and the two cases where naming one is
+     wrong. `areaMasFloja` is the shared rule; this used to sort by
+     accuracy alone and take the first, which named an area nobody
+     had opened.
+
+     Reproduced before fixing: a learner with Lectura at 40% over 10
+     questions and the other four untouched got «Lo que más te
+     conviene practicar hoy: Inglés» — 0 questions answered. Both
+     read 0%, so an alphabetical accident came out as a diagnosis.
+     `areaMasFloja` also returns null when every measured area is at
+     85% or better, so the header stops having a complaint for
+     somebody who is doing well. */
+
+  const floja = panelParaReglas ? areaMasFloja(panelParaReglas) : null;
+  const pendientes = panelParaReglas ? misionesPendientes(panelParaReglas) : [];
 
   return (
-    <Layout>
-      <div className="mx-auto max-w-6xl px-5 py-8">
+    <Layout forma="rejilla">
+      <div className="py-2">
         {/* No error block here.
 
             There was one, and it could never run: `if (error ||
@@ -243,8 +284,8 @@ export default function Dashboard() {
           descripcion={
             sinDatos
               ? 'Veinte minutos hoy valen más que seis horas el domingo.'
-              : porEmpezar
-                ? `Lo que más te conviene practicar hoy: ${porEmpezar.label}.`
+              : floja
+                ? `Lo que más te conviene practicar hoy: ${NOMBRE_AREA[floja.area]}.`
                 : undefined
           }
           // One primary action. The old header offered six, and a
@@ -270,33 +311,20 @@ export default function Dashboard() {
           <ErrorDelDiaConectado />
         </div>
 
-        {/* Once a week: what is going badly and what to do about
-            it. Below the daily question, because the question is
-            the next thirty seconds and this is the next seven
-            days. It renders nothing while it loads — a skeleton
-            for a card that may not exist is a promise the screen
-            might not keep. */}
-        <div className="mb-8">
-          <TarjetaInforme />
-        </div>
+        {/* Two rows, both about today.
 
-        {/* The doors to the two screens that had none.
-
-            `/logros` and `/pregunta-del-dia` were written, routed
-            and reachable from nowhere — two screens nobody could
-            open. `rutas-alcanzables.test.ts` now fails the build on
-            that, and it found these two rather than me.
+            «Mis logros» left: it is a record of the past and it
+            lives on `/yo` now, with the rest of the things a
+            learner looks at rather than does. The weekly report
+            left for the same reason — it is `/informe`, one row
+            deeper, and it was sitting above things people open
+            every day.
 
             Rows and not cards: neither is a study mode, and the
-            section below is where the modes live. A fifth card
-            there would make «otras formas de practicar» mean
-            something it does not. */}
+            section below is where the modes live. */}
         <div className="mb-8 rounded-tarjeta bg-capa p-2">
           <FilaEnlace a="/pregunta-del-dia" titulo="La pregunta de hoy">
             Un error tuyo, con la explicación.
-          </FilaEnlace>
-          <FilaEnlace a="/logros" titulo="Mis logros">
-            Lo que llevas conseguido y lo que falta.
           </FilaEnlace>
           {/* The toll, which only the app can run. Here rather
               than hidden in a footer: it is what AICFES is about,
@@ -345,80 +373,46 @@ export default function Dashboard() {
               />
             </div>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-              <Section
-                titulo="Cómo vas por área"
-                descripcion="Ordenado de lo más flojo a lo más fuerte: por ahí conviene empezar."
-              >
-                <div className="space-y-5">
-                  {[...areaProgress]
-                    /* An area with nothing answered sorts last, not
-                       first. Both read 0%, so the untouched ones were
-                       filling the top of a list whose whole promise is
-                       "lo más flojo primero" — and an area nobody has
-                       tried is not weak, it is unmeasured. */
-                    .sort((a, b) => {
-                      if ((a.questions > 0) !== (b.questions > 0)) {
-                        return a.questions > 0 ? -1 : 1;
-                      }
-                      return a.accuracy - b.accuracy;
-                    })
-                    .map((area) => {
-                      const medida = area.questions > 0;
-                      const aciertos = Math.round((area.accuracy / 100) * area.questions);
-                      return (
-                        <ProgressRow
-                          key={area.area}
-                          etiqueta={area.label}
-                          porcentaje={Math.round(area.accuracy)}
-                          /* "0%" for an area never practised and "0%"
-                             for one where everything went wrong are
-                             very different facts that looked
-                             identical. */
-                          valorTexto={medida ? undefined : '—'}
-                          detalle={
-                            medida
-                              ? `${aciertos} de ${area.questions} ${area.questions === 1 ? 'correcta' : 'correctas'}`
-                              : 'Todavía sin practicar'
-                          }
-                        />
-                      );
-                    })}
-                </div>
-              </Section>
+            {/* Two rows where two full sections used to be.
 
-              <Section titulo="Misiones de hoy" descripcion="Cada una suma XP.">
-                {data.missions.items.length === 0 ? (
-                  <p className="text-[13.5px] text-texto-apagado">
-                    No hay misiones pendientes. Vuelve mañana.
-                  </p>
-                ) : (
-                  <ul className="space-y-2.5">
-                    {data.missions.items.slice(0, 5).map((m) => (
-                      <li
-                        key={m.id}
-                        className="flex items-center justify-between gap-3 rounded-medio border border-linea px-4 py-3"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-medium text-texto">
-                            {m.title}
-                          </p>
-                          <p className="text-[12px] text-texto-apagado">+{m.xpReward} XP</p>
-                        </div>
-                        <span
-                          className={`shrink-0 rounded-pildora px-2.5 py-1 text-[11px] font-bold ${
-                            m.status === 'done'
-                              ? 'bg-ganado-suave text-ganado'
-                              : 'bg-capa-alta text-texto-apagado'
-                          }`}
-                        >
-                          {m.status === 'done' ? 'Lista' : 'Pendiente'}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Section>
+                «Cómo vas por área» and «Misiones de hoy» each had
+                their own copy of a rule that also lives in
+                `reglas.ts` — the area sort was written out twice,
+                and the mission badge compared `status` against a
+                value the server has never sent. Both are now
+                screens of their own, which is where a list that can
+                grow belongs: the missions were capped at five here
+                with `.slice(0, 5)` purely because there was no room.
+
+                What is left is the count, which is the one thing
+                worth knowing without opening them. */}
+            <div className="mt-6 rounded-tarjeta bg-capa p-2">
+              <FilaEnlace
+                a="/materias"
+                titulo="Cómo vas por área"
+                derecha={
+                  floja ? (
+                    <span className="text-[13px] text-texto-apagado">
+                      {NOMBRE_AREA[floja.area]}
+                    </span>
+                  ) : undefined
+                }
+              >
+                {floja
+                  ? 'Lo más flojo primero: por ahí conviene empezar.'
+                  : 'Las cinco áreas, ordenadas.'}
+              </FilaEnlace>
+              <FilaEnlace
+                a="/retos"
+                titulo="Retos de hoy"
+                derecha={
+                  <span className="text-[13px] text-texto-apagado">
+                    {pendientes.length > 0 ? pendientes.length : 'al día'}
+                  </span>
+                }
+              >
+                Cada uno suma XP.
+              </FilaEnlace>
             </div>
           </>
         )}

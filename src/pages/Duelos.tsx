@@ -14,9 +14,15 @@ export default function Duelos() {
   const ir = useNavigate();
 
   return (
-    /* `ancho`: the screen lays its sections out in two columns from
-       `lg`, which the 560px reading measure cannot hold. */
-    <Marco ancho>
+    /* `lectura`, which is what this page always was. It carried
+       `ancho` with a comment claiming two columns from `lg`; the two
+       columns were removed inside `PantallaDuelos` (its own comment
+       says why) and the frame was never narrowed to match.
+
+       Measured at 1440px: 560px of painted content inside a 1100px
+       frame, 24px of space on the left against 516px on the right.
+       That 492px imbalance is the page reading as crooked. */
+    <Marco forma="lectura">
       <PantallaDuelos
         onJugar={(dueloId, contra) =>
           /* The opponent's name travels in the URL's state rather

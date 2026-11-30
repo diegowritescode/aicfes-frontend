@@ -92,7 +92,7 @@ export default function Privacidad() {
         ) : null}
 
         {!autorizado ? (
-          <section className="flex max-w-lectura flex-col gap-3">
+          <section className="flex flex-col gap-3">
             <Texto estilo="rotulo" como="h2">
               Autorización del acudiente
             </Texto>

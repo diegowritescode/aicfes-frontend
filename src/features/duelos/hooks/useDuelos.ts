@@ -28,6 +28,24 @@ import {
 import type { MotivoDenuncia } from '../api/esquemas';
 
 /** This learner's alias and whether they can be found. */
+/**
+ * Why every query here sets `retry: 1`.
+ *
+ * Measured: with React Query's default backoff, a response the
+ * client cannot parse leaves the screen blank for about nine
+ * seconds. `isLoading` is already false while the retries run, so a
+ * screen that branches on it renders neither a skeleton meaning
+ * «wait» nor an error meaning «this did not work» — it renders
+ * nothing at all, with no console error either.
+ *
+ * Reproduced on `/jugador/:id` with a profile the schema rejects.
+ * `usePanel` had already fixed this in its four queries; these
+ * seven were left out, and so were the screens reading them, which
+ * is the other half: `isLoading` goes false on the FIRST failure,
+ * so `cargando` has to be `isPending` for a screen to know it is
+ * still waiting.
+ */
+
 export function usePerfilDeDuelos() {
   const cliente = useQueryClient();
 
@@ -39,6 +57,10 @@ export function usePerfilDeDuelos() {
       return r.datos;
     },
     staleTime: 60_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   /* Merged into the cache rather than replacing it, and not
@@ -125,7 +147,15 @@ export function usePerfilDeDuelos() {
 
   return {
     perfil: consulta.data ?? null,
-    cargando: consulta.isLoading,
+    /* `isPending && isFetching`, not `isLoading`.
+
+       `isLoading` goes false on the FIRST failed attempt, so a
+       screen branching on it shows nothing at all while the retry
+       runs. `isPending` alone is wrong too: a query held by
+       `enabled: false` is pending forever without a request in
+       flight, which would leave a permanent skeleton. The pair is
+       «waiting on an answer we have actually asked for». */
+    cargando: consulta.isPending && consulta.isFetching,
     fallo: (consulta.error as Fallo | null) ?? null,
     ponerAvatar: avatar.mutateAsync,
     guardandoAvatar: avatar.isPending,
@@ -161,6 +191,10 @@ export function useBuscarJugadores() {
     },
     enabled: termino.trim().length >= 2,
     staleTime: 30_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   return {
@@ -184,6 +218,10 @@ export function useMisDuelos() {
       return r.datos;
     },
     staleTime: 30_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   /* Invalidated rather than patched: accepting changes `estado`, and
@@ -231,8 +269,9 @@ export function useMisDuelos() {
     enviados: duelos.filter((d) => d.estado === 'pendiente' && d.yoRete),
     enCurso: duelos.filter((d) => d.estado === 'en_curso'),
     terminados: duelos.filter((d) => d.estado === 'terminado'),
-    cargando: consulta.isLoading,
-    recargando: consulta.isFetching && !consulta.isLoading,
+    /* `isPending && isFetching`: see the note on the first one. */
+    cargando: consulta.isPending && consulta.isFetching,
+    recargando: consulta.isFetching && !consulta.isPending,
     fallo: (consulta.error as Fallo | null) ?? null,
     recargar,
     retar: nuevoReto.mutateAsync,
@@ -263,6 +302,10 @@ export function useModeracion() {
       return r.datos;
     },
     staleTime: 60_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   /* Blocking changes three things at once: who appears in a search,
@@ -307,7 +350,8 @@ export function useModeracion() {
 
   return {
     bloqueados: consulta.data ?? [],
-    cargando: consulta.isLoading,
+    /* `isPending && isFetching`: see the note on the first one. */
+    cargando: consulta.isPending && consulta.isFetching,
     fallo: (consulta.error as Fallo | null) ?? null,
     bloquear: bloquear.mutateAsync,
     desbloquear: desbloquear.mutateAsync,
@@ -335,6 +379,10 @@ export function useAmigos() {
       return r.datos;
     },
     staleTime: 60_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   /* The whole `duelos` tree, not just the friends list: accepting a
@@ -377,7 +425,8 @@ export function useAmigos() {
     amigos: datos?.amigos ?? [],
     porResponder: datos?.porResponder ?? [],
     enviadas: datos?.enviadas ?? [],
-    cargando: consulta.isLoading,
+    /* `isPending && isFetching`: see the note on the first one. */
+    cargando: consulta.isPending && consulta.isFetching,
     fallo: (consulta.error as Fallo | null) ?? null,
     pedir: pedir.mutateAsync,
     pidiendo: pedir.isPending,
@@ -409,11 +458,16 @@ export function usePerfilDeAmigo(usuarioId: string | null) {
        «3 semanas» right after finishing the fourth is the one moment
        this screen is being looked at. */
     staleTime: 30_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   return {
     perfil: consulta.data ?? null,
-    cargando: consulta.isLoading,
+    /* `isPending && isFetching`: see the note on the first one. */
+    cargando: consulta.isPending && consulta.isFetching,
     fallo: (consulta.error as Fallo | null) ?? null,
   };
 }
@@ -442,11 +496,16 @@ export function usePerfilPublico(usuarioId: string | null) {
        somebody who sends a request and comes back to a cached
        «Enviar solicitud» will send it twice. */
     staleTime: 30_000,
+    /* One retry, not the default three. See the note at the top of
+       this file. */
+    retry: 1,
+    retryDelay: 800,
   });
 
   return {
     perfil: consulta.data ?? null,
-    cargando: consulta.isLoading,
+    /* `isPending && isFetching`: see the note on the first one. */
+    cargando: consulta.isPending && consulta.isFetching,
     fallo: (consulta.error as Fallo | null) ?? null,
     recargar: consulta.refetch,
   };

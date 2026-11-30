@@ -143,7 +143,15 @@ export function RielLateral({ pie }: { pie?: React.ReactNode }) {
         </ul>
       </nav>
 
-      {pie ? <div className="px-3 pb-6">{pie}</div> : null}
+      {/* `mt-auto` and not a spacer: the footer sits at the bottom of
+          the rail however short the destination list is. Without it
+          the rail ended at the fifth row with roughly 350px of empty
+          white below, which is what a screenshot showed.
+
+          `pie` is optional and almost always present — the frame
+          passes it. It stays optional so a rail can be rendered
+          without a session, which is what the tests do. */}
+      {pie ? <div className="mt-auto border-t border-linea px-3 py-3">{pie}</div> : null}
     </aside>
   );
 }

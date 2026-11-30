@@ -199,7 +199,16 @@ export default {
   			control: '44px'
   		},
   		maxWidth: {
-  			lectura: '560px'
+  			/* The app's column cap, used inline for a paragraph inside
+  			   a wider page. Stays 560: it is a paragraph measure. */
+  			lectura: '560px',
+  			/* The two page widths. `anchoDePagina` in tokens.ts says
+  			   what each is for, and a test pins these to it. */
+  			'pagina-lectura': '720px',
+  			'pagina-rejilla': '1200px'
+  		},
+  		padding: {
+  			riel: '248px'
   		},
   		keyframes: {
   			'accordion-down': {

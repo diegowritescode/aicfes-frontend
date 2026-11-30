@@ -411,7 +411,7 @@ export default function Results() {
 
   return (
     <Layout>
-      <div className="mx-auto max-w-3xl px-4 py-8 lg:py-12">
+      <div className="py-2 lg:py-6">
         {guardadoFallido ? (
           <div className="mb-5">
             <ErrorAlert
