@@ -2,9 +2,9 @@
 // while its section scrolls past and hands its children one progress value, 0 to 1. The ring, its
 // arcs and the numbers read that value, so the drawing moves only when the visitor scrolls and runs
 // backwards when they scroll back up. With reduced motion every scene shows its finished state.
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
-import { Ctx, DONE, useScene, useSeg, type SceneCtx, type Tone } from "./hooks";
+import { Ctx, DONE, useArtFit, useScene, useSeg, type SceneCtx, type Tone } from "./hooks";
 
 /** A section `length` screens tall whose stage stays on screen while it scrolls past. */
 export function Scene({
@@ -23,7 +23,9 @@ export function Scene({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
   const reduced = !!useReducedMotion();
+  useArtFit(pin, reduced);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const { scrollYProgress: approach } = useScroll({ target: ref, offset: ["start end", "start start"] });
   // Through a function, so Framer computes these in JavaScript: it would otherwise hand opacity and
@@ -43,7 +45,7 @@ export function Scene({
       className={`rs tone-${tone}${reduced ? " still" : ""}${className ? ` ${className}` : ""}`}
       style={{ "--len": length } as CSSProperties}
     >
-      <div className="rs-pin">
+      <div className="rs-pin" ref={pin}>
         <Ctx.Provider value={value}>{children}</Ctx.Provider>
       </div>
     </section>
@@ -177,18 +179,25 @@ export function Steps({ steps, step, className }: { steps: Step[]; step: number;
           <span key={i} className={i === step ? "on" : i < step ? "past" : undefined} />
         ))}
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={step}
-          className="rs-step"
-          aria-hidden="true"
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } }}
-          exit={{ opacity: 0, y: -16, transition: { duration: 0.18, ease: "easeIn" } }}
-        >
-          <StepBody s={steps[step]} i={step} n={steps.length} />
-        </motion.div>
-      </AnimatePresence>
+      {/* Every step is laid out in the same cell, so the block is as tall as the longest one and
+          never changes height between steps: the drawing above it has a fixed room. */}
+      <div className="rs-step-stack">
+        {steps.map((s, i) => (
+          <motion.div
+            key={i}
+            className="rs-step"
+            aria-hidden="true"
+            initial={false}
+            animate={
+              i === step
+                ? { opacity: 1, y: 0, transition: { duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] } }
+                : { opacity: 0, y: i < step ? -16 : 22, transition: { duration: 0.18, ease: "easeIn" } }
+            }
+          >
+            <StepBody s={s} i={i} n={steps.length} />
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }

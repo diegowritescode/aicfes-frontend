@@ -14,12 +14,13 @@ export function Arm({
 }: {
   lights: Light[];
   rotate?: MotionValue<number>;
-  width: number;
+  /** Bar length in px. Leave it out to take `--w` from the stylesheet, which can change it by screen size. */
+  width?: number;
   grow?: MotionValue<number>;
   className?: string;
 }) {
   return (
-    <div className={`arm${className ? ` ${className}` : ""}`} style={{ "--w": `${width}px` } as CSSProperties}>
+    <div className={`arm${className ? ` ${className}` : ""}`} style={width === undefined ? undefined : ({ "--w": `${width}px` } as CSSProperties)}>
       <div className="arm-post" />
       <motion.div className="arm-bar" style={{ rotate: rotate ?? 0, scaleX: grow ?? 1 }}>
         <div className="arm-stripes" />

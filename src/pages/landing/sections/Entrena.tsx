@@ -186,7 +186,7 @@ export function Cierre() {
             <p className="cierre-fine">El archivo pesa 102 MB. Todavía no está en Google Play.</p>
           </div>
           <div className="cierre-art" aria-hidden="true">
-            <Arm lights={["ok", "ok", "ok", "ok", "ok"]} rotate={lift} width={360} className="big" />
+            <Arm lights={["ok", "ok", "ok", "ok", "ok"]} rotate={lift} className="big" />
           </div>
         </div>
       </section>

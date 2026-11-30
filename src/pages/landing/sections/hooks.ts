@@ -50,6 +50,59 @@ export function useSeg(p: MotionValue<number>, a: number, b: number) {
   return useTransform(p, [a, b], [0, 1], { clamp: true });
 }
 
+/**
+ * Keeps a pinned scene's drawing in the room its copy leaves, at any screen height.
+ *
+ * On a phone the title sits at the top and the steps at the bottom, and the drawing goes between
+ * them. Centring it at a fixed share of the screen only worked down to about 844 px: on an 800 px
+ * phone with the browser bar showing, the panel climbed over the title. So this measures where the
+ * title ends and the steps begin, centres the drawing there, and shrinks it when it does not fit.
+ * On a wide screen the room is the whole height below the floating nav.
+ *
+ * The drawing is measured at its tallest (the wrong-answer explanation open), so it never changes
+ * size while the visitor scrolls. It is measured again only when the screen, the title or the steps
+ * change size, which includes the fonts arriving.
+ */
+export function useArtFit(pin: RefObject<HTMLElement>, off: boolean) {
+  useLayoutEffect(() => {
+    const root = pin.current;
+    const art = root?.querySelector<HTMLElement>(".stage");
+    const title = root?.querySelector<HTMLElement>(".rs-title");
+    const steps = root?.querySelector<HTMLElement>(".rs-steps");
+    if (off || !root || !art || !title || !steps) return;
+    const GAP = 14;
+    const NAV = 84;
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      const box = root.getBoundingClientRect();
+      const narrow = box.width < 860;
+      art.classList.add("fit-measure");
+      const h = art.offsetHeight;
+      art.classList.remove("fit-measure");
+      const top = narrow ? title.getBoundingClientRect().bottom - box.top + GAP : NAV;
+      const bottom = narrow ? steps.getBoundingClientRect().top - box.top - GAP : box.height - GAP;
+      const room = Math.max(0, bottom - top);
+      const s = h > 0 ? Math.min(1, room / h) : 1;
+      art.style.setProperty("--fit-top", `${Math.round(top + (room - h * s) / 2)}px`);
+      art.style.setProperty("--fit-s", s.toFixed(3));
+      art.classList.add("fit");
+    };
+    const later = () => {
+      if (!frame) frame = requestAnimationFrame(fit);
+    };
+    fit();
+    const ro = new ResizeObserver(later);
+    [root, title, steps].forEach((el) => ro.observe(el));
+    document.fonts?.ready.then(later);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+      art.classList.remove("fit");
+    };
+  }, [pin, off]);
+}
+
 /** True below the width where scenes stack their text over the drawing. */
 export function useNarrow(w: number) {
   return w > 0 && w < 860;

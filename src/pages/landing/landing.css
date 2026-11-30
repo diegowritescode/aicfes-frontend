@@ -100,7 +100,9 @@ html.lenis, html.lenis body { height: auto; }
   align-items: center;
   gap: 18px;
   height: 58px;
-  padding: 0 8px 0 16px;
+  /* The button sits as far from the right edge as from the top and bottom, so its round end is
+     concentric with the pill's. */
+  padding: 0 6px 0 16px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(26, 26, 36, 0.07);
@@ -239,7 +241,7 @@ html.lenis, html.lenis body { height: auto; }
   .landing .hero-meta { display: none; }
   .landing .hero .btn { flex: 1 1 auto; }
   .landing .nav { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
-  .landing .nav-pill { height: 52px; padding: 0 6px 0 12px; }
+  .landing .nav-pill { height: 52px; padding: 0 3px 0 12px; }
   .landing .nav-cta { height: 44px; padding: 0 14px 0 12px; }
   .landing .nav-cta .long { display: none; }
   .landing .nav-cta .short { display: inline; }
@@ -251,6 +253,32 @@ html.lenis, html.lenis body { height: auto; }
   .landing .label.note { width: 220px; font-size: 0.78rem; }
   .landing .label.pdfs b { font-size: 2rem; }
   .landing .foot-note { margin-left: 0; }
+}
+/* Narrow phones: the pill held logo, «Entrar» and «Descargar» only from about 410 px up; below
+   that the button's end was cut off by the pill. Tighter gaps first, then the icon goes. The
+   touch targets keep their 44 px height. */
+@media (max-width: 420px) {
+  .landing .nav-pill { gap: 8px; }
+  .landing .brand { gap: 8px; }
+  .landing .brand-word { font-size: 1.12rem; }
+  .landing .nav-enter { padding: 0 10px; }
+  .landing .nav-cta { padding: 0 12px 0 10px; }
+}
+@media (max-width: 374px) {
+  .landing .nav-cta svg { display: none; }
+  .landing .nav-cta { padding: 0 14px; }
+}
+@media (max-width: 340px) {
+  .landing .nav-pill { gap: 4px; padding-left: 10px; }
+  .landing .brand-word { font-size: 1rem; }
+  .landing .nav-enter { padding: 0 8px; }
+  .landing .nav-cta { padding: 0 10px; }
+}
+/* Short screens: the «Baja para ver la historia» cue sat on top of the hero's buttons from 720 px
+   of height down (phones and a 1280 × 720 laptop alike). There the buttons already reach the
+   bottom of the screen, so the cue has no room and goes. */
+@media (max-height: 740px) {
+  .landing .cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing .cue i, .landing .scene-wrap canvas, .landing .hero-title .line > span, .landing .hl { animation: none; }
