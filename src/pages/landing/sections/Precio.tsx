@@ -4,7 +4,6 @@
 import { motion, useMotionValueEvent, useTransform } from "framer-motion";
 import { useState } from "react";
 import { Arm, type Light } from "./Arm";
-import { Float } from "./Decor";
 import { useBox, useNarrow, useScene, useSeg, useStep } from "./hooks";
 import { Scene, Steps, Title, type Step } from "./kit";
 
@@ -112,18 +111,6 @@ function Stage() {
             <Arm lights={state.lights} rotate={lift} grow={grow} width={width} />
           </div>
         </div>
-        <Float p={p} at={0.3} until={0.88} depth={70} tilt={-4} className="chip-amber" style={{ right: "4%", top: "30%" }}>
-          <b>+1</b> por cada fallo
-        </Float>
-        <Float p={p} at={0.47} until={0.88} depth={50} tilt={3} className="chip-ghost" style={{ right: "3%", top: "10%" }}>
-          Techo: <b>8</b> preguntas
-        </Float>
-        <Float p={p} at={0.55} depth={40} tilt={-2} className="chip-white" style={{ right: "6%", bottom: "16%" }}>
-          Sin nota mínima
-        </Float>
-        <Float p={p} at={0.9} depth={20} tilt={2} className="chip-green" style={{ left: "6%", bottom: "12%" }}>
-          ✓ Instagram abierto
-        </Float>
         <ul className="legend" aria-hidden="true">
           <li>
             <i className="arm-light ok" /> acertada

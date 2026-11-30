@@ -207,7 +207,10 @@
   .landing .cierre .actions { flex-direction: column; align-items: stretch; }
 }
 
-/* ---------- Life for the scenes: light, stages, chips and ribbons ---------- */
+/* ---------- Colour without clutter ----------
+   The first version left these scenes a white sheet. The second gave each one a lit panel, a dot
+   grid, floating chips and two tilted ribbons, and that was too much. What stays: soft light
+   behind the page and one quiet panel per drawing. Nothing that repeats what the copy says. */
 
 /* Soft coloured light behind every light scene, so the page is never a white sheet. */
 .landing [data-tone="light"] .rs-pin::before,
@@ -217,72 +220,25 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(38% 46% at 78% 30%, rgba(106, 87, 224, 0.14), transparent 70%),
-    radial-gradient(30% 38% at 92% 82%, rgba(52, 211, 153, 0.14), transparent 70%),
-    radial-gradient(34% 40% at 8% 88%, rgba(244, 166, 89, 0.12), transparent 70%);
-}
-.landing [data-tone="light"] .rs-pin::after,
-.landing .rs-band[data-tone="light"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(26, 26, 36, 0.07) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(70% 70% at 70% 50%, #000 30%, transparent 85%);
-  -webkit-mask-image: radial-gradient(70% 70% at 70% 50%, #000 30%, transparent 85%);
+    radial-gradient(38% 46% at 78% 30%, rgba(106, 87, 224, 0.1), transparent 70%),
+    radial-gradient(30% 38% at 92% 82%, rgba(52, 211, 153, 0.1), transparent 70%),
+    radial-gradient(34% 40% at 8% 88%, rgba(244, 166, 89, 0.08), transparent 70%);
 }
 .landing .rs-band > .wrap { position: relative; z-index: 1; }
 
-/* A stage: the art column becomes a lit panel with depth. */
+/* A stage: one quiet tinted panel behind each drawing. No shadow, no glow. */
 .landing .stage {
   padding: clamp(24px, 3vw, 40px);
   min-height: min(70vh, 620px);
   align-content: center;
   border-radius: 36px;
-  background: var(--stage, linear-gradient(150deg, #f1edff 0%, #ffffff 55%, #e9f8f0 100%));
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(106, 87, 224, 0.1), 0 40px 80px -48px rgba(40, 30, 110, 0.55);
+  background: var(--stage);
+  box-shadow: 0 0 0 1px rgba(106, 87, 224, 0.07);
   isolation: isolate;
 }
-.landing .stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    radial-gradient(50% 45% at 20% 15%, rgba(255, 255, 255, 0.9), transparent 70%),
-    radial-gradient(40% 40% at 85% 85%, var(--glow, rgba(106, 87, 224, 0.18)), transparent 70%);
-}
-.landing .stage-precio { --stage: linear-gradient(155deg, #ece7ff 0%, #f8f6ff 50%, #e6f7ef 100%); --glow: rgba(52, 211, 153, 0.22); }
-.landing .stage-fallar { --stage: linear-gradient(155deg, #fff4e4 0%, #fbf8ff 55%, #eeeaff 100%); --glow: rgba(180, 112, 28, 0.18); }
-.landing .stage-minutos { --stage: linear-gradient(155deg, #e4f7ec 0%, #f8fbff 50%, #ece8ff 100%); --glow: rgba(37, 128, 85, 0.2); }
-
-/* Chips that float in */
-.landing .float {
-  position: absolute;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 14px;
-  font-size: 0.86rem;
-  font-weight: 550;
-  white-space: nowrap;
-  pointer-events: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 14px 30px -18px rgba(26, 26, 36, 0.5);
-}
-.landing .float b { font-weight: 800; }
-.landing .chip-white { background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgba(26, 26, 36, 0.5); }
-.landing .chip-amber { background: #fff1dc; color: #8a520f; box-shadow: 0 0 0 1px rgba(180, 112, 28, 0.25), 0 14px 30px -18px rgba(180, 112, 28, 0.6); }
-.landing .chip-green { background: #e3f6ec; color: var(--ganado); box-shadow: 0 0 0 1px rgba(37, 128, 85, 0.25), 0 14px 30px -18px rgba(37, 128, 85, 0.6); }
-.landing .chip-acento { background: var(--acento); color: #fff; box-shadow: 0 14px 30px -14px rgba(106, 87, 224, 0.9); }
-.landing .chip-ghost { background: rgba(255, 255, 255, 0.6); color: var(--ink-soft); border: 1.5px dashed rgba(26, 26, 36, 0.3); }
-.landing .chip-app { background: rgba(255, 255, 255, 0.94); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgba(26, 26, 36, 0.5); }
-.landing .chip-app .app { width: 22px; height: 22px; border-radius: 6px; }
+.landing .stage-precio { --stage: linear-gradient(160deg, #f1eeff 0%, #faf9ff 60%, #effaf4 100%); }
+.landing .stage-fallar { --stage: linear-gradient(160deg, #fff7ec 0%, #fcfbff 60%, #f3f1ff 100%); }
+.landing .stage-minutos { --stage: linear-gradient(160deg, #ecf9f2 0%, #fbfcff 60%, #f3f1ff 100%); }
 
 /* Precio: a toll ticket and a road under the barrier */
 .landing .ticket {
@@ -297,7 +253,7 @@
   box-shadow: 0 0 0 1px var(--line), 0 24px 44px -28px rgba(40, 30, 110, 0.6);
   rotate: -2deg;
 }
-.landing .ticket::before, .landing .ticket::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #efebff; box-shadow: inset 0 0 0 1px var(--line); }
+.landing .ticket::before, .landing .ticket::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #f3f1ff; box-shadow: inset 0 0 0 1px var(--line); }
 .landing .ticket::before { left: -11px; }
 .landing .ticket::after { right: -11px; }
 .landing .ticket-top { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1.5px dashed var(--line); width: 100%; text-align: center; }
@@ -322,48 +278,32 @@
 .landing .stage .legend { justify-content: center; }
 
 /* Fallar: the profile sits on glass */
-.landing .stage-fallar .profile { background: rgba(255, 255, 255, 0.82); box-shadow: 0 0 0 1px var(--line), 0 24px 44px -30px rgba(40, 30, 110, 0.5); }
-.landing .stage-fallar .qcard { transform: rotate(-1.2deg); }
+.landing .stage-fallar .profile { background: rgba(255, 255, 255, 0.82); }
 
-/* Minutos: a bigger dial on its own disc */
+/* Minutos: the dial on its own white disc */
 .landing .stage-minutos .dial::before { content: ""; position: absolute; inset: -18px; border-radius: 50%; background: radial-gradient(circle, #ffffff 58%, rgba(255, 255, 255, 0) 72%); z-index: -1; }
-.landing .stage-minutos .day { padding: 18px 18px 40px; border-radius: 20px; background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 1px var(--line); }
-.landing .stage-minutos .day-now { top: auto; bottom: 12px; right: 18px; }
-.landing .stage-minutos .day-ex { top: auto; bottom: 13px; left: 18px; }
 
-/* Ribbons between scenes */
-.landing .ribbon { position: relative; z-index: 3; margin: -28px -6vw; padding: 0; transform: rotate(var(--tilt)); overflow: hidden; }
-.landing .ribbon-track { display: flex; width: max-content; padding: 18px 0; will-change: transform; }
-.landing .ribbon span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.3rem, 0.9rem + 1.4vw, 2.2rem); letter-spacing: -0.01em; white-space: nowrap; }
-.landing .ribbon span i { width: 14px; height: 14px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
-.landing .ribbon-acento { background: var(--acento); color: #fff; box-shadow: 0 24px 50px -30px rgba(106, 87, 224, 0.9); }
-.landing .ribbon-luz { background: #1a1a24; color: #f1effc; }
-.landing .ribbon-luz span i { background: #b3a8ff; box-shadow: 0 0 0 4px rgba(179, 168, 255, 0.25); }
-
-/* Entrena: the exam on a light, lit panel (a saturated purple block was too much) */
+/* Entrena: the exam on a light panel; the features as a plain list, not five more cards */
 .landing .exam {
   padding: clamp(20px, 3vw, 34px);
   border-radius: 32px;
   background: linear-gradient(150deg, #ffffff 0%, #f6f3ff 55%, #eef9f3 100%);
-  box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(106, 87, 224, 0.12), 0 40px 80px -50px rgba(40, 30, 110, 0.45);
+  box-shadow: 0 0 0 1px rgba(106, 87, 224, 0.1);
 }
 .landing .exam-cells i { background: #e9e6f5; }
-.landing .exam-name { color: var(--ink-soft); }
-.landing .exam-stats { background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 1px var(--line), 0 18px 36px -28px rgba(40, 30, 110, 0.45); }
+.landing .exam-stats { background: rgba(255, 255, 255, 0.85); }
 .landing .exam-stats div:first-child b { color: var(--acento); }
-.landing .features li { position: relative; overflow: hidden; }
-.landing .features li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--acento); }
-.landing .features li:nth-child(2)::before { background: #34d399; }
-.landing .features li:nth-child(3)::before { background: var(--fallo); }
-.landing .features li:nth-child(4)::before { background: #3d6fd6; }
-.landing .features li:nth-child(5)::before { background: #c33a52; }
+.landing .features { gap: 26px 32px; }
+.landing .features li { padding: 16px 0 0; border-radius: 0; background: none; box-shadow: none; border-top: 2px solid #ddd7fb; }
 
-/* Estado: the two figures on colour */
-.landing .market div:first-child { background: var(--acento-suave); box-shadow: 0 0 0 1px rgba(106, 87, 224, 0.18); }
+/* Estado: the two figures on colour; the list as plain rows */
+.landing .market div:first-child { background: var(--acento-suave); box-shadow: none; }
 .landing .market div:first-child b { color: var(--acento-texto); }
-.landing .market div:last-child { background: #fff1dc; box-shadow: 0 0 0 1px rgba(180, 112, 28, 0.2); }
+.landing .market div:last-child { background: #fff1dc; box-shadow: none; }
 .landing .market div:last-child b { color: #8a520f; }
-.landing .state li.ok { box-shadow: 0 0 0 1px rgba(37, 128, 85, 0.18), 0 10px 24px -20px rgba(37, 128, 85, 0.6); }
+.landing .state { gap: 0; }
+.landing .state li { padding: 14px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line); }
+.landing .state li:first-child { border-top: 1px solid var(--line); }
 
 @media (max-width: 859px) {
   .landing .stage { min-height: 0; padding: 18px; border-radius: 26px; }
@@ -372,9 +312,4 @@
   .landing .ticket .owed-n { font-size: 3.6rem; }
   .landing .road { padding: 20px 0 24px; }
   .landing .road-surface { border-radius: 20px; }
-  .landing .float { font-size: 0.74rem; padding: 6px 10px; border-radius: 11px; }
-  .landing .stage-fallar .float, .landing .stage-minutos .chip-white { display: none; }
-  .landing .ribbon { margin: -18px -10vw; }
-  .landing .ribbon-track { padding: 12px 0; }
-  .landing .stage-minutos .day { padding: 12px 12px 34px; }
 }

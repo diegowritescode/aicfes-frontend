@@ -5,7 +5,6 @@ import { motion, useMotionValueEvent, useTransform, type MotionValue } from "fra
 import { useState, type CSSProperties } from "react";
 import { useBox, useNarrow, useScene, useSeg, useStep } from "./hooks";
 import { Count, Scene, Steps, Title, type Step } from "./kit";
-import { Float } from "./Decor";
 
 const STEPS: Step[] = [
   {
@@ -110,15 +109,6 @@ function Stage() {
             El próximo peaje trae más de <b>Matemáticas</b> y <b>Lectura crítica</b>.
           </motion.p>
         </motion.div>
-        <Float p={p} at={0.16} depth={60} tilt={-5} className="chip-amber" style={{ left: "-2%", top: "6%" }}>
-          Ámbar, <b>no rojo</b>
-        </Float>
-        <Float p={p} at={0.38} depth={50} tilt={4} className="chip-white" style={{ left: "38%", bottom: "4%" }}>
-          ⏱ <b>4 s</b> para leer
-        </Float>
-        <Float p={p} at={0.72} depth={40} tilt={-3} className="chip-acento" style={{ right: "2%", top: "4%" }}>
-          Tu perfil se actualiza
-        </Float>
       </div>
     </div>
   );

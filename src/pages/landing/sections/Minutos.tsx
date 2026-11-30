@@ -5,7 +5,6 @@ import { motion, useMotionValueEvent, useTransform } from "framer-motion";
 import { useState } from "react";
 import { useBox, useNarrow, useScene, useSeg, useStep } from "./hooks";
 import { Count, Scene, Steps, Title, type Step } from "./kit";
-import { Float } from "./Decor";
 
 const STEPS: Step[] = [
   {
@@ -128,15 +127,6 @@ function Stage() {
           <Count value={minute} format={clock} className="day-now num" />
           <span className="day-ex">ejemplo</span>
         </div>
-        <Float p={p} at={0.12} depth={60} tilt={-4} className="chip-app" style={{ left: "4%", top: "10%" }}>
-          <i className="app ig" /> Instagram · <b>abierto</b>
-        </Float>
-        <Float p={p} at={0.32} depth={50} tilt={3} className="chip-white" style={{ right: "4%", top: "18%" }}>
-          Sales y <b>se pausa</b>
-        </Float>
-        <Float p={p} at={0.84} depth={30} tilt={-2} className="chip-acento" style={{ left: "6%", bottom: "26%" }}>
-          Vuelve el peaje
-        </Float>
       </motion.div>
     </div>
   );
