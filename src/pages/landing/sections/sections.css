@@ -313,3 +313,52 @@
   .landing .road { padding: 20px 0 24px; }
   .landing .road-surface { border-radius: 20px; }
 }
+
+/* The steps share one cell (kit.tsx), so the block keeps the height of the longest step. */
+.landing .rs-step-stack { display: grid; }
+.landing .rs-step-stack > .rs-step { grid-area: 1 / 1; }
+
+/* Minutos: the example's label and time sit under the timeline, inside the panel. */
+.landing .day { padding-bottom: 30px; }
+
+/* The drawing, placed by useArtFit (hooks.ts) between the title and the steps. It is measured with
+   the explanation open, so it is sized for its tallest moment. Last, so it wins over the share-of-
+   the-screen `top` above, which stays only as the first frame before the measure. */
+.landing .fit-measure .q-why { max-height: none !important; margin-top: 12px !important; }
+.landing .stage.fit { top: var(--fit-top); transform: scale(var(--fit-s)); transform-origin: 50% 0; }
+
+/* Short phones (a 640 to 720 px screen, or a taller one with the browser bar showing): the label
+   above the title and the tag under each step go, since the title and the step heading already
+   say it. That leaves the drawing about 60 px more, so it shrinks less. */
+@media (max-width: 859px) and (max-height: 720px) {
+  .landing .rs-copy .eyebrow, .landing .rs-tag { display: none; }
+}
+
+/* Reduced motion: nothing is pinned, so each scene is laid out in the page's flow, copy and drawing
+   side by side on a wide screen and one under the other on a phone. Before, the copy and the
+   drawing kept their absolute places from the pinned layout and the full list of steps ran under
+   the drawing. */
+.landing .rs.still .rs-stage {
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, min(40vw, 460px)) minmax(0, 1fr);
+  gap: 5vw;
+  align-items: center;
+  padding: 104px max(var(--gutter-r), calc((100vw - 1180px) / 2 + 20px)) 64px max(var(--gutter-l), calc((100vw - 1180px) / 2 + 20px));
+}
+.landing .rs.still .rs-copy { position: static; width: auto; }
+.landing .rs.still .precio-art, .landing .rs.still .fallar-art, .landing .rs.still .minutos-art { position: relative; top: auto; left: auto; right: auto; transform: none; }
+@media (max-width: 859px) {
+  .landing .rs.still .rs-stage { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 88px var(--gutter-r) 40px var(--gutter-l); }
+}
+
+/* The closing arm rises to almost vertical. It rose from the top of its section, so the raised bar
+   reached up to 229 px into «Dónde va esto» on a phone (8 px on a wide screen). It now has that sky
+   inside its own section, and on a phone it is a little shorter so the sky is not too tall. */
+.landing .cierre-art { padding-top: 48px; }
+@media (max-width: 859px) {
+  .landing .arm.big { --w: 210px; }
+  .landing .cierre-art { padding-top: 120px; }
+}
