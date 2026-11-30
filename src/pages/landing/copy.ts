@@ -32,13 +32,13 @@ export const MOMENTS = [
     n: "01",
     kicker: "El problema",
     title: "1.118 PDFs comprados. *Tres ejercicios resueltos.*",
-    text: "El fundador de AICFES presentó el ICFES en julio de 2026. Tenía 1.118 PDFs de material oficial, y en año y medio resolvió tres ejercicios, contados con la mano. Se inscribió a un preicfes presencial, y tampoco.",
+    text: "Presenté el ICFES en julio de 2026. Tenía 1.118 PDFs de material oficial, y en año y medio resolví tres ejercicios, contados con la mano. Me inscribí a un preicfes presencial, y tampoco.",
   },
   {
     n: "02",
     kicker: "El momento",
     title: "No faltaba material. *Faltaba un freno.*",
-    text: "Ningún cuadernillo le gana al celular. La tarde se pierde en un segundo exacto: cuando el dedo va solo hacia Instagram. Ahí no había nada que lo detuviera.",
+    text: "Ningún cuadernillo le gana al celular. La tarde se pierde en un segundo exacto: cuando el dedo va solo hacia Instagram. Ahí no había nada que me detuviera.",
   },
   {
     n: "03",

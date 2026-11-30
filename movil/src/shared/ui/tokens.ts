@@ -37,6 +37,12 @@ export const color = {
   acentoTexto: '#5b48d4',
   acentoSuave: '#efecfd',
 
+  /* The green light on the mark's toll barrier: the gate is up, the
+     way is clear. Brighter than `ganado` on purpose — `ganado` is a
+     result the learner earned and has to read, this is a lamp on a
+     32 px logo. Only the mark uses it; nothing else should. */
+  luzDePaso: '#34d399',
+
   /* What the learner earned. Never a button that moves forward.
      Darker than it looks like it needs to be: the lighter green it
      started as carried white text at 3,38:1, which the "Cobrar 15

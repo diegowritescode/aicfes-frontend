@@ -1,36 +1,45 @@
 /**
- * The AICFES mark.
+ * The AICFES mark: an A whose crossbar is a toll barrier, lifted.
  *
- * A shield, because the exam is a gate and the platform is what gets a
- * student through it; a rising bar chart inside, because what the
- * platform actually sells is visible progress. The institutional blue
- * is the frame, the cyan is the movement.
+ * It replaced a shield with a bar chart. The shield said «we protect
+ * you from the exam», which is not what the product does, and a
+ * rising chart is what every edtech logo draws. This one draws the
+ * mechanism: the barrier is up and the light is green because the
+ * toll was paid — five questions answered — and the way is clear.
+ *
+ * Drawn with hexes from `tokens.ts`, not CSS classes. The landing
+ * styles its copy of these strokes through `.landing .mark-*`, and
+ * that selector does not reach the app, so a class-driven mark would
+ * come out black on `/login`. An SVG `stroke` takes a value and has
+ * no `className`, which is the same reason the shield used hexes and
+ * why this file stays on the token guard's permitted list — the test
+ * «el logo lleva el acento» checks each hex still equals its token.
  */
 export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="AICFES">
-      <defs>
-        {/* The accent, not the institutional blue. The mark was the
-            last blue thing on a purple page. Hex rather than a
-            token import because an SVG `stopColor` takes a value
-            and these are the only four in the file — `tokens.ts`
-            holds the same numbers and a test pins the pair. */}
-        <linearGradient id="aicfes-shield" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#6a57e0" />
-          <stop offset="100%" stopColor="#5b48d4" />
-        </linearGradient>
-      </defs>
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="AICFES">
+      {/* The two legs of the A. */}
       <path
-        d="M24 3 6 9v15c0 10.5 7.4 19.3 18 21 10.6-1.7 18-10.5 18-21V9L24 3Z"
-        fill="url(#aicfes-shield)"
+        d="M14.5 52.5L32 12.5L49.5 52.5"
+        fill="none"
+        stroke="#6a57e0"
+        strokeWidth="8.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {/* Three bars rising: where the student starts, and where they
-          end. The tallest is `ganado` green, because arriving is the
-          thing the learner earns; the two below are the accent at
-          the opacity the climb needs. */}
-      <rect x="14" y="27" width="5.5" height="8" rx="1.6" fill="#efecfd" opacity="0.75" />
-      <rect x="21.2" y="21" width="5.5" height="14" rx="1.6" fill="#efecfd" />
-      <rect x="28.4" y="14" width="5.5" height="21" rx="1.6" fill="#258055" />
+      {/* The crossbar, lifted: a barrier that has been raised, which
+          is why it is tilted and overshoots the right leg. Level, it
+          would read as the A's own crossbar and the mark would say
+          nothing. */}
+      <path
+        d="M21 37.6L55.2 27.6"
+        fill="none"
+        stroke="#1a1a24"
+        strokeWidth="6.2"
+        strokeLinecap="round"
+      />
+      {/* The light at the end of the barrier, green: paid, go. */}
+      <circle cx="57.4" cy="26.9" r="4.4" fill="#34d399" />
     </svg>
   );
 }

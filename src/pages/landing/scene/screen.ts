@@ -172,7 +172,7 @@ export function makeScreen() {
     ctx.strokeStyle = C.ink;
     ctx.lineWidth = 6.2;
     ctx.stroke(new Path2D("M21 37.6L55.2 27.6"));
-    ctx.fillStyle = "#34d399";
+    ctx.fillStyle = C.luzDePaso;
     ctx.beginPath();
     ctx.arc(57.4, 26.9, 4.4, 0, Math.PI * 2);
     ctx.fill();

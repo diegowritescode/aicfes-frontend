@@ -37,6 +37,7 @@ export default {
 			'sobre-acento': 'hsl(var(--sobre-acento))',
 			'acento-texto': 'hsl(var(--acento-texto))',
 			'acento-suave': 'hsl(var(--acento-suave))',
+			'luz-de-paso': 'hsl(var(--luz-de-paso))',
 			ganado: 'hsl(var(--ganado))',
 			'sobre-ganado': 'hsl(var(--sobre-ganado))',
 			'ganado-suave': 'hsl(var(--ganado-suave))',
