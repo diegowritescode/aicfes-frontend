@@ -211,14 +211,36 @@ describe('los colores que no pueden ser una clase', () => {
 
   it('el logo lleva el acento, no el azul institucional', () => {
     const logo = leerFuente('components/brand/Logo.tsx');
+    /* The A's legs. */
     expect(logo).toContain(colorTokens.acento);
-    expect(logo).toContain(colorTokens.acentoTexto);
-    /* The tallest bar is what the learner earns. */
-    expect(logo).toContain(colorTokens.ganado);
+    /* The barrier, in text ink: it is a bar across the page, not a
+       second accent. */
+    expect(logo).toContain(colorTokens.texto);
+    /* The light that says the toll was paid. */
+    expect(logo).toContain(colorTokens.luzDePaso);
     /* The institutional blue and the template's cyan and lime. */
     for (const viejo of ['#0A6CBF', '#004884', '#2FD4E3', '#B8E62E']) {
       expect(logo).not.toContain(viejo);
     }
+  });
+
+  /* The same three strokes are drawn twice: here as values, and on
+     the landing as `.mark-*` classes in `landing.css`. Two copies of
+     one mark is how a brand drifts — the app's A goes on wearing a
+     colour the landing's A stopped wearing, and nothing fails. */
+  it('la marca de la landing y la de la app son del mismo color', () => {
+    const css = leerFuente('pages/landing/landing.css');
+    const pares: [string, string][] = [
+      ['--acento', colorTokens.acento],
+      ['--ink', colorTokens.texto],
+    ];
+    for (const [variable, valor] of pares) {
+      const m = css.match(new RegExp(`${variable}:\\s*(#[0-9a-fA-F]{6})`));
+      expect(m, `${variable} no está definida en landing.css`).not.toBeNull();
+      expect(m![1].toLowerCase()).toBe(valor.toLowerCase());
+    }
+    /* The dot is a literal in the stylesheet, not a variable. */
+    expect(css).toContain(colorTokens.luzDePaso);
   });
 });
 

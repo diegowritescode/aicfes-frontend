@@ -12,6 +12,7 @@ export const C = {
   acento: color.acento,
   acentoSuave: color.acentoSuave,
   acentoTexto: color.acentoTexto,
+  luzDePaso: color.luzDePaso,
   ganado: color.ganado,
   ganadoSuave: color.ganadoSuave,
   fallo: color.fallo,

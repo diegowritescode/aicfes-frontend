@@ -65,13 +65,28 @@ function logo(key, colors, textFill) {
   return svg(width, 64, `<g>${MARKS[key](colors)}</g><path d="${w.d}" fill="${textFill}"/>`);
 }
 
+/* Where the mark actually sits inside its 64 box, stroke included: the
+   legs span 14.5..49.5 with an 8.6 stroke, and the barrier's dot reaches
+   55.2 + 4.4. Its centre is (34.9, 32.5), not (32, 32).
+
+   This matters because Android's safe zone is a CIRCLE of 66 % of the
+   canvas, and the corners of a centred 60 % SQUARE sit at 1.41× its half
+   width — outside it. Scaling the 64 box and centring that box put the
+   mark's far corner 356 px from the centre against a 338 px radius, so a
+   round mask clipped the barrier's tip. Centring the mark itself brings
+   the same 60 % scale to 333 px, inside. */
+const MARCA = { x0: 14.5 - 4.3, x1: 55.2 + 4.4, y0: 12.5 - 4.3, y1: 52.5 + 4.3 };
+const centroMarca = { x: (MARCA.x0 + MARCA.x1) / 2, y: (MARCA.y0 + MARCA.y1) / 2 };
+
 function appIcon(key, size = 1024, bg = true) {
   // The mark sits in the middle 60 % (Android's safe zone is the middle 66 %).
   const s = (size * 0.6) / 64;
   const o = (size - 64 * s) / 2;
   const back = bg ? `<rect width="${size}" height="${size}" fill="url(#g)"/>` : "";
   const defs = bg ? `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a69ec"/><stop offset="1" stop-color="#5643cf"/></linearGradient></defs>` : "";
-  return svg(size, size, `${defs}${back}<g transform="translate(${o} ${o}) scale(${s})">${MARKS[key](onAccent)}</g>`);
+  const dx = (32 - centroMarca.x) * s;
+  const dy = (32 - centroMarca.y) * s;
+  return svg(size, size, `${defs}${back}<g transform="translate(${o + dx} ${o + dy}) scale(${s})">${MARKS[key](onAccent)}</g>`);
 }
 
 const out = join(here);
@@ -103,7 +118,10 @@ writeFileSync(join(out, "icons", "android-icon-background.svg"), svg(1024, 1024,
 {
   const s = (1024 * 0.6) / 64;
   const o = (1024 - 64 * s) / 2;
-  writeFileSync(join(out, "icons", "android-icon-monochrome.svg"), svg(1024, 1024, `<g transform="translate(${o} ${o}) scale(${s})">${MARKS[K](mono("#ffffff"))}</g>`));
+  /* Same centring as appIcon: a themed icon is masked round too. */
+  const mx = o + (32 - centroMarca.x) * s;
+  const my = o + (32 - centroMarca.y) * s;
+  writeFileSync(join(out, "icons", "android-icon-monochrome.svg"), svg(1024, 1024, `<g transform="translate(${mx} ${my}) scale(${s})">${MARKS[K](mono("#ffffff"))}</g>`));
   const n = 96;
   const sn = (n * 0.8) / 64;
   const on = (n - 64 * sn) / 2;
