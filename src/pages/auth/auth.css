@@ -1,0 +1,249 @@
+/* /login and /registro, in the landing's language: its tokens, type, eyebrow, serif accent and pill
+   button (landing.css), and its toll barrier (sections.css). Everything here hangs from
+   `.landing.auth`, one class more than the landing's own rules, so it wins over them without
+   !important and never leaks into the landing. Light only, like the landing. */
+
+.landing.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* ---------- The form side ---------- */
+.landing.auth .auth-side {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px clamp(24px, 5vw, 72px) 28px;
+}
+/* The same soft light the landing puts behind its light scenes. */
+.landing.auth .auth-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 12% 8%, rgba(106, 87, 224, 0.09), transparent 70%),
+    radial-gradient(36% 30% at 90% 96%, rgba(52, 211, 153, 0.08), transparent 70%);
+}
+.landing.auth .auth-brand { align-self: flex-start; }
+/* The padding gives way on short windows: at 48 px the sign-up form ran 40 px past a 900 px screen. */
+.landing.auth .auth-main { width: 100%; max-width: 420px; margin: auto; padding-block: clamp(20px, 3.5vh, 48px); }
+.landing.auth .auth-title { font-weight: 900; font-size: clamp(2.3rem, 1.5rem + 2.2vw, 3.4rem); line-height: 0.98; letter-spacing: -0.035em; }
+.landing.auth .auth-title .line { display: block; overflow: hidden; padding: 0 0.1em 0.1em 0; margin-bottom: -0.1em; }
+.landing.auth .auth-title .line > span { display: inline-block; animation: rise 0.95s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: calc(0.1s + var(--i) * 0.12s); }
+.landing.auth .auth-title .accent { font-size: 1.06em; letter-spacing: -0.015em; }
+.landing.auth .auth-title .line > .hl { animation: rise 0.95s cubic-bezier(0.2, 0.7, 0.1, 1) 0.22s both, mark 0.8s 0.95s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.landing.auth .auth-sub { margin-top: 1rem; font-size: 1.06rem; line-height: 1.55; color: var(--ink-soft); max-width: 30em; }
+.landing.auth .auth-head .eyebrow,
+.landing.auth .auth-sub,
+.landing.auth .auth-form,
+.landing.auth .auth-foot { animation: auth-in 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) 0.32s both; }
+.landing.auth .auth-head .eyebrow { animation-delay: 0s; }
+@keyframes auth-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.landing.auth .auth-form { display: grid; gap: 18px; margin-top: 2rem; }
+.landing.auth .auth-go { width: 100%; min-height: 54px; margin-top: 4px; font-size: 1.02rem; }
+.landing.auth .auth-go:disabled { opacity: 0.75; cursor: progress; transform: none; }
+/* Let in: the button turns the green of the lights while the barrier lifts. */
+.landing.auth .auth-go[data-paso] { opacity: 1; background: var(--ganado); box-shadow: 0 10px 26px -12px rgba(37, 128, 85, 0.7); }
+.landing.auth .auth-fine { font-size: 0.8rem; line-height: 1.5; color: var(--muted); text-align: center; }
+
+/* What went wrong: the landing's amber for a wrong answer, with the text in ink so it reads. */
+.landing.auth .auth-error {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fallo-suave);
+  box-shadow: inset 0 0 0 1px rgba(180, 112, 28, 0.3);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  animation: auth-in 0.35s ease both;
+}
+.landing.auth .auth-error::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--fallo); box-shadow: 0 0 0 3px rgba(180, 112, 28, 0.2); }
+.landing.auth .auth-error a { color: var(--acento-texto); font-weight: 650; }
+.landing.auth .auth-error small { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+.landing.auth .auth-foot { width: 100%; max-width: 420px; margin: 0 auto; font-size: 0.95rem; color: var(--ink-soft); }
+.landing.auth .auth-foot a,
+.landing.auth .auth-error a { text-decoration: none; color: var(--acento-texto); font-weight: 650; }
+.landing.auth .auth-foot a:hover,
+.landing.auth .auth-error a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- A field ---------- */
+.landing.auth .campo label { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+/* The field's light, small. */
+.landing.auth .campo label .arm-light { width: 10px; height: 10px; flex: none; transform: none; }
+.landing.auth .campo label .arm-light.off { background: #dcd8ec; box-shadow: none; }
+.landing.auth .campo label .arm-light.next { background: #fff; box-shadow: 0 0 0 2px var(--acento); }
+.landing.auth .campo label .arm-light.ok { box-shadow: 0 0 0 3px rgba(37, 128, 85, 0.2); }
+.landing.auth .campo label .arm-light.wrong { box-shadow: 0 0 0 3px rgba(180, 112, 28, 0.22); }
+.landing.auth .campo-caja { position: relative; }
+.landing.auth .campo input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.landing.auth .campo input[type="password"],
+.landing.auth .campo:has(.campo-ojo) input { padding-right: 54px; }
+.landing.auth .campo input::placeholder { color: #a7a4b6; }
+.landing.auth .campo input:hover { border-color: #d3cfe6; }
+.landing.auth .campo input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px rgba(106, 87, 224, 0.15); }
+.landing.auth .campo[data-luz="ok"] input:not(:focus) { border-color: rgba(37, 128, 85, 0.4); }
+.landing.auth .campo[data-luz="wrong"] input { border-color: rgba(180, 112, 28, 0.65); }
+.landing.auth .campo[data-luz="wrong"] input:focus { box-shadow: 0 0 0 4px rgba(180, 112, 28, 0.16); }
+.landing.auth .campo-ojo {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.landing.auth .campo-ojo:hover { background: var(--acento-suave); color: var(--acento-texto); }
+.landing.auth .campo-ojo:focus-visible { outline: 3px solid var(--acento); outline-offset: 0; }
+.landing.auth .campo-ojo svg { width: 20px; height: 20px; }
+.landing.auth .campo-nota { margin-top: 7px; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
+/* The amber text is darker than the light: #b4701c on white is 3.9:1, under what small text needs. */
+.landing.auth .campo-nota.malo { color: #8a5414; }
+
+/* ---------- The barrier ---------- */
+.landing.auth .arm-lights { justify-content: space-around; }
+/* An unlit light, a shade darker than the landing's: on a white stripe the landing's all but vanished. */
+.landing.auth .arm-light.off { background: #d4cfe8; box-shadow: inset 0 0 0 2px rgba(26, 26, 36, 0.16); }
+.landing.auth .arm-post { background: linear-gradient(90deg, #ffffff, #d9d4f5); }
+.landing.auth .arm-post::after { background: rgba(241, 239, 252, 0.22); }
+
+/* The dark side: a panel inset from the window's edges, like the landing's stages, and the barrier
+   standing in it. The space above the barrier is where it lifts to. */
+.landing.auth .auth-gate {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: calc(100vh - 24px);
+  height: calc(100svh - 24px);
+  margin: 12px 12px 12px 0;
+  padding: 0 clamp(32px, 4.5vw, 64px) clamp(40px, 8vh, 84px);
+  border-radius: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(58% 44% at 60% 40%, rgba(106, 87, 224, 0.42), transparent 72%),
+    radial-gradient(44% 34% at 10% 100%, rgba(52, 211, 153, 0.13), transparent 70%),
+    linear-gradient(180deg, #1d1a3a 0%, #14122a 100%);
+}
+.landing.auth .auth-gate-arm { position: relative; margin-bottom: clamp(28px, 5vh, 48px); }
+/* The ground the post stands on. */
+.landing.auth .auth-gate-arm::after { content: ""; position: absolute; left: -30%; right: -30%; bottom: -7px; height: 1px; background: linear-gradient(90deg, transparent, rgba(241, 239, 252, 0.22), transparent); }
+.landing.auth .arm-gate { --w: clamp(260px, 25vw, 360px); }
+.landing.auth .auth-gate-status { margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #b3a8ff; }
+.landing.auth .auth-gate-title { font-weight: 900; font-size: clamp(2rem, 1.2rem + 1.8vw, 2.9rem); line-height: 1; letter-spacing: -0.035em; }
+.landing.auth .auth-gate-text { margin-top: 14px; max-width: 26em; font-size: 1.02rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* The phone's band: hidden on a wide screen. */
+.landing.auth .auth-band { display: none; }
+
+/* ---------- Phones and narrow windows ---------- */
+@media (max-width: 899px) {
+  /* auto then 1fr: with two auto rows the grid shares the spare height between them, and the band's
+     share showed up as a gap under it. */
+  .landing.auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch; }
+  .landing.auth .auth-gate,
+  .landing.auth .auth-brand,
+  .landing.auth .auth-main > .auth-head { display: none; }
+  /* The band carries the heading, and the heading is what gives the barrier room to lift: the
+     raised bar stands in the space right of the title, which is empty anyway. With only the brand
+     in the band, the bar left it through its top and was cut off (Diego, on his phone). */
+  .landing.auth .auth-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(12px + env(safe-area-inset-top, 0px)) var(--gutter-r) 16px var(--gutter-l);
+    border-radius: 0 0 28px 28px;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 55% at 88% 38%, rgba(106, 87, 224, 0.45), transparent 70%),
+      linear-gradient(180deg, #1d1a3a 0%, #14122a 100%);
+  }
+  .landing.auth .auth-band .brand { justify-self: start; }
+  .landing.auth .auth-band .brand-word { color: #f1effc; }
+  .landing.auth .auth-band .mark-legs { stroke: #b3a8ff; }
+  .landing.auth .auth-band .mark-bar { stroke: #fff; }
+  .landing.auth .auth-band .auth-head { margin-top: 22px; }
+  .landing.auth .auth-band .eyebrow { margin-bottom: 0.7rem; }
+  /* The landing's highlight is purple on white; on the dark band it needs the lilac to show. */
+  .landing.auth .auth-band .hl { background-image: linear-gradient(transparent 64%, rgba(179, 168, 255, 0.24) 64%, rgba(179, 168, 255, 0.24) 92%, transparent 92%); }
+  .landing.auth .auth-band-status { margin: 14px 0 0; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #b3a8ff; }
+  /* On its way up the bar sweeps a quarter circle, and the heading is inside it for a moment. The
+     words stay in front: the barrier is scenery, the heading is what the page says. */
+  .landing.auth .auth-band-arm { position: relative; z-index: 0; justify-self: end; margin-top: 4px; }
+  .landing.auth .auth-band .brand,
+  .landing.auth .auth-band .auth-head,
+  .landing.auth .auth-band-status { position: relative; z-index: 1; }
+  .landing.auth .auth-side { min-height: 0; padding: 0 var(--gutter-r) 28px var(--gutter-l); }
+  .landing.auth .auth-main { margin: 0 auto; padding-block: 22px 26px; }
+  .landing.auth .auth-title { font-size: clamp(2.05rem, 8.6vw, 2.6rem); }
+  .landing.auth .auth-sub { margin-top: 0; font-size: 1rem; }
+  .landing.auth .auth-form { margin-top: 1.4rem; gap: 16px; }
+  .landing.auth .auth-foot { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* Short phones (360 x 640 and the like): the band with the heading and the barrier takes a third
+   of the screen, and the button fell on the bottom edge. The subtitle is the one line that can go. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .landing.auth .auth-sub { display: none; }
+  .landing.auth .auth-form { margin-top: 0; }
+}
+
+/* The band's barrier, drawn to size rather than scaled so its lines stay crisp. Its length is
+   capped by the room above it: raised to 78 degrees it climbs 0.98 of its length, and the band's
+   heading gives it about 240 px. Measured, not assumed: auth/band audit, 320 to 899 px wide. */
+.landing.auth .arm-band { --w: clamp(150px, 100vw - 190px, 230px); width: calc(var(--w) + 30px); height: 84px; }
+.landing.auth .arm-band .arm-post { width: 24px; height: 66px; border-radius: 7px 7px 3px 3px; box-shadow: none; }
+.landing.auth .arm-band .arm-post::after { left: -10px; right: -10px; bottom: -5px; height: 6px; border-radius: 3px; }
+.landing.auth .arm-band .arm-bar { right: 12px; top: 12px; height: 28px; }
+.landing.auth .arm-band .arm-stripes { border-radius: 14px; background: repeating-linear-gradient(90deg, var(--acento) 0 40px, #ffffff 40px 80px); box-shadow: none; }
+.landing.auth .arm-band .arm-lights { left: 12px; right: 30px; }
+.landing.auth .arm-band .arm-light { width: 16px; height: 16px; }
+.landing.auth .arm-band .arm-light.ok { box-shadow: 0 0 0 3px rgba(37, 128, 85, 0.3), 0 0 12px rgba(52, 211, 153, 0.55); }
+.landing.auth .arm-band .arm-light.wrong { box-shadow: 0 0 0 3px rgba(180, 112, 28, 0.3), 0 0 12px rgba(244, 166, 89, 0.55); }
+.landing.auth .arm-band .arm-light.next { box-shadow: 0 0 0 3px var(--acento); transform: none; }
+.landing.auth .arm-band .arm-hub { right: -8px; width: 22px; height: 22px; margin-top: -11px; }
+
+/* Wide screens keep the landing's arm proportions even below 860 px of height rules in sections.css. */
+@media (min-width: 900px) {
+  .landing.auth .arm-gate { height: 150px; }
+  .landing.auth .arm-gate .arm-bar { height: 40px; }
+  .landing.auth .arm-gate .arm-light { width: 24px; height: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing.auth .auth-title .line > span,
+  .landing.auth .auth-head .eyebrow,
+  .landing.auth .auth-sub,
+  .landing.auth .auth-form,
+  .landing.auth .auth-foot,
+  .landing.auth .auth-error { animation: none; }
+}

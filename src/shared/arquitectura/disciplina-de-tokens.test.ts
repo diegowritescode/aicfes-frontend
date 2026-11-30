@@ -201,6 +201,10 @@ describe('la disciplina de los tokens', () => {
  * JavaScript in it), so the values are written out and checked here
  * instead. A token that moves without these moving is a logo that
  * no longer matches the product.
+ *
+ * The shader is gone: the blob lived in the side panel of /login and
+ * /registro, and those pages now draw the landing's toll barrier
+ * instead, from CSS that reads the landing's variables.
  */
 describe('los colores que no pueden ser una clase', () => {
   const leerFuente = (p: string) => readFileSync(path.join(RAIZ, p), 'utf-8');
@@ -215,20 +219,6 @@ describe('los colores que no pueden ser una clase', () => {
     for (const viejo of ['#0A6CBF', '#004884', '#2FD4E3', '#B8E62E']) {
       expect(logo).not.toContain(viejo);
     }
-  });
-
-  it('la escena del héroe usa el acento normalizado', () => {
-    /* GLSL takes 0-1 floats. Recomputed from the token rather than
-       compared as text, so a change to `acento` fails here instead
-       of leaving a purple page with a blue blob on it. */
-    const escena = leerFuente('components/brand/HeroScene.tsx');
-    const normalizar = (hex: string) =>
-      [1, 3, 5]
-        .map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(2))
-        .join(', ');
-    expect(escena).toContain(normalizar(colorTokens.acento));
-    expect(escena).toContain(normalizar(colorTokens.acentoTexto));
-    expect(escena).toContain(normalizar(colorTokens.acentoSuave));
   });
 });
 

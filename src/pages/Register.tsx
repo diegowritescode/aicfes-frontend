@@ -1,134 +1,177 @@
-import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AuthFrame } from '@/components/brand/AuthFrame';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/AuthContext';
-import { ErrorAlert } from '@/components/ErrorAlert';
+import { Campo } from './auth/Campo';
+import { explicar, type Falla } from './auth/errores';
+import { MINIMO_CLAVE, claveLista, correoListo, luz, repeticion } from './auth/luces';
+import { PASO_MS, Puerta } from './auth/Puerta';
+
+type Foco = 'email' | 'password' | 'passwordConfirm' | null;
 
 export default function Register() {
   const navigate = useNavigate();
   const location = useLocation();
   const { register, isAuthenticated } = useAuth();
+  const reduced = !!useReducedMotion();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
+  const [focus, setFocus] = useState<Foco>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<{ code?: string; message: string } | null>(null);
+  const [falla, setFalla] = useState<Falla | null>(null);
+  const [open, setOpen] = useState(false);
+  const [shakes, setShakes] = useState(0);
+  /* See Login: set before the request so the barrier gets to lift. */
+  const entering = useRef(false);
+  const timer = useRef<number>();
 
   const redirectTarget = (location.state as { from?: string } | null)?.from || '/dashboard';
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && !entering.current) {
       navigate(redirectTarget);
     }
   }, [isAuthenticated, navigate, redirectTarget]);
 
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const edit = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    set(e.target.value);
+    if (falla) setFalla(null);
+  };
+
+  const match = repeticion(password, passwordConfirm);
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    setError(null);
+    setFalla(null);
     if (password !== passwordConfirm) {
-      setError({ message: 'Las contraseñas no coinciden.' });
+      setFalla({ mensaje: 'Las contraseñas no coinciden.', culpa: null });
+      setShakes((n) => n + 1);
       return;
     }
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bogota';
     setIsLoading(true);
+    entering.current = true;
     const result = await register({ email: email.trim(), password, timezone });
-    setIsLoading(false);
     if (!result.ok) {
-      setError(result.error || { message: 'No se pudo crear la cuenta.' });
+      entering.current = false;
+      setIsLoading(false);
+      setFalla(explicar(result.error, 'crear'));
+      setShakes((n) => n + 1);
       return;
     }
-    navigate(redirectTarget);
+    setOpen(true);
+    timer.current = window.setTimeout(() => navigate(redirectTarget), reduced ? 0 : PASO_MS);
   };
 
+  const culpa = falla?.culpa;
+  const lights = [
+    luz({ listo: correoListo(email), malo: culpa === 'correo' || culpa === 'ambos', enFoco: focus === 'email' }),
+    luz({ listo: claveLista(password), malo: culpa === 'clave' || culpa === 'ambos', enFoco: focus === 'password' }),
+    luz({
+      listo: match === 'igual' && claveLista(password),
+      malo: match === 'distinta',
+      enFoco: focus === 'passwordConfirm',
+    }),
+  ];
+
+  const faltan = MINIMO_CLAVE - password.length;
+  const passwordNote =
+    password && faltan > 0
+      ? `Te ${faltan === 1 ? 'falta 1 carácter' : `faltan ${faltan} caracteres`}.`
+      : `Mínimo ${MINIMO_CLAVE} caracteres.`;
+
   return (
-    <AuthFrame
-      badge="Crear cuenta"
-      title="Empieza hoy, no el lunes."
-      subtitle="Dos campos y ya estás adentro. Sin tarjeta, sin letra chiquita."
-      panelTitle="Lo difícil no es el examen. Es sostener el estudio hasta llegar."
-      panelPoints={[
-        'Un diagnóstico corto te dice dónde estás parado',
-        'Simulacros con la estructura real del Saber 11',
-        'Cada pregunta se verifica antes de que la veas',
-        'Tu progreso en números, no en sensaciones',
-      ]}
+    <Puerta
+      eyebrow="Crear cuenta"
+      title="Empieza hoy,"
+      accent="no el lunes."
+      subtitle="Un correo y una contraseña. Sin tarjeta y sin letra chiquita."
+      gateTitle="Tres luces"
+      gateAccent="y adentro."
+      gateText="Cada dato que llenas prende una luz. Con las tres en verde, la barrera sube. Como en la app, pero hoy sin preguntas."
+      lights={open ? ['ok', 'ok', 'ok'] : lights}
+      open={open}
+      shakes={shakes}
       footer={
         <p>
-          ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="font-semibold text-acento-texto hover:underline">
-            Entra aquí
-          </Link>
+          ¿Ya tienes cuenta? <Link to="/login">Entra aquí</Link>
         </p>
       }
     >
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {error ? <ErrorAlert message={error.message} code={error.code} /> : null}
+      <form onSubmit={handleSubmit} className="auth-form">
+        {falla ? (
+          <p className="auth-error" role="alert">
+            <span>
+              {falla.mensaje}
+              {culpa === 'correo' ? (
+                <>
+                  {' '}
+                  <Link to="/login">Ir a entrar</Link>
+                </>
+              ) : null}
+              {falla.codigo ? <small>Código: {falla.codigo}</small> : null}
+            </span>
+          </p>
+        ) : null}
 
-        <div className="space-y-2">
-          <Label htmlFor="email" className="text-[13.5px] font-semibold text-texto">
-            Correo
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="tucorreo@ejemplo.com"
-            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
-          />
-        </div>
+        <Campo
+          id="email"
+          label="Correo"
+          type="email"
+          light={lights[0]}
+          autoComplete="email"
+          inputMode="email"
+          required
+          value={email}
+          onChange={edit(setEmail)}
+          onFocus={() => setFocus('email')}
+          onBlur={() => setFocus(null)}
+          placeholder="tucorreo@ejemplo.com"
+        />
 
-        <div className="space-y-2">
-          <Label htmlFor="password" className="text-[13.5px] font-semibold text-texto">
-            Contraseña
-          </Label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Mínimo 8 caracteres"
-            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
-          />
-        </div>
+        <Campo
+          id="password"
+          label="Contraseña"
+          type="password"
+          light={lights[1]}
+          autoComplete="new-password"
+          required
+          minLength={MINIMO_CLAVE}
+          value={password}
+          onChange={edit(setPassword)}
+          onFocus={() => setFocus('password')}
+          onBlur={() => setFocus(null)}
+          placeholder="Que no sea tu fecha de nacimiento"
+          note={passwordNote}
+        />
 
-        <div className="space-y-2">
-          <Label htmlFor="passwordConfirm" className="text-[13.5px] font-semibold text-texto">
-            Repite la contraseña
-          </Label>
-          <Input
-            id="passwordConfirm"
-            type="password"
-            autoComplete="new-password"
-            required
-            value={passwordConfirm}
-            onChange={(e) => setPasswordConfirm(e.target.value)}
-            placeholder="••••••••"
-            className="h-12 rounded-medio border-linea bg-capa-alta text-[15px] focus-visible:border-acento focus-visible:bg-capa"
-          />
-        </div>
+        <Campo
+          id="passwordConfirm"
+          label="Repítela"
+          type="password"
+          light={lights[2]}
+          autoComplete="new-password"
+          required
+          value={passwordConfirm}
+          onChange={edit(setPasswordConfirm)}
+          onFocus={() => setFocus('passwordConfirm')}
+          onBlur={() => setFocus(null)}
+          placeholder="La misma de arriba"
+          note={match === 'distinta' ? 'No es igual a la de arriba.' : undefined}
+          noteIsError
+        />
 
-        <Button
-          type="submit"
-          disabled={isLoading}
-          className="h-12 w-full rounded-pildora bg-acento text-[15px] font-bold shadow-[0_8px_24px_-8px_hsl(var(--brand-bright))] transition-transform hover:scale-[1.02] hover:bg-acento"
-        >
-          {isLoading ? 'Creando tu cuenta…' : 'Crear mi cuenta gratis'}
-        </Button>
+        <button type="submit" disabled={isLoading} className="btn primary auth-go" data-paso={open || undefined}>
+          {open ? 'Adelante' : isLoading ? 'Creando tu cuenta…' : 'Crear mi cuenta gratis'}
+        </button>
 
-        <p className="text-center text-[12px] leading-relaxed text-texto-apagado">
-          Al crear la cuenta aceptas que esto es una plataforma de práctica independiente,
-          sin relación con el ICFES.
+        <p className="auth-fine">
+          AICFES es una plataforma de práctica independiente, sin relación con el ICFES.
         </p>
       </form>
-    </AuthFrame>
+    </Puerta>
   );
 }
