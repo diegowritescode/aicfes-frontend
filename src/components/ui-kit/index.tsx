@@ -15,6 +15,15 @@ import { motion } from 'motion/react';
    to press; a header that accepts a single `accion` makes that
    impossible to repeat. */
 
+/* Headings here carry `font-marca`, like the design system's `Texto`
+   does. They did not, and the consequence was measurable: the
+   dashboard's `h1` rendered in Inter — the same face as its body
+   text — so the screen had no typographic hierarchy and read flat.
+   Reported as «lo veo muy simple».
+
+   `font-marca` is Nunito, which is what the landing sets its
+   headings in. One product, one voice. */
+
 export function PageHeader({
   titulo,
   descripcion,
@@ -34,7 +43,7 @@ export function PageHeader({
   return (
     <header className="mb-8 flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
+        <h1 className="font-marca text-[1.75rem] leading-tight font-extrabold tracking-tight text-texto">
           {titulo}
         </h1>
         {descripcion ? (
@@ -116,7 +125,7 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center rounded-medio border border-dashed border-borde-control bg-capa-alta px-6 py-12 text-center">
       {icono ? <div className="mb-4 text-texto-apagado">{icono}</div> : null}
-      <h3 className="text-[16px] font-bold text-texto">{titulo}</h3>
+      <h3 className="font-marca text-[16px] font-bold text-texto">{titulo}</h3>
       <p className="mx-auto mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-texto-apagado">
         {descripcion}
       </p>
@@ -147,7 +156,7 @@ export function Section({
 }) {
   return (
     <section className={`rounded-medio border border-linea bg-capa p-6 ${className}`}>
-      <h2 className="text-[16px] font-bold tracking-tight text-texto">{titulo}</h2>
+      <h2 className="font-marca text-[16px] font-bold tracking-tight text-texto">{titulo}</h2>
       {descripcion ? <p className="mt-1 text-[13px] text-texto-apagado">{descripcion}</p> : null}
       <div className="mt-5">{children}</div>
     </section>
@@ -228,7 +237,7 @@ export function ModeCard({
         }`}
       >
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-[16px] font-bold tracking-tight text-texto">{titulo}</h3>
+          <h3 className="font-marca text-[16px] font-bold tracking-tight text-texto">{titulo}</h3>
           {destacado ? (
             <span className="shrink-0 rounded-pildora bg-acento px-2.5 py-1 text-[10.5px] font-bold text-white">
               Empieza aquí

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { Marco } from '@/shared/ui';
+import { Aviso, Marco } from '@/shared/ui';
 import { PantallaPerfil } from '@/features/duelos/components/PantallaPerfil';
 import { DialogoDenuncia } from '@/features/duelos/components/DialogoDenuncia';
 import { useAmigos, useMisDuelos } from '@/features/duelos/hooks/useDuelos';
@@ -29,6 +29,19 @@ export default function Jugador() {
 
   return (
     <Marco>
+      {/* Why the challenge did not happen. Same bug as `/amigos`:
+          the rejection was discarded, so pressing «Retar» when the
+          server refused did nothing visible. The server has six
+          distinct reasons and writes a sentence for each. */}
+      {duelos.falloAlRetar ? (
+        <div className="mb-4">
+          <Aviso
+            mensaje={duelos.falloAlRetar.mensaje}
+            detalle={duelos.falloAlRetar.detalle}
+          />
+        </div>
+      ) : null}
+
       <PantallaPerfil
         usuarioId={id}
         alPedirAmistad={(usuarioId) => void amigos.pedir(usuarioId)}

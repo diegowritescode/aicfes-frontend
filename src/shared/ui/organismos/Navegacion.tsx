@@ -1,5 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
 import { DESTINOS, ICONOS, activo, hayNavegacion, type Destino } from './destinos';
+/* The mark lives in `components/brand` because a token guard pins
+   its hexes there by path. `components/ui` — shadcn — is what the
+   layering rule forbids here, and this is not that. */
+import { LogoMark } from '@/components/brand/Logo';
 
 /**
  * The places the app goes, and the one list that says so.
@@ -108,10 +112,23 @@ export function RielLateral({ pie }: { pie?: React.ReactNode }) {
        viewport — measured at 1092px against 800px. */
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col overflow-y-auto border-r border-linea bg-capa lg:flex">
       <div className="px-5 py-6">
+        {/* The mark, not just the word.
+
+            The rail said «AICFES» in text while the landing opened
+            with the drawn mark, so the two halves of one product
+            did not look related. The symbol is the A whose crossbar
+            is a lifted toll barrier — the whole idea of the app in
+            one glyph — and it was already drawn and already in the
+            repo, used by the landing and by the app icon.
+
+            Word kept beside it: somebody who lands straight on
+            `/dashboard` from a link has nowhere else to read the
+            product's name. */}
         <Link
           to="/dashboard"
-          className="inline-flex min-h-control items-center rounded-medio px-1 outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          className="inline-flex min-h-control items-center gap-2.5 rounded-medio px-1 outline-none focus-visible:ring-2 focus-visible:ring-foco"
         >
+          <LogoMark className="h-7 w-7 shrink-0" />
           <span className="font-marca text-[21px] font-extrabold tracking-[-0.02em] text-texto">
             AICFES
           </span>
