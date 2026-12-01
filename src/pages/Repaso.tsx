@@ -14,6 +14,7 @@ import {
 } from '@/shared/ui';
 import { NOMBRE_AREA, type Area, type Letra } from '@/shared/model/icfes';
 import { useRepaso } from '@/features/repaso/hooks/useRepaso';
+import { materiasConErrores, pendientesDe } from '@/features/repaso/model/cuentas';
 import { useRegistrarRepaso } from '@/features/repaso/hooks/useRegistrarRepaso';
 import type { ErrorPendiente } from '@/features/repaso/api/esquemas';
 
@@ -121,24 +122,15 @@ export default function Repaso() {
 
   const errores = datos?.pendientes ?? [];
 
-  /**
-   * The outstanding mistakes grouped by subject, with their counts.
-   *
-   * A row is a subject, not a topic. The app's reference design shows
-   * topics — «Mitosis», «Funciones» — and the server does not send
-   * one: `errorPendiente` carries `area` and nothing finer. Inventing
-   * topic names here would put a label on screen that nothing behind
-   * it can honour.
-   */
-  const porArea = useMemo(() => {
-    const cuenta = new Map<Area, number>();
-    for (const e of errores) {
-      cuenta.set(e.area as Area, (cuenta.get(e.area as Area) ?? 0) + 1);
-    }
-    return [...cuenta.entries()]
-      .map(([a, cuantos]) => ({ area: a, cuantos }))
-      .sort((x, y) => y.cuantos - x.cuantos);
-  }, [errores]);
+  /* Ambas cuentas viven en `model/cuentas.ts`, probadas con los
+     números reales de la cuenta donde apareció el defecto. La
+     página las lee; no las recalcula. */
+  const porArea = useMemo(() => materiasConErrores(datos ?? null), [datos]);
+
+  /* The number to show: this subject's total when one is selected,
+     everything otherwise. Both come from `resumen`, so neither is
+     the page size. */
+  const pendientesReales = pendientesDe(datos ?? null, area);
 
   if (enSesion && errores.length > 0) {
     const error = errores[Math.min(indice, errores.length - 1)];
@@ -237,12 +229,32 @@ export default function Repaso() {
           </div>
 
           <Tarjeta className="mt-4" variante="acento">
+            {/* The real total, not the size of the page.
+
+                This read `errores.length`, which is however many
+                questions the server chose to send — capped at 20.
+                A learner with 53 outstanding was told «20 preguntas
+                pendientes», and the number did not move as they
+                cleared them, because clearing one just let the next
+                one into the page.
+
+                When a subject is selected the figure is that
+                subject's total, which is what the chip says too. */}
             <Texto estilo="cifra" como="p">
-              {errores.length}
+              {pendientesReales}
             </Texto>
             <Texto estilo="rotulo" como="p" className="mt-0.5">
-              {errores.length === 1 ? 'pregunta pendiente' : 'preguntas pendientes'}
+              {pendientesReales === 1 ? 'pregunta pendiente' : 'preguntas pendientes'}
             </Texto>
+            {/* When the session cannot hold them all, say so here
+                rather than letting the learner count. Promising 53
+                and handing over 50 is a small lie that costs trust
+                on a screen whose whole job is an honest number. */}
+            {errores.length < pendientesReales ? (
+              <Texto estilo="apoyo" className="mt-2">
+                Esta sesión trae {errores.length}. Las demás te esperan después.
+              </Texto>
+            ) : null}
             {datos?.resumen.corregidos ? (
               <Texto estilo="apoyo" className="mt-2">
                 Ya corregiste {datos.resumen.corregidos}.
