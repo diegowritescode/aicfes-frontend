@@ -1,114 +1,153 @@
-# AICFES Frontend
+<div align="center">
 
-> **Dos proyectos, dos ramas.**
->
-> - **`main`** — la web de Vite. Es lo que describe este README.
-> - **`movil`** — la app de React Native / Expo, en
->   [`movil/`](movil/). Tiene su propio
->   [README](movil/README.md) y su
->   [ARQUITECTURA](movil/ARQUITECTURA.md).
->
-> Estás leyendo el README de la web. Si buscas la app, los comandos y
-> la estructura son otros: `cd movil`.
+<img src="brand/aicfes-logo.svg" alt="AICFES" height="64">
 
-Modern web client for the AICFES exam prep platform. Built to support gamified study flows, real metrics, realtime dashboard updates, and AI feedback.
+**Put a price on opening Instagram.**
 
-## Features
-- Auth flow with JWT + refresh cookie, protected routes, and logout.
-- Dashboard with realtime updates (SSE) and polling fallback.
-- Study session lifecycle: start, heartbeat, complete.
-- Generation modes:
-  - Specialized: single area, difficulty, 1-20 questions.
-  - Mixed: multi-section builder with shuffle support.
-  - Time trial: preset and custom modes with time limit + speed bonus.
-- Results view with auto feedback generation.
-- Dedicated AI feedback page with metrics, strengths, weaknesses, and plan.
-- Skeleton loaders across data-heavy views.
-- Animated time trial timer, progress bar, and tick-tock audio.
+Exam prep for the Colombian Saber 11 that charges you, in questions, for
+the apps that take your study time.
 
-## Tech Stack
-- React 18 + TypeScript
-- Vite (port 8080 by default)
-- Tailwind CSS + shadcn/ui
-- React Router
-- React Query
-- Axios
+[Live](https://aicfes.deviego.xyz) ·
+[Download for Android](https://github.com/diegowritescode/aicfes-frontend/releases/latest) ·
+[API](https://github.com/diegowritescode/aicfes-backend) ·
+[Leer en español](README.es.md)
 
-## Local Setup
-Requirements: Node 22 and npm. (CI builds on 22; the previous "18+"
-here was never what was tested.)
+</div>
 
-```bash
-npm install
-npm run dev
-```
+---
 
-The app runs on `http://localhost:8080`.
+## What this is
 
-## Environment Variables
-Create a `.env.local` file with the backend base URL:
+Diego bought 1,118 PDFs in a year and a half and opened three of them. The
+material was never the problem. What was missing was something that stopped
+him at the exact moment of reaching for Instagram.
 
-```
-VITE_API_URL=http://localhost:3000
-```
+So AICFES is not another question bank. The question bank is the easy half.
+The product is the toll: you choose which apps to block, and when you open
+one, it does not open. Five questions appear instead — drawn from the topics
+you are actually getting wrong. Answer them and you get fifteen minutes of
+use, not of clock.
 
-## Scripts
-```bash
-npm run dev        # start dev server
-npm run build      # production build
-npm run build:dev  # build with development mode
-npm run preview    # preview production build
-npm run lint       # eslint
-```
+There is no pass mark. A wrong answer adds one question, up to eight, so
+guessing costs more than thinking. The explanation after each one is where
+the learning happens.
 
-## Key Routes
-- `/dashboard`
-- `/generacion-especializada`
-- `/generacion-mixta`
-- `/contrarreloj`
-- `/test`
-- `/results`
-- `/feedback/:sessionId`
+## This repository
 
-## Backend Integration (Summary)
-The UI expects these endpoints:
-- Auth: `/api/auth/register`, `/api/auth/login`, `/api/auth/refresh`
-- Dashboard: `/api/dashboard`, `/api/dashboard/stream` (SSE)
-- Sessions: `/api/study-sessions/start`, `/api/study-sessions/:id/heartbeat`, `/api/study-sessions/:id/complete`
-- Generation:
-  - `/api/items/generate` (specialized)
-  - `/api/items/generate-mixed` (mixed)
-- Answers: `/api/answers`
-- Time trial: `/api/time-trial/modes`, `/api/time-trial/start`
-- Feedback: `/api/feedback/generate`, `/api/feedback/:sessionId`
+Two products, two branches, one brand.
 
-## Notes
-- SSE uses cookies by default (no custom headers in EventSource).
-- Feedback is cached in `sessionStorage` per sessionId to avoid re-generation on back navigation.
-- Time trial UI displays minutes to users, but the backend uses seconds.
+| Branch | What it is | Where it runs |
+|---|---|---|
+| **`main`** | The web app — React 18 + Vite | [aicfes.deviego.xyz](https://aicfes.deviego.xyz) |
+| **`movil`** | The Android app — React Native + Expo, in [`movil/`](movil/) | [APK releases](https://github.com/diegowritescode/aicfes-frontend/releases) |
 
-## Docs
-See `docs/` for backend contracts and integration notes:
-- `docs/TIME_TRIAL_BACKEND_SPEC.md`
-- `docs/AI_FEEDBACK_BACKEND_SPEC.md`
-- `docs/FEEDBACK_PROMPT_ENHANCEMENTS.md`
+The toll only exists on Android: pausing another app is not something iOS
+permits without Apple's approval. Everything else — training, practice
+sittings, duels, error review — runs in the browser with nothing installed.
+
+You are reading the web README. The app has its own:
+[`movil/README.md`](movil/README.md) and
+[`movil/ARQUITECTURA.md`](movil/ARQUITECTURA.md). Active app development
+happens on the `movil` branch.
+
+## What works today
+
+Stated plainly, because a README that oversells is worse than no README.
+
+- **The toll**, on Android, measured on a real phone — no device admin
+  permission required.
+- **Training** — single area, mixed sections, or free choice, 1 to 20
+  questions.
+- **Practice sittings** that mirror a real Saber 11: five areas weighted
+  officially, scaled to the time the learner has.
+- **Duels** — head to head against a friend, and a time trial under the
+  real exam's 64 seconds per question.
+- **Error review** — every question you got wrong comes back until it
+  does not.
+- **Daily question**, achievements, friends, and a weekly report the model
+  writes from your own numbers.
+- **Browser notifications** (Web Push) for duels, streaks and reminders.
+- **Not on Google Play yet.** The APK installs from the release page.
+- **No iPhone app.** See above.
+
+## Stack
+
+React 18 · TypeScript · Vite 5 · Tailwind · shadcn/ui · React Query ·
+React Router · Zod · Three.js (the landing's 3D scene) · Framer Motion ·
+Vitest
+
+**31,400 lines** of TypeScript on `main`, **314 tests**, typecheck and
+lint clean in CI on every push.
 
 ## Running it
 
+Node 22 — what CI builds on.
+
 ```bash
 npm ci
-cp .env.example .env     # point VITE_API_URL at the API
-npm run dev
+cp .env.example .env.local    # point VITE_API_URL at the API
+npm run dev                   # http://localhost:8080
 ```
+
+```bash
+npm run verificar             # typecheck + lint + tests, what CI runs
+npm test                      # tests alone
+npm run build                 # production bundle
+```
+
+You need [the API](https://github.com/diegowritescode/aicfes-backend)
+running for anything past the landing page.
+
+## How it is laid out
+
+```
+src/
+  pages/              one file per route, 31 of them
+  pages/landing/      the public landing, with its 3D scene
+  features/
+    peaje/            the toll: what it costs, and what unlocks
+    duelos/           duels and time pressure
+    repaso/           error review
+    panel/            the dashboard's rules and maths
+    avisos/           Web Push, and the five browser states
+    informe/          the weekly report
+  shared/ui/          design tokens, atoms, organisms
+brand/                logo, symbol, app icons, and the scripts that build them
+movil/                the React Native app, with its own README
+```
+
+Code, filenames and commits are in Spanish. The product is Colombian, its
+learners are Colombian, and the domain words — *peaje*, *simulacro*,
+*repaso* — have no honest English equivalent that a Colombian teenager
+would recognise. Docs are bilingual; the code is not.
 
 ## Deployment
 
 A static bundle served by an unprivileged nginx, built once in CI and
 deployed by commit SHA behind Traefik.
 
-`VITE_API_URL` is a build argument, not a runtime variable: a static
-bundle has no server to read configuration from, so the API origin is
-compiled in and the image is per-environment.
+`VITE_API_URL` is a build argument, not a runtime variable: a static bundle
+has no server to read configuration from, so the API origin is compiled in
+and the image is per-environment.
 
-Live at [aicfes.deviego.xyz](https://aicfes.deviego.xyz), talking to
-[aicfes-backend.deviego.xyz](https://aicfes-backend.deviego.xyz).
+## Docs
+
+[`docs/`](docs/README.md) holds the integration notes — what the web expects
+from the API, each page carrying the date it was last checked against
+running code. Architecture and decisions live in
+[the API's repo](https://github.com/diegowritescode/aicfes-backend/tree/main/docs).
+
+## Brand
+
+[`brand/`](brand/) holds the logo, the symbol, the favicon and the Android
+icons, plus the scripts that generate them from source. See
+[`brand/README.md`](brand/README.md).
+
+The symbol is an **A with a barrier across it** — the toll, which is the
+whole product in one shape.
+
+## License
+
+**All rights reserved.** See [LICENSE](LICENSE). The source is published so
+it can be read and reviewed; it is not published for reuse. AICFES is an
+operating product.
