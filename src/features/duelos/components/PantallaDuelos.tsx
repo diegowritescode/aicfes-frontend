@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { EmpujonDeAvisos } from '@/features/avisos/components/EmpujonDeAvisos';
 import { Avatar, Aviso, Boton, Chip, EsqueletoLista, Tarjeta, Texto } from '@/shared/ui';
 import {
   useAmigos,
@@ -146,6 +147,18 @@ export function PantallaDuelos({
                 />
               ))}
             </Seccion>
+          ) : null}
+
+          {/* The signpost, where a notification would have obvious
+              use: these are duels somebody else is waiting on, and
+              they expire. It points at Ajustes rather than asking
+              here — the browser allows one prompt ever and it is
+              spent at the switch, not at a line of text. */}
+          {porJugar.length > 0 ? (
+            <EmpujonDeAvisos
+              tipo="duelos"
+              texto="Los duelos vencen."
+            />
           ) : null}
 
           {porJugar.length > 0 ? (

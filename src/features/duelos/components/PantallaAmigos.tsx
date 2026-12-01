@@ -1,4 +1,5 @@
 import { Avatar, Aviso, Boton, EsqueletoLista, Tarjeta, Texto } from '@/shared/ui';
+import { EmpujonDeAvisos } from '@/features/avisos/components/EmpujonDeAvisos';
 import { useAmigos } from '../hooks/useDuelos';
 import { FilaDePersona } from './FilaDePersona';
 import { desdeCuando } from '../model/fechas';
@@ -39,6 +40,15 @@ export function PantallaAmigos({
 
       {amigos.fallo ? (
         <Aviso mensaje={amigos.fallo.mensaje} detalle={amigos.fallo.detalle} />
+      ) : null}
+
+      {/* Only when there is a request sitting here: that is the
+          case where being told would have helped. */}
+      {amigos.porResponder.length > 0 ? (
+        <EmpujonDeAvisos
+          tipo="amigos"
+          texto="Te enteras cuando alguien te pida ser su amigo."
+        />
       ) : null}
 
       {/* First, because it is the only thing waiting on them. */}
