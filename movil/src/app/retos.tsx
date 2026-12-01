@@ -31,11 +31,19 @@ export default function RutaRetos() {
   if (!autenticado) return <Redirect href="/entrar" />;
 
   const pendientes = panel ? misionesPendientes(panel) : [];
-  /* Everything the pending list filtered out: completed, or progress
-     already at target. Shown, because «3 de 3» with a full bar is
-     the only reward this screen has to give. */
+  /* Everything the pending list filtered out. Shown, because «3 de
+     3» with a full bar is the only reward this screen has to give.
+
+     Derived from `pendientes` rather than re-testing the condition.
+     The copy here compared `status` against `'completed'`, a value
+     the server has never sent — it writes `'done'` or `'pending'`,
+     from `cappedProgress >= mission.target`. The bug was invisible
+     because `progress >= target` covered for it, which is exactly
+     why it survived: a dead comparison that happens to agree with
+     its neighbour. Asking «what did the other function leave out?»
+     cannot drift from it at all. */
   const hechas = (panel?.missions.items ?? []).filter(
-    (m) => m.status === 'completed' || m.progress >= m.target,
+    (m) => !pendientes.some((p) => p.id === m.id),
   );
 
   const xpEnJuego = pendientes.reduce((s, m) => s + m.xpReward, 0);
