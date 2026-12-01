@@ -39,7 +39,19 @@ export default function Dashboard() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<{ code?: string; message: string } | null>(null);
-  const [realtimeStatus, setRealtimeStatus] = useState<'live' | 'reconnecting' | 'offline'>('offline');
+  /* No `realtimeStatus`.
+
+     The stream stays — it is what refreshes this screen without a
+     reload — but nothing renders its state any more. There was an
+     «En vivo» pill next to the primary action, visible from `sm`
+     up and hidden on a phone, so the desktop carried a label the
+     app never had.
+
+     It described the plumbing, not the learner: somebody studying
+     for an exam has no use for knowing a connection is open, and
+     the only honest thing it could say was «it works», which is the
+     expected state. A status that is green 99% of the time teaches
+     people to stop reading it. */
   const sseRef = useRef<EventSource | null>(null);
   const pollRef = useRef<number | null>(null);
 
@@ -55,7 +67,6 @@ export default function Dashboard() {
 
     const startPolling = () => {
       if (pollRef.current) return;
-      setRealtimeStatus('offline');
       pollRef.current = window.setInterval(async () => {
         const result = await getDashboard();
         if (!isMounted) return;
@@ -82,12 +93,10 @@ export default function Dashboard() {
     };
 
     const startStream = () => {
-      setRealtimeStatus('reconnecting');
       const stream = new EventSource(`${API_BASE_URL}/api/dashboard/stream`, { withCredentials: true });
       sseRef.current = stream;
 
       stream.addEventListener('open', () => {
-        setRealtimeStatus('live');
       });
 
       stream.addEventListener('dashboard:init', (event) => {
@@ -95,7 +104,6 @@ export default function Dashboard() {
         setData(payload);
         setError(null);
         setIsLoading(false);
-        setRealtimeStatus('live');
       });
 
       stream.addEventListener('dashboard:update', (event) => {
@@ -104,13 +112,11 @@ export default function Dashboard() {
           setData(payload.data);
           setError(null);
           setIsLoading(false);
-          setRealtimeStatus('live');
         }
       });
 
       stream.addEventListener('error', () => {
         if (!isMounted) return;
-        setRealtimeStatus('reconnecting');
         stream.close();
         sseRef.current = null;
         startPolling();
@@ -294,14 +300,7 @@ export default function Dashboard() {
             texto: sinDatos ? 'Hacer mi primer diagnóstico' : 'Practicar ahora',
             to: '/generacion-especializada',
           }}
-        >
-          {realtimeStatus === 'live' ? (
-            <span className="hidden items-center gap-1.5 text-[12.5px] text-texto-apagado sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-pildora bg-ganado" />
-              En vivo
-            </span>
-          ) : null}
-        </PageHeader>
+        />
 
         {/* Above the numbers, because it is the one thing to *do* here
             today. Statistics describe the past; this is the next

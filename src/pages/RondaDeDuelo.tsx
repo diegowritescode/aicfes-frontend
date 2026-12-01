@@ -1,5 +1,5 @@
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Marco } from '@/shared/ui';
+import { Aviso, Marco } from '@/shared/ui';
 import { PantallaRondaDeDuelo } from '@/features/duelos/components/PantallaRondaDeDuelo';
 import { useMisDuelos } from '@/features/duelos/hooks/useDuelos';
 
@@ -36,6 +36,24 @@ export default function RondaDeDuelo() {
 
   return (
     <Marco enTarea>
+      {/* Why the rematch did not happen.
+
+          The fourth copy of the same bug, and the one where a
+          refusal is likeliest: the duel that just ended is still
+          counted as open for a moment, so «Revancha» is exactly
+          where the server says «Ya tiene un duelo abierto con esta
+          persona». The comment below worries about «a button that
+          does nothing» when the id is missing; swallowing the
+          rejection made it do nothing with the id present too. */}
+      {duelos.falloAlRetar ? (
+        <div className="mb-4">
+          <Aviso
+            mensaje={duelos.falloAlRetar.mensaje}
+            detalle={duelos.falloAlRetar.detalle}
+          />
+        </div>
+      ) : null}
+
       <PantallaRondaDeDuelo
         dueloId={id}
         contra={contra}

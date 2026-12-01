@@ -221,6 +221,26 @@ export function PantallaDuelos({
               every time is friction with no purpose. */}
           {amigos.amigos.length > 0 ? (
             <Seccion rotulo="Tus amigos">
+              {/* Why the challenge did not happen.
+
+                  The third copy of the same bug. `/amigos` and
+                  `/jugador/:id` threw the rejection away with
+                  `.then(ok, () => undefined)`; here it was the bare
+                  `void` on `duelos.retar(...)`, which does the same
+                  thing with fewer characters. The search box below
+                  already rendered this failure — these buttons, the
+                  ones a learner actually uses, did not.
+
+                  The server has six reasons to refuse and writes a
+                  sentence for each. The comment at the top of this
+                  file says a learner «who reads why can go fix it»;
+                  these buttons were the exception to that. */}
+              {duelos.falloAlRetar ? (
+                <Aviso
+                  mensaje={duelos.falloAlRetar.mensaje}
+                  detalle={duelos.falloAlRetar.detalle}
+                />
+              ) : null}
               {amigos.amigos.map((a) => (
                 <FilaDePersona
                   key={a.id}
