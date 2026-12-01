@@ -17,17 +17,26 @@
    only hygiene: every visitor hitting fonts.googleapis.com is one
    more third party told that this minor opened a study app.
 
-   Only the weights the design uses: Inter 400/500/600/700,
-   Nunito 800 (`font-marca`), JetBrains Mono 400/700 (`font-mono`,
-   for clocks and keycaps). A full family is five files nobody
-   renders. */
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-@import "@fontsource/nunito/800.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/700.css";
+   Variable, not static weights.
+
+   The landing already loads these — it is where they came from —
+   and the app was loading the static cuts of the same families
+   beside them. Measured in production: the landing rendered «Nunito
+   Variable 200 1000», the app «Nunito» with four fixed weights, so
+   the two halves of one product used different files for the same
+   typeface.
+
+   A variable file holds every weight in the range, which is why
+   `font-semibold` on a heading now lands on real 600 instead of
+   snapping to the nearest cut. Four Inter files plus one Nunito
+   become two.
+
+   Instrument Serif is deliberately NOT here. The landing uses it
+   for accents, and a serif on exam figures read at 14px on a phone
+   is worse than the one it replaces. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/jetbrains-mono";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -243,6 +243,7 @@ export default {
   		},
   		fontFamily: {
   			sans: [
+  				'Inter Variable',
   				'Inter',
   				'ui-sans-serif',
   				'system-ui',
@@ -252,8 +253,14 @@ export default {
   				'Roboto',
   				'sans-serif'
   			],
-  			/* The mark, and only the mark. `tipo.marca`. */
+  			/* Headings and the mark. It used to be «the mark, and only
+  			   the mark», which left every heading in the app set in
+  			   Inter — the same face as the body text, so a screen had
+  			   no typographic hierarchy at all and read flat. The
+  			   landing sets its headings in Nunito; this is the app
+  			   catching up to it. */
   			marca: [
+  				'Nunito Variable',
   				'Nunito',
   				'Inter',
   				'ui-sans-serif',
@@ -261,6 +268,7 @@ export default {
   				'sans-serif'
   			],
   			mono: [
+  				'JetBrains Mono Variable',
   				'JetBrains Mono',
   				'ui-monospace',
   				'SFMono-Regular',

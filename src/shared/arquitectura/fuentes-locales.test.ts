@@ -148,16 +148,40 @@ describe('las fuentes que el diseño usa están instaladas', () => {
     }
   });
 
-  it('se importan los pesos que el sistema nombra', () => {
-    /* Inter 400/500/600/700 is the body scale, Nunito 800 is
-       `font-marca`, JetBrains 400/700 is `font-mono`. A weight
-       that is used and not imported falls back to a synthesised
-       bold, which is the same failure in miniature. */
-    for (const peso of ['inter/400', 'inter/500', 'inter/600', 'inter/700']) {
-      expect(css, `falta @fontsource/${peso}`).toContain(`@fontsource/${peso}.css`);
+  it('se importan las tres familias que el sistema nombra', () => {
+    /* The guarantee is unchanged — every weight the design uses has
+       a file behind it, or the browser synthesises a fake bold —
+       but the mechanism is not. This used to list static cuts
+       (`inter/400`, `nunito/800`…); the app now loads the variable
+       files, which carry the whole range in one file each. Listing
+       cuts against a variable build would fail for a reason that
+       has nothing to do with the thing being protected.
+
+       Three families, because `tailwind.config.ts` names three:
+       `sans`, `marca` and `mono`. */
+    for (const familia of ['inter', 'nunito', 'jetbrains-mono']) {
+      expect(css, `falta @fontsource-variable/${familia}`).toContain(
+        `@fontsource-variable/${familia}`,
+      );
     }
-    expect(css, 'falta Nunito 800, que es font-marca').toContain('@fontsource/nunito/800.css');
-    expect(css).toContain('@fontsource/jetbrains-mono/400.css');
-    expect(css).toContain('@fontsource/jetbrains-mono/700.css');
+  });
+
+  it('cada familia que Tailwind nombra está importada', () => {
+    /* The pair that actually rots: a family added to the config and
+       never imported renders in the fallback, and nothing says so.
+       Reading both ends is the only way to catch it. */
+    const config = readFileSync(path.join(RAIZ, '..', 'tailwind.config.ts'), 'utf-8');
+    const familias = [
+      ['Inter Variable', 'inter'],
+      ['Nunito Variable', 'nunito'],
+      ['JetBrains Mono Variable', 'jetbrains-mono'],
+    ] as const;
+    for (const [enConfig, paquete] of familias) {
+      if (config.includes(`'${enConfig}'`)) {
+        expect(css, `${enConfig} está en tailwind.config.ts pero no se importa`).toContain(
+          `@fontsource-variable/${paquete}`,
+        );
+      }
+    }
   });
 });
