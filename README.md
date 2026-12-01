@@ -61,11 +61,9 @@ flowchart LR
     C -.->|every answer| G[("Your error bank<br/>feeds tomorrow's<br/>questions")]
 ```
 
-There is no pass mark: answering is what pays. A wrong answer adds a
-question rather than locking you out, so guessing costs more than thinking,
-and the explanation after each one is where the learning happens. The timer
-only runs while the blocked app is open — close Instagram at three minutes
-and twelve are still yours.
+The timer only runs while the blocked app is open: close Instagram at three
+minutes and twelve are still yours. A learner who found fifteen minutes gone
+after a three-minute scroll would think it was broken, and would be right.
 
 ## This repository
 

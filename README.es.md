@@ -61,11 +61,10 @@ flowchart LR
     C -.->|cada respuesta| G[("Tu banco de errores<br/>alimenta las preguntas<br/>de mañana")]
 ```
 
-No hay nota mínima: contestar es lo que paga. Fallar suma una pregunta en
-vez de dejarte encerrado, así que adivinar cuesta más que pensar, y la
-explicación que sale después de cada una es donde se aprende. El tiempo
-solo corre mientras la app bloqueada está abierta: cierras Instagram a los
-tres minutos y los otros doce siguen siendo tuyos.
+El tiempo solo corre mientras la app bloqueada está abierta: cierras
+Instagram a los tres minutos y los otros doce siguen siendo tuyos. Un
+estudiante que encontrara los quince minutos gastados tras un scroll de
+tres pensaría que está dañado, y tendría razón.
 
 ## Este repositorio
 
