@@ -17,12 +17,17 @@ import { PanelDeAvisos } from '@/features/avisos/components/PanelDeAvisos';
  *    in a browser — a tab cannot see what other apps are open, let
  *    alone pause one. `/peaje` explains that rather than offering a
  *    switch that would do nothing.
- *  - **No «Recordatorio diario» and no «Denuncias».** The reminder
- *    is a local notification scheduled on the device, which has no
- *    browser equivalent; moderation needs a moderator flag the web's
- *    auth does not carry. Neither is hidden behind a disabled row:
- *    a control that is permanently off is worse than its absence,
- *    because it reads as broken rather than as not applicable.
+ *  - **No «Denuncias».** Moderation needs a moderator flag the
+ *    web's auth does not carry. It is not hidden behind a disabled
+ *    row: a control that is permanently off is worse than its
+ *    absence, because it reads as broken rather than as not
+ *    applicable.
+ *
+ * The daily reminder DOES exist here now, under «Avisos», and it is
+ * weaker than the app's on purpose: a browser notification only
+ * arrives while a browser is running, so a laptop closed at six
+ * never gets the seven o'clock nudge. The switch says so on its own
+ * line rather than letting somebody discover it by silence.
  *
  * The email lives here and nowhere else. It is the one field that
  * identifies the account off-app, and it has no business on a screen
