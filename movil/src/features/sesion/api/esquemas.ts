@@ -36,3 +36,28 @@ export const respuestaAuth = z.object({
 });
 
 export type RespuestaAuth = z.infer<typeof respuestaAuth>;
+
+/**
+ * What registration answers now that email verification can be on.
+ *
+ * With the mailer configured the account is created but holds no session:
+ * the payload carries no `token`, only `verificacionPendiente: true`. With
+ * the mailer off it is the ordinary auth payload above, usable at once.
+ * A union so the client must handle both rather than assume a token.
+ */
+export const verificacionPendiente = z.object({
+  userId: z.string().min(1),
+  email: z.string(),
+  verificacionPendiente: z.literal(true),
+  correoEnviado: z.boolean().optional(),
+});
+
+export const respuestaRegistro = z.union([respuestaAuth, verificacionPendiente]);
+
+export type VerificacionPendiente = z.infer<typeof verificacionPendiente>;
+export type RespuestaRegistro = z.infer<typeof respuestaRegistro>;
+
+/** True when the register response is a pending verification, not a session. */
+export function esPendiente(r: RespuestaRegistro): r is VerificacionPendiente {
+  return 'verificacionPendiente' in r && r.verificacionPendiente === true;
+}

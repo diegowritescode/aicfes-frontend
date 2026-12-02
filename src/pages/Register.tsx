@@ -22,6 +22,9 @@ export default function Register() {
   const [falla, setFalla] = useState<Falla | null>(null);
   const [open, setOpen] = useState(false);
   const [shakes, setShakes] = useState(0);
+  /* Set when the account was created but waits on email confirmation: the
+     page then shows a "check your email" panel instead of signing in. */
+  const [pendiente, setPendiente] = useState<{ email: string; correoEnviado: boolean } | null>(null);
   /* See Login: set before the request so the barrier gets to lift. */
   const entering = useRef(false);
   const timer = useRef<number>();
@@ -60,6 +63,15 @@ export default function Register() {
       setIsLoading(false);
       setFalla(explicar(result.error, 'crear'));
       setShakes((n) => n + 1);
+      return;
+    }
+    /* Verification on: no session yet. Do not navigate — show the
+       "check your email" panel. The lights stay green and the barrier
+       lifts, but the way leads to the inbox, not the dashboard. */
+    if (result.pending) {
+      setIsLoading(false);
+      setPendiente({ email: email.trim(), correoEnviado: result.pending.correoEnviado });
+      setOpen(true);
       return;
     }
     setOpen(true);
@@ -101,6 +113,28 @@ export default function Register() {
         </p>
       }
     >
+      {pendiente ? (
+        <div className="auth-form" role="status" aria-live="polite">
+          <h2 className="auth-confirm-title">Revisa tu correo</h2>
+          <p className="auth-confirm-text">
+            {pendiente.correoEnviado ? (
+              <>
+                Te enviamos un enlace a <strong>{pendiente.email}</strong>. Ábrelo
+                para confirmar tu cuenta y entrar. Si no lo ves, mira en el spam.
+              </>
+            ) : (
+              <>
+                Creamos tu cuenta, pero no pudimos enviar el correo de
+                confirmación a <strong>{pendiente.email}</strong> en este momento.
+                Intenta entrar en un momento y te reenviaremos el enlace.
+              </>
+            )}
+          </p>
+          <Link to="/login" className="btn primary auth-go">
+            Ir a entrar
+          </Link>
+        </div>
+      ) : (
       <form onSubmit={handleSubmit} className="auth-form">
         {falla ? (
           <p className="auth-error" role="alert">
@@ -172,6 +206,7 @@ export default function Register() {
           AICFES es una plataforma de práctica independiente, sin relación con el ICFES.
         </p>
       </form>
+      )}
     </Puerta>
   );
 }

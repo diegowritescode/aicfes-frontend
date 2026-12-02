@@ -1,6 +1,8 @@
+import { z } from 'zod';
 import { pedir } from '@/core/http/cliente';
 import { registrarRenovador } from '@/core/http/renovacion';
-import { respuestaAuth } from './esquemas';
+import { almacenSesion } from '@/core/almacenamiento/sesion';
+import { respuestaAuth, respuestaRegistro } from './esquemas';
 
 /**
  * Auth calls. Public: they are how a session begins, so they send no
@@ -26,7 +28,9 @@ export function registrar(params: {
     ruta: '/api/auth/register',
     metodo: 'POST',
     cuerpo: params,
-    esquema: respuestaAuth,
+    /* Register has two shapes: a session (mailer off) or a pending
+       verification with no token (mailer on). */
+    esquema: respuestaRegistro,
     conSesion: false,
   });
 }
@@ -46,6 +50,29 @@ export function renovar(refreshToken: string) {
     esquema: respuestaAuth,
     conSesion: false,
   });
+}
+
+/**
+ * Ends the session on the server: revokes the refresh token so it cannot
+ * be exchanged again.
+ *
+ * Native has no cookie jar, so the refresh token goes in the body, read
+ * from the keystore. Best-effort: a missing token or a network failure is
+ * swallowed, because the local session is cleared regardless by the caller.
+ */
+export async function salirServidor(): Promise<void> {
+  try {
+    const sesion = await almacenSesion.leer();
+    await pedir({
+      ruta: '/api/auth/logout',
+      metodo: 'POST',
+      cuerpo: { refreshToken: sesion?.refreshToken },
+      esquema: z.unknown(),
+      conSesion: false,
+    });
+  } catch {
+    /* Ignored: logout is best-effort and the local session is cleared anyway. */
+  }
 }
 
 /**

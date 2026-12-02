@@ -14,6 +14,7 @@ import GenerateSpecial from "./pages/GenerateSpecial";
 import Login from "./pages/Login";
 import Landing from "./pages/landing/Landing";
 import Register from "./pages/Register";
+import Verificar from "./pages/Verificar";
 import TimeTrial from "./pages/TimeTrial";
 import Test from "./pages/Test";
 import Results from "./pages/Results";
@@ -96,6 +97,7 @@ const App = () => (
               />
               <Route path="/login" element={<Login />} />
               <Route path="/registro" element={<Register />} />
+              <Route path="/verificar" element={<Verificar />} />
               {/* English spelling kept as an alias: it is what
                   people type, and a 404 here loses a signup. */}
               <Route path="/register" element={<Navigate to="/registro" replace />} />

@@ -19,6 +19,14 @@ export function explicar(error: { code?: string; message: string } | undefined, 
       return { mensaje: "El correo o la contraseña no coinciden.", culpa: "ambos" };
     case "EMAIL_IN_USE":
       return { mensaje: "Ese correo ya tiene una cuenta. Entra con él.", culpa: "correo" };
+    case "EMAIL_SIN_VERIFICAR":
+      /* Password was right; the account is just not confirmed yet. Point at
+         the email, not the credentials, and leave the lights alone. The
+         backend already resent the link on this attempt. */
+      return {
+        mensaje: "Confirma tu correo para entrar. Te reenviamos el enlace; revisa tu bandeja y el spam.",
+        culpa: null,
+      };
     case "VALIDATION_ERROR":
       return {
         mensaje: "Revisa el correo, y que la contraseña tenga al menos 8 caracteres.",
