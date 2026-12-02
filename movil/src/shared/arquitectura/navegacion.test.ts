@@ -70,8 +70,12 @@ describe('las pantallas de entrada llevan a alguna parte', () => {
     expect(fuente, `${archivo} no llama ninguna mutación`).toMatch(/\.mutate\(/);
 
     /* Either an explicit onSuccess with a router call, or a redirect
-       driven by the session — both are real answers to "and then?". */
-    const navegaAlLograrlo = /onSuccess:[\s\S]{0,120}?router\.(replace|push)/.test(fuente);
+       driven by the session — both are real answers to "and then?".
+       The window is generous: registro's onSuccess now branches first
+       (a pending email verification shows a panel instead of
+       navigating) before the router call for the session case, so the
+       call sits further from the `onSuccess:` than a one-liner would. */
+    const navegaAlLograrlo = /onSuccess:[\s\S]{0,400}?router\.(replace|push)/.test(fuente);
     const redirigePorSesion = /<Redirect\b/.test(fuente);
 
     expect(
