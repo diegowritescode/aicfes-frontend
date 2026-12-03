@@ -243,6 +243,9 @@ describe('las pantallas de entrada llevan a alguna parte', () => {
       '/salida',
       '/entrar',
       '/registro',
+      /* Opened by the verification email's App Link, never by an in-app
+         link — an external door on purpose, like /entrar and /registro. */
+      '/verificar',
     ]);
 
     const pantallas = [...rutasQueExisten()];
