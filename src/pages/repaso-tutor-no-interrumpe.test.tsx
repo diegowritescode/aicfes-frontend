@@ -74,7 +74,7 @@ afterEach(cleanup);
 // jsdom no implementa scrollIntoView, y el modal lo llama al montar para
 // mantener el último mensaje a la vista. Stub para que no reviente.
 beforeEach(() => {
-  // @ts-expect-error jsdom no lo define
+  // jsdom no lo implementa en runtime, aunque el tipo exista.
   Element.prototype.scrollIntoView = () => {};
 });
 
