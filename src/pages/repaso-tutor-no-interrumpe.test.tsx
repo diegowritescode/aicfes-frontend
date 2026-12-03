@@ -18,21 +18,17 @@ import type { ErrorPendiente } from '@/features/repaso/api/esquemas';
  * document, and it IS once the learner presses «Entender esto mejor».
  */
 
-// The tutor modal fetches on mount; stub the API so nothing hits the net.
-// The stub also lets the panel render its dialog so «opens on the button»
-// is a real assertion, not a request that never resolves.
-vi.mock('@/services/api', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/services/api')>();
-  return {
-    ...actual,
-    abrirTutoria: vi.fn(async () => ({
-      success: true,
-      data: { mensajes: [], esperaDefensa: true, turnosRestantes: 3 },
-    })),
-    enviarDefensa: vi.fn(async () => ({ success: true, data: null })),
-    enviarMensajeTutoria: vi.fn(async () => ({ success: true, data: null })),
-  };
-});
+/* El modal real importa `@/services/api`, que al cargarse exige
+   VITE_API_URL (no definido en CI) y además fetchea y hace scrollIntoView
+   al montar. Nada de eso es lo que se prueba aquí: lo que importa es si el
+   modal se monta o no. Se sustituye por un doble ligero que solo expone el
+   mismo `role="dialog"` y aria-label, para que «aparece / no aparece» sea
+   una aserción real sin arrastrar el árbol del modal ni la red. */
+vi.mock('@/components/examen/ModalTutoria', () => ({
+  ModalTutoria: () => (
+    <div role="dialog" aria-label="Repasemos esta pregunta" />
+  ),
+}));
 
 import { PreguntaDeRepaso } from './Repaso';
 
@@ -70,13 +66,6 @@ const TITULO_MODAL = 'Repasemos esta pregunta';
 // Sin globals en vitest.config, el cleanup automático de testing-library
 // no se registra solo: cada render se apila en el mismo document.
 afterEach(cleanup);
-
-// jsdom no implementa scrollIntoView, y el modal lo llama al montar para
-// mantener el último mensaje a la vista. Stub para que no reviente.
-beforeEach(() => {
-  // jsdom no lo implementa en runtime, aunque el tipo exista.
-  Element.prototype.scrollIntoView = () => {};
-});
 
 describe('responder en el repaso resuelve la pregunta', () => {
   beforeEach(() => vi.clearAllMocks());
