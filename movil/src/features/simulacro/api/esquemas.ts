@@ -24,9 +24,23 @@ export const preguntaSimulacro = z.object({
   pregunta: z.string(),
   opciones: z.record(z.string(), z.string()),
   tieneFigura: z.boolean(),
+  /** The shared stimulus this question reads, when it belongs to a group
+      (ADR 0038). Null for a self-contained question. The stimulus itself
+      is in `simulacroEnCurso.estimulos`, keyed by this id. Optional so an
+      older server that does not send it still parses. */
+  estimuloId: z.string().nullable().optional().default(null),
   /** What they picked, or null. It can change until the sitting ends. */
   respuesta: letra.nullable(),
   marcada: z.boolean(),
+});
+
+/** A stimulus shared by a group of questions: a reading passage and/or a
+    figure. Never an answer. The figure is fetched as SVG from
+    /api/figuras/estimulo/:id.svg, the same way an item's figure is. */
+export const estimuloSimulacro = z.object({
+  id: z.string(),
+  texto: z.string().nullable(),
+  tieneFigura: z.boolean(),
 });
 
 export const puntajeArea = z.object({
@@ -55,6 +69,9 @@ export const simulacroEnCurso = z.object({
   segundosRestantes: z.number(),
   resultados: resultadosSimulacro.nullable(),
   preguntas: z.array(preguntaSimulacro),
+  /** The stimuli this sitting's questions read, sent once, keyed by id.
+      Optional so an older server that does not send it still parses. */
+  estimulos: z.array(estimuloSimulacro).optional().default([]),
   /** True when the clock ran out, whoever's request noticed first. */
   expirado: z.boolean(),
 });

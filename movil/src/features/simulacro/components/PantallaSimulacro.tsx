@@ -58,6 +58,14 @@ export function PantallaSimulacro({
   const avance = avanceDe(puntos);
   const pregunta = preguntas[actual];
 
+  /* The shared stimulus the current question reads, if any (ADR 0038).
+     Shown with each question of its group, the way the booklet keeps the
+     passage in front of the learner for every question about it. */
+  const estimulo = useMemo(() => {
+    if (!simulacro || !pregunta?.estimuloId) return null;
+    return simulacro.estimulos?.find((e) => e.id === pregunta.estimuloId) ?? null;
+  }, [simulacro, pregunta?.estimuloId]);
+
   if (cargando) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-fondo">
@@ -157,6 +165,24 @@ export function PantallaSimulacro({
             </Texto>
           </Pressable>
         </View>
+
+        {/* The shared stimulus first, once, above the question's own
+            setup (ADR 0038): the passage that this and its sibling
+            questions all read. A thin label marks it as shared. The
+            stimulus figure is not rendered on mobile yet — the item
+            figure is not either; both are the same pending gap. */}
+        {estimulo?.texto ? (
+          <View className="gap-1.5">
+            <Texto
+              estilo="apoyo"
+              style={{ fontFamily: 'Inter_600SemiBold' }}
+              className="uppercase tracking-wide text-texto-apagado"
+            >
+              Lea y responda varias preguntas
+            </Texto>
+            <Contexto>{estimulo.texto}</Contexto>
+          </View>
+        ) : null}
 
         {pregunta.contexto ? <Contexto>{pregunta.contexto}</Contexto> : null}
 

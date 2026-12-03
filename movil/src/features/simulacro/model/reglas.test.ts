@@ -30,6 +30,7 @@ function pregunta(
     pregunta: '¿?',
     opciones: { A: '1', B: '2' },
     tieneFigura: false,
+    estimuloId: null,
     respuesta: null,
     marcada: false,
     ...extra,
