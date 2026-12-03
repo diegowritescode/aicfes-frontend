@@ -1130,9 +1130,22 @@ export interface PreguntaSimulacro {
   pregunta: string;
   opciones: Record<string, string>;
   tieneFigura: boolean;
+  /** The shared stimulus this question reads, when it belongs to a
+      group (ADR 0038). Null for a self-contained question. The stimulus
+      itself is in `EstadoSimulacro.estimulos`, keyed by this id. */
+  estimuloId: string | null;
   /** Their own current choice. Never the correct one. */
   respuesta: string | null;
   marcada: boolean;
+}
+
+/** A stimulus shared by a group of questions: a reading passage and/or
+    a figure. Never carries an answer. The figure is fetched as SVG from
+    /api/figuras/estimulo/:id.svg, the same way an item's figure is. */
+export interface EstimuloSimulacro {
+  id: string;
+  texto: string | null;
+  tieneFigura: boolean;
 }
 
 export interface EstadoSimulacro {
@@ -1144,6 +1157,9 @@ export interface EstadoSimulacro {
   segundosRestantes: number;
   resultados: ResultadosSimulacro | null;
   preguntas: PreguntaSimulacro[];
+  /** The stimuli this sitting's questions read, sent once, keyed by id.
+      A question with `estimuloId` set reads the matching one. */
+  estimulos: EstimuloSimulacro[];
   expirado: boolean;
 }
 

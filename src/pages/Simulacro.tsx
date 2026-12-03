@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Clock, Flag, Map as MapIcon } from 'lucide-react';
 import { AREA_LABELS, AnswerKey, Area } from '@/types/icfes';
 import { QuestionFigure } from '@/components/QuestionFigure';
+import { StimulusFigure } from '@/components/StimulusFigure';
 import { MapaPreguntas } from '@/components/examen/MapaPreguntas';
 import { Modal } from '@/components/Modal';
 import { Button } from '@/components/ui/button';
@@ -111,6 +112,16 @@ export default function Simulacro() {
      what rebuilds the map on every keystroke. */
   const preguntas = useMemo(() => estado?.preguntas ?? [], [estado]);
   const pregunta = preguntas[actual];
+
+  /* The shared stimulus the current question reads, if any (ADR 0038).
+     The exam prints one passage above a run of questions; here, with one
+     question per screen, the passage is shown with each question of its
+     group — which is what the learner sees in the booklet when they
+     re-read it for the next question. */
+  const estimulo = useMemo(() => {
+    if (!estado || !pregunta?.estimuloId) return null;
+    return estado.estimulos?.find((e) => e.id === pregunta.estimuloId) ?? null;
+  }, [estado, pregunta?.estimuloId]);
 
   const puntos = useMemo(
     () =>
@@ -253,6 +264,32 @@ export default function Simulacro() {
                 {pregunta.marcada ? 'Marcada' : 'Marcar'}
               </button>
             </div>
+
+            {/* The shared stimulus first, once, above the question's own
+                setup: the passage and/or figure that this and its sibling
+                questions all read (ADR 0038). A thin label marks it as
+                shared so the learner knows it is the same text the next
+                question in the group will ask about. */}
+            {estimulo ? (
+              <section
+                aria-label="Texto o figura compartidos por varias preguntas"
+                className="mt-4 rounded-medio border border-linea bg-fondo p-5"
+              >
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-texto-apagado">
+                  Lea y responda varias preguntas
+                </p>
+                {estimulo.texto ? (
+                  <div className="whitespace-pre-wrap text-[14.5px] leading-[1.75] text-texto">
+                    {estimulo.texto}
+                  </div>
+                ) : null}
+                {estimulo.tieneFigura ? (
+                  <div className={estimulo.texto ? 'mt-4' : ''}>
+                    <StimulusFigure estimuloId={estimulo.id} />
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
 
             {pregunta.contexto ? (
               <div className="mt-4 whitespace-pre-wrap rounded-medio bg-fondo p-5 text-[14.5px] leading-[1.75] text-texto">
