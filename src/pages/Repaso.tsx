@@ -33,8 +33,11 @@ import { ModalTutoria } from '@/components/examen/ModalTutoria';
  * stops appearing on the next read. Nothing here deletes anything.
  */
 
-/** One mistake, answered. The click is the answer, as everywhere. */
-function PreguntaDeRepaso({
+/** One mistake, answered. The click is the answer, as everywhere.
+ *
+ * Exported for the ADR-17 guard: a test that answers wrong and asserts
+ * the tutor does not open by itself. */
+export function PreguntaDeRepaso({
   error,
   indice,
   total,
@@ -48,10 +51,12 @@ function PreguntaDeRepaso({
   alSiguiente: () => void;
 }) {
   const [elegida, setElegida] = useState<Letra | null>(null);
-  /* Abrir la tutoría al fallar es el punto del repaso: una pregunta que
-     ya falló antes no se corrige volviendo a marcar, sino entendiendo
-     por qué. El tutor pide que defienda la opción que eligió —no le da
-     la correcta— así que repasar es pensarla de nuevo, no adivinar. */
+  /* El tutor es un botón que el estudiante escoge, nunca algo que se abre
+     solo. ADR 17: abrirlo automáticamente al responder tapaba la
+     corrección antes de que el estudiante la viera —el bug que Diego
+     reportó en el teléfono—. Primero se ve el resultado y la explicación;
+     si quiere ir más a fondo, pulsa «Entender esto mejor». El tutor pide
+     defender la opción elegida y nunca da la correcta. */
   const [tutoriaAbierta, setTutoriaAbierta] = useState(false);
   const letras = Object.keys(error.opciones).sort() as Letra[];
   const acerto = elegida === error.respuesta_correcta;
@@ -59,12 +64,7 @@ function PreguntaDeRepaso({
   const responder = (letra: Letra) => {
     if (elegida !== null) return;
     setElegida(letra);
-    const acierto = letra === error.respuesta_correcta;
-    alResponder(letra, acierto);
-    /* Solo al fallar, y automático: es la decisión de producto para el
-       repaso. Acertar aquí ya cierra el ciclo; fallar de nuevo es la
-       señal de que falta entendimiento, no otro intento a ciegas. */
-    if (!acierto) setTutoriaAbierta(true);
+    alResponder(letra, letra === error.respuesta_correcta);
   };
 
   const reintentar = () => {
