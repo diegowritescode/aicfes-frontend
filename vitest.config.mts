@@ -25,6 +25,14 @@ export default defineConfig({
        few that render declare `@vitest-environment jsdom` on their
        own first line. */
     environment: 'node',
+    /* `src/services/api.ts` throws at import time when VITE_API_URL is
+       unset, to stop a build going out pointed at nothing. A render
+       test that mounts a real screen pulls that module in through the
+       layout, and CI has no `.env.local`, so the suite failed to even
+       load the file. A dummy value here lets those modules import; no
+       test hits the network (the client is mocked or the component is
+       doubled), so the value is never used. */
+    env: { VITE_API_URL: 'http://test.local' },
     /* `.tsx` as well as `.ts`. A component test has to be `.tsx` to
        write JSX, and with only `.ts` here vitest reported «No test
        files found» for a file that existed — a test that does not
