@@ -136,7 +136,13 @@ export default function Repaso() {
     const error = errores[Math.min(indice, errores.length - 1)];
     return (
       <Layout enTarea>
+        {/* `key` por ítem: sin ella React reutiliza esta instancia al
+            avanzar, y su estado local `elegida` sobrevive. El efecto que
+            se veía: la pregunta 2 salía ya respondida con la letra que se
+            marcó en la 1. Cada pregunta es una tarea nueva, así que debe
+            montar limpia. */}
         <PreguntaDeRepaso
+          key={error.itemId}
           error={error}
           indice={indice}
           total={errores.length}
