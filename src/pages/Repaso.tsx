@@ -17,6 +17,7 @@ import { useRepaso } from '@/features/repaso/hooks/useRepaso';
 import { materiasConErrores, pendientesDe } from '@/features/repaso/model/cuentas';
 import { useRegistrarRepaso } from '@/features/repaso/hooks/useRegistrarRepaso';
 import type { ErrorPendiente } from '@/features/repaso/api/esquemas';
+import { ModalTutoria } from '@/components/examen/ModalTutoria';
 
 /**
  * Reviewing mistakes.
@@ -47,13 +48,32 @@ function PreguntaDeRepaso({
   alSiguiente: () => void;
 }) {
   const [elegida, setElegida] = useState<Letra | null>(null);
+  /* Abrir la tutoría al fallar es el punto del repaso: una pregunta que
+     ya falló antes no se corrige volviendo a marcar, sino entendiendo
+     por qué. El tutor pide que defienda la opción que eligió —no le da
+     la correcta— así que repasar es pensarla de nuevo, no adivinar. */
+  const [tutoriaAbierta, setTutoriaAbierta] = useState(false);
   const letras = Object.keys(error.opciones).sort() as Letra[];
   const acerto = elegida === error.respuesta_correcta;
 
   const responder = (letra: Letra) => {
     if (elegida !== null) return;
     setElegida(letra);
-    alResponder(letra, letra === error.respuesta_correcta);
+    const acierto = letra === error.respuesta_correcta;
+    alResponder(letra, acierto);
+    /* Solo al fallar, y automático: es la decisión de producto para el
+       repaso. Acertar aquí ya cierra el ciclo; fallar de nuevo es la
+       señal de que falta entendimiento, no otro intento a ciegas. */
+    if (!acierto) setTutoriaAbierta(true);
+  };
+
+  const reintentar = () => {
+    /* Volver a la misma pregunta, opciones vivas de nuevo. El registro
+       del fallo ya se envió en el primer intento: lo que el estudiante
+       sabía antes de hablar con el tutor es la medida honesta y no se
+       reescribe. */
+    setTutoriaAbierta(false);
+    setElegida(null);
   };
 
   return (
@@ -105,10 +125,38 @@ function PreguntaDeRepaso({
           <Explicacion acerto={acerto}>
             {error.explicaciones?.[elegida] ?? 'Revisa la opción marcada en verde.'}
           </Explicacion>
+          {/* Reabrir el tutor tras cerrarlo. El hilo se guarda por
+              estudiante e ítem, así que volver no empieza de cero: sigue
+              donde quedó. Solo cuando falló; acertar no necesita tutor. */}
+          {!acerto ? (
+            <Boton variante="contorno" alTocar={() => setTutoriaAbierta(true)}>
+              Entender esto mejor
+            </Boton>
+          ) : null}
           <Boton alTocar={alSiguiente}>
             {indice + 1 >= total ? 'Terminar' : 'Siguiente'}
           </Boton>
         </div>
+      ) : null}
+
+      {tutoriaAbierta && elegida !== null ? (
+        <ModalTutoria
+          itemId={error.itemId}
+          opcionElegida={elegida}
+          /* Solo lo necesario para releer la pregunta. La respuesta
+              correcta NO va entre estos campos: el tutor existe para que
+              la piense de nuevo, no para dársela. El repaso aún no
+              muestra figuras, así que no se declara ninguna. */
+          pregunta={{
+            area: error.area as Area,
+            contexto: error.contexto ?? undefined,
+            pregunta: error.pregunta,
+            opciones: error.opciones,
+            tieneFigura: false,
+          }}
+          onSaltar={() => setTutoriaAbierta(false)}
+          onReintentar={reintentar}
+        />
       ) : null}
     </div>
   );
