@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "xyz.deviego.aicfes",
+      "sha256_cert_fingerprints": [
+        "56:72:E9:D5:6A:1A:E1:4E:BB:F4:06:98:73:04:07:1B:A9:DA:3D:7C:3C:BF:1E:F9:B3:6E:AC:D1:B6:49:CD:0A"
+      ]
+    }
+  }
+]

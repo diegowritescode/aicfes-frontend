@@ -53,6 +53,24 @@ export function renovar(refreshToken: string) {
 }
 
 /**
+ * Confirms an account from the token in the verification email link.
+ *
+ * The email's https link opens the app through an Android App Link; the
+ * verify screen reads the token and calls this. On success the backend
+ * issues the session the registration withheld. Public, like the other
+ * auth calls: there is no session yet to carry.
+ */
+export function verificar(token: string) {
+  return pedir({
+    ruta: '/api/auth/verificar',
+    metodo: 'POST',
+    cuerpo: { token },
+    esquema: respuestaAuth,
+    conSesion: false,
+  });
+}
+
+/**
  * Ends the session on the server: revokes the refresh token so it cannot
  * be exchanged again.
  *

@@ -4,7 +4,7 @@ import { almacenSesion, type Sesion } from '@/core/almacenamiento/sesion';
 import { olvidarPersistido } from '@/core/http/persistencia';
 import { olvidarLetras } from '@/shared/pregunta/model/memoriaLetras';
 import type { Fallo } from '@/core/http/cliente';
-import { entrar, registrar, salirServidor } from '../api/peticiones';
+import { entrar, registrar, salirServidor, verificar } from '../api/peticiones';
 import { esPendiente, type VerificacionPendiente } from '../api/esquemas';
 
 /**
@@ -104,6 +104,19 @@ export function useAccionesSesion() {
     },
   });
 
+  /* Confirms the account from the email link's token and stores the
+     session it returns. Same store-before-return discipline as sign-in:
+     a verification whose session was not written has not succeeded. */
+  const mutacionVerificar = useMutation<Sesion, Fallo, { token: string }>({
+    mutationFn: async ({ token }) => {
+      const r = await verificar(token);
+      if (!r.ok) throw r.fallo;
+      const sesion = aSesion(r.datos);
+      await guardar(sesion);
+      return sesion;
+    },
+  });
+
   const salir = useCallback(async () => {
     /* Revoke the refresh token on the server so it cannot be exchanged
        again; best-effort, the local session is cleared regardless. */
@@ -146,7 +159,7 @@ export function useAccionesSesion() {
     olvidarLetras();
   }, [clienteConsultas]);
 
-  return { entrar: mutacionEntrar, registrar: mutacionRegistrar, salir };
+  return { entrar: mutacionEntrar, registrar: mutacionRegistrar, verificar: mutacionVerificar, salir };
 }
 
 /**
