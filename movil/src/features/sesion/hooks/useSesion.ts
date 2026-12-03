@@ -4,7 +4,8 @@ import { almacenSesion, type Sesion } from '@/core/almacenamiento/sesion';
 import { olvidarPersistido } from '@/core/http/persistencia';
 import { olvidarLetras } from '@/shared/pregunta/model/memoriaLetras';
 import type { Fallo } from '@/core/http/cliente';
-import { entrar, registrar } from '../api/peticiones';
+import { entrar, registrar, salirServidor } from '../api/peticiones';
+import { esPendiente, type VerificacionPendiente } from '../api/esquemas';
 
 /**
  * Who is signed in, and how that changes.
@@ -82,21 +83,31 @@ export function useAccionesSesion() {
     },
   });
 
+  /* Register resolves to one of two things: a stored session (mailer off,
+     account usable at once) or a pending verification (mailer on, no
+     token). The screen branches on `pendiente` — a pending result is a
+     success, not an error, so it must not throw. */
   const mutacionRegistrar = useMutation<
-    Sesion,
+    ResultadoRegistro,
     Fallo,
     { email: string; password: string; nombre?: string }
   >({
     mutationFn: async (params) => {
       const r = await registrar(params);
       if (!r.ok) throw r.fallo;
+      if (esPendiente(r.datos)) {
+        return { pendiente: true, verificacion: r.datos };
+      }
       const sesion = { ...aSesion(r.datos), nombre: params.nombre };
       await guardar(sesion);
-      return sesion;
+      return { pendiente: false, sesion };
     },
   });
 
   const salir = useCallback(async () => {
+    /* Revoke the refresh token on the server so it cannot be exchanged
+       again; best-effort, the local session is cleared regardless. */
+    await salirServidor();
     await almacenSesion.borrar();
 
     /* Order matters here, and getting it wrong is what made the
@@ -137,6 +148,14 @@ export function useAccionesSesion() {
 
   return { entrar: mutacionEntrar, registrar: mutacionRegistrar, salir };
 }
+
+/**
+ * What the register mutation resolves to: a stored session, or a pending
+ * verification the screen turns into a "check your email" state.
+ */
+export type ResultadoRegistro =
+  | { pendiente: false; sesion: Sesion }
+  | { pendiente: true; verificacion: VerificacionPendiente };
 
 /**
  * The server's auth payload, as a session we store.

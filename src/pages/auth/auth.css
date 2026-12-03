@@ -272,3 +272,21 @@
   .landing.auth .auth-foot,
   .landing.auth .auth-error { animation: none; }
 }
+
+/* The "check your email" panel shown after sign-up when verification is on,
+   and on the /verificar screen. Shares the form column so it sits where the
+   fields would, with room to breathe above the button. */
+.landing.auth .auth-confirm-title {
+  margin: 0;
+  font-family: var(--font-serif, serif);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--acento-texto);
+}
+.landing.auth .auth-confirm-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.landing.auth .auth-confirm-text strong { color: var(--texto, inherit); font-weight: 650; }

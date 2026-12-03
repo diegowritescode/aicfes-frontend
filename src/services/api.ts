@@ -39,6 +39,23 @@ export interface AuthResult {
   };
 }
 
+/* What register returns when email verification is on: the account was
+   created but holds no session, so there is no token to store. The UI
+   shows a "check your email" screen on this shape instead of signing in. */
+export interface PendingVerification {
+  userId: string;
+  email: string;
+  verificacionPendiente: true;
+  correoEnviado: boolean;
+}
+
+/* Register has two shapes now: a full session (mailer off, account usable
+   at once) or a pending verification (mailer on, no session yet). */
+export type RegisterResult =
+  | { success: true; data: AuthPayload }
+  | { success: true; pending: PendingVerification }
+  | { success: false; error: { code: string; message: string } };
+
 export interface AuthUser {
   userId: string;
   email: string;
@@ -364,17 +381,35 @@ export async function registerUser(params: {
   email: string;
   password: string;
   timezone: string;
-}): Promise<AuthResult> {
+}): Promise<RegisterResult> {
   try {
     const response = await apiClient.post('/api/auth/register', params, { withCredentials: true });
-    const data = response.data as { ok?: boolean; data?: AuthPayload; error?: { code: string; message: string } };
+    const data = response.data as {
+      ok?: boolean;
+      data?: (AuthPayload & { token?: string }) | PendingVerification;
+      error?: { code: string; message: string };
+    };
     if (!data.ok || !data.data) {
       return {
         success: false,
         error: data.error || { code: 'REGISTER_ERROR', message: 'No se pudo registrar.' },
       };
     }
-    return { success: true, data: data.data };
+    /* No token means the account was created but waits on email
+       verification — the backend withheld the session on purpose. */
+    if (!('token' in data.data) || !data.data.token) {
+      const pend = data.data as PendingVerification;
+      return {
+        success: true,
+        pending: {
+          userId: pend.userId,
+          email: pend.email,
+          verificacionPendiente: true,
+          correoEnviado: Boolean(pend.correoEnviado),
+        },
+      };
+    }
+    return { success: true, data: data.data as AuthPayload };
   } catch (error) {
     const lastError = error as AxiosError<{ error?: { code: string; message: string } }>;
     return {
@@ -384,6 +419,42 @@ export async function registerUser(params: {
         message: lastError.message || 'No se pudo registrar.',
       },
     };
+  }
+}
+
+/* Confirms the account from the token in the verification email link and,
+   on success, returns the session the registration withheld. */
+export async function verificarEmail(token: string): Promise<AuthResult> {
+  try {
+    const response = await apiClient.post('/api/auth/verificar', { token }, { withCredentials: true });
+    const data = response.data as { ok?: boolean; data?: AuthPayload; error?: { code: string; message: string } };
+    if (!data.ok || !data.data) {
+      return {
+        success: false,
+        error: data.error || { code: 'VERIFICACION_INVALIDA', message: 'Este enlace no es válido o ya venció.' },
+      };
+    }
+    return { success: true, data: data.data };
+  } catch (error) {
+    const lastError = error as AxiosError<{ error?: { code: string; message: string } }>;
+    return {
+      success: false,
+      error: lastError.response?.data?.error || {
+        code: 'VERIFICACION_INVALIDA',
+        message: lastError.message || 'No se pudo confirmar el correo.',
+      },
+    };
+  }
+}
+
+/* Ends the session on the server too: revokes the refresh token so it
+   cannot be exchanged again. Best-effort — a network failure still clears
+   the local session in the caller. */
+export async function logoutUser(): Promise<void> {
+  try {
+    await apiClient.post('/api/auth/logout', undefined, { withCredentials: true });
+  } catch {
+    /* Ignored: the local session is cleared regardless. */
   }
 }
 

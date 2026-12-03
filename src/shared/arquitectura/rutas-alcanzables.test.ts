@@ -99,8 +99,10 @@ describe('toda ruta tiene una puerta', () => {
 
   it('ninguna pantalla queda sin enlace que la abra', () => {
     /* Reached by typing the address or by the session, not by a
-       link from inside the app. */
-    const PUBLICAS = new Set(['/login', '/registro', '/register', '/dashboard']);
+       link from inside the app. `/verificar` is reached from the
+       verification email's link — an external door on purpose, so no
+       in-app `<Link>` points at it, by design not by omission. */
+    const PUBLICAS = new Set(['/login', '/registro', '/register', '/dashboard', '/verificar']);
 
     const huerfanas = literales.filter(
       (r) => !PUBLICAS.has(r) && !escritos.includes(r) && !destinos.includes(r),
