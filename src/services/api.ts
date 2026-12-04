@@ -377,6 +377,48 @@ export interface CancelRequestResult {
   };
 }
 
+/**
+ * A warm-up question: one bank item, served whole so it can be answered
+ * and explained with no further round trip. It carries its own answer
+ * and explanations precisely because the loader shows it offline of any
+ * grading — a warm-up never reaches a study session, so nothing here is
+ * scored.
+ */
+export interface PreguntaCalentamiento {
+  id: string;
+  area: Area;
+  dificultad: string;
+  contexto: string | null;
+  pregunta: string;
+  opciones: Record<string, string>;
+  respuesta_correcta: string;
+  explicaciones: Record<string, string> | null;
+  figura?: unknown;
+}
+
+/**
+ * Bank questions to warm up on while something else loads. Reuses the
+ * offline lote endpoint: it draws from the bank only (no generation, no
+ * quota, no session), biased to the learner's weak areas. A short pool
+ * is normal and a learner with an empty bank gets an empty list, which
+ * the caller treats as "just show the bar".
+ */
+export async function getCalentamiento(
+  total = 3,
+): Promise<PreguntaCalentamiento[]> {
+  try {
+    const response = await apiClient.get('/api/items/lote-offline', {
+      params: { total },
+    });
+    const data = response.data as { ok?: boolean; items?: PreguntaCalentamiento[] };
+    return data.ok && Array.isArray(data.items) ? data.items : [];
+  } catch {
+    // The warm-up is decoration over a wait. If it fails, the wait still
+    // works — the loader falls back to the bar alone.
+    return [];
+  }
+}
+
 export async function registerUser(params: {
   email: string;
   password: string;

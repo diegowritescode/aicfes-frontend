@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Loader2 } from 'lucide-react';
+import { CalentamientoLoader } from '@/components/CalentamientoLoader';
 
 const AREAS: Area[] = ['MAT', 'LC', 'CN', 'SOC', 'ING'];
 const DIFICULTADES: Dificultad[] = ['facil', 'media', 'alta'];
@@ -112,12 +112,6 @@ export default function GenerateSpecial() {
       clearInterval(elapsedIntervalRef.current);
       elapsedIntervalRef.current = null;
     }
-  };
-
-  const formatElapsed = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
   const normalizeStatusLabel = (status: string) => {
@@ -322,57 +316,15 @@ export default function GenerateSpecial() {
         </header>
 
         {isLoading ? (
-          <section
-            aria-live="polite"
-            className="rounded-tarjeta border border-acento-suave bg-capa-alta p-8 text-center"
-          >
-            <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-acento-texto" />
-            <h2 className="mt-4 text-[17px] font-bold text-texto">
-              Preparando su práctica
-            </h2>
-            {/* No afirma «cada pregunta se escribe»: ahora Entrenar sirve
-                del banco lo que ya existe y solo escribe lo que falta, así
-                que a veces no escribe nada. El copy vale para ambos casos. */}
-            <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-texto-apagado">
-              Estamos armando sus preguntas. No cierre esta pestaña.
-            </p>
-
-            <div className="mx-auto mt-6 max-w-sm">
-              <div className="mb-2 flex items-baseline justify-between text-[12.5px] font-semibold text-texto-apagado">
-                <span>
-                  {statusText ?? 'Preparando'}
-                  {/* The bar runs on a guess until the server reports
-                      real progress, and saying which is which keeps the
-                      number honest. */}
-                  {!progresoReal ? ' (estimado)' : ''}
-                </span>
-                <span className="font-mono tabular-nums">{formatElapsed(elapsedSeconds)}</span>
-              </div>
-              <div
-                role="progressbar"
-                aria-valuenow={progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Avance de la generación"
-                className="h-2 overflow-hidden rounded-pildora bg-capa-alta"
-              >
-                <div
-                  className="h-full rounded-pildora bg-acento transition-all duration-500"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="mt-7 rounded-pildora border border-borde-control px-6 py-2.5 text-[14px] font-semibold text-texto
-                transition-colors hover:bg-capa-alta
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            >
-              Cancelar
-            </button>
-          </section>
+          <CalentamientoLoader
+            titulo="Preparando su práctica"
+            subtitulo="Estamos armando sus preguntas."
+            progress={progress}
+            elapsedSeconds={elapsedSeconds}
+            statusText={statusText}
+            progresoReal={progresoReal}
+            onCancel={handleCancel}
+          />
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <fieldset className="rounded-medio border border-linea bg-capa p-6">
