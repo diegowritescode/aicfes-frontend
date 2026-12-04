@@ -316,7 +316,7 @@ export default function GenerateSpecial() {
             Practicar un tema a fondo
           </h1>
           <p className="mt-1.5 text-[14.5px] leading-relaxed text-texto-apagado">
-            Una sola área y un solo tema, con preguntas escritas para usted. Si quiere
+            Una sola área y un solo tema, con preguntas nuevas para usted. Si quiere
             mezclar varias áreas, use la práctica mixta.
           </p>
         </header>
@@ -328,10 +328,13 @@ export default function GenerateSpecial() {
           >
             <Loader2 aria-hidden className="mx-auto h-7 w-7 animate-spin text-acento-texto" />
             <h2 className="mt-4 text-[17px] font-bold text-texto">
-              Estamos escribiendo sus preguntas
+              Preparando su práctica
             </h2>
+            {/* No afirma «cada pregunta se escribe»: ahora Entrenar sirve
+                del banco lo que ya existe y solo escribe lo que falta, así
+                que a veces no escribe nada. El copy vale para ambos casos. */}
             <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-texto-apagado">
-              Cada pregunta se escribe y se revisa una por una. No cierre esta pestaña.
+              Estamos armando sus preguntas. No cierre esta pestaña.
             </p>
 
             <div className="mx-auto mt-6 max-w-sm">
