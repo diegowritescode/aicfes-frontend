@@ -24,7 +24,7 @@ llevan tu tiempo de estudio.
 [Documentación](docs/README.md) ·
 [Read in English](README.md)
 
-<img src="docs/assets/readme/landing.jpg" alt="La landing de AICFES: un escritorio en 3D con un celular junto al portátil, y el titular «Instagram siempre gana. Hasta que le pones peaje.»" width="100%" />
+<img src="docs/assets/readme/landing.png" alt="AICFES: el titular «Instagram siempre gana. Hasta que le pones peaje.» junto a un celular con una pregunta del Saber 11 en pleno peaje, la opción correcta en verde y una barra de desbloqueo que dice «Una más y entras»." width="100%" />
 
 </div>
 

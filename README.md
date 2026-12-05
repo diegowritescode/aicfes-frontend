@@ -24,7 +24,7 @@ that take your study time.
 [Docs](docs/README.md) ·
 [Leer en español](README.es.md)
 
-<img src="docs/assets/readme/landing.jpg" alt="AICFES's landing: a 3D desk where a phone sits beside the laptop, with the headline «Instagram siempre gana. Hasta que le pones peaje.»" width="100%" />
+<img src="docs/assets/readme/landing.png" alt="AICFES: the headline «Instagram siempre gana. Hasta que le pones peaje.» beside a phone showing a Saber 11 question mid-toll, the correct option in green and an unlock bar reading «Una más y entras»." width="100%" />
 
 </div>
 
