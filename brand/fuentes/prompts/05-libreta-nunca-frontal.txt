@@ -1,0 +1,123 @@
+REFINEMENT BRIEF — second revision
+
+The attached reference image contains four poses of an approved
+character. Two of them are correct and two are wrong, and the
+difference between them is the entire subject of this brief.
+
+WHAT IS CORRECT — poses 3 (FALLO) and 4 (INVOCADO)
+In these two poses the notepad is held at an angle, it breaks the
+outline of the body, and it is clearly a notepad. These poses are
+correct and should be treated as the reference standard for the whole
+set.
+
+WHAT IS WRONG — poses 1 (EN ESPERA) and 2 (ACIERTO)
+In these two poses the notepad is held square to the viewer, centred
+on the body, contained entirely within the body outline, at the height
+where a mouth would be. The result is read as a mouth with teeth. This
+is not a matter of degree: two eyes above an object of that shape at
+that position will always be read as a face with a mouth.
+
+THE RULE THAT FOLLOWS
+The notepad is never held square to the viewer, in any pose, at any
+time. It is always rotated and always breaks the silhouette. Treat
+this as a rule of construction for the character, not as a correction
+to a single pose.
+
+Three conditions apply to every pose without exception:
+
+(a) ROTATION. The notepad is held at fifteen to thirty degrees from
+    vertical. Its wire binding therefore runs on a diagonal and never
+    on a horizontal. The binding must be kept — it identifies the
+    object — but it must never sit level.
+
+(b) BROKEN SILHOUETTE. The notepad extends past the edge of the body
+    on one side, overlapping the background rather than sitting
+    entirely inside the body shape. An object that breaks the outline
+    reads as held. An object contained within the outline reads as a
+    facial feature. This is what separates poses 3 and 4 from poses 1
+    and 2.
+
+(c) ASYMMETRY. The notepad is held to one side, never centred on the
+    vertical axis of the body. A centred object below two eyes is
+    read as a mouth regardless of what it depicts.
+
+In addition: the horizontal band directly below the eyes, across the
+centre of the body, stays empty in all four poses. Nothing is placed
+there.
+
+PRESERVE FROM THE REFERENCE
+- The rounded trapezoidal body: wide at the base, narrowing toward the
+  top, no neck, no drawn arms, no legs.
+- The two-colour division: warm cream above, muted amber below, split
+  by a horizontal boundary at roughly mid-body.
+- The eye construction: two large round eyes, widely spaced, each a
+  filled near-black pupil on a cream field, with a heavy amber lid
+  that descends from above. The lids and the pupil direction carry the
+  whole expression.
+- No mouth, in any pose, ever.
+- Flat vector construction, filled shapes, flat colour.
+- The dark background (#0b0b14) and the Spanish captions.
+
+CORRECT FROM THE REFERENCE
+- Remove the soft drop shadow beneath each figure. No shadow of any
+  kind.
+- The notepad page must contrast against the part of the body it
+  overlaps, so it never merges into the body colour.
+- The page carries two or three short marks suggesting writing. These
+  marks must never run parallel to a horizontal binding, because
+  together they read as a mouth with a tongue below it.
+
+THE FOUR STATES
+
+1. EN ESPERA
+   Notepad held low and to one side, angled, breaking the body outline
+   at that side. Lids lowered to half aperture. Both pupils directed
+   off to the opposite side, away from the viewer and away from the
+   page. Body upright and settled. Waiting, not greeting.
+
+2. ACIERTO
+   Notepad angled and held out to one side, clear of the body centre,
+   breaking the outline. Pencil making a single short mark on the
+   page. Lids at rest, close to full aperture. Both pupils directed
+   down at the page. Acknowledgement only — no celebration, no mouth,
+   no upward curve anywhere in the figure.
+
+3. FALLO
+   Keep this pose essentially as it is in the reference. Notepad
+   angled and clearly legible, pencil at work. Lids at half aperture,
+   both pupils directed firmly down at the page. Body inclined
+   slightly forward into the work. On the page, one mark is struck
+   through and a replacement begins below it. The reading is
+   concentration and extra work — never sadness, never reproach, and
+   the character never looks at the viewer here.
+
+4. INVOCADO
+   Keep this pose essentially as it is in the reference. Notepad
+   raised and rotated outward so the marked page faces the viewer.
+   Lids at full aperture, wider than in any other pose. Both pupils
+   directed straight at the viewer — the only pose with eye contact,
+   and the contrast with the other three is the point.
+
+OUTPUT
+One image. Flat dark ground (#0b0b14). The same character four times
+in a single horizontal row, evenly spaced, captioned below in small
+light type: EN ESPERA, ACIERTO, FALLO, INVOCADO.
+
+TEST TO APPLY BEFORE FINISHING
+Imagine each figure reduced to 48 pixels. At that size the page marks
+and the binding detail disappear, and only position and silhouette
+survive. If, at that size, any pose still reads as a face with a
+mouth, the notepad in that pose is still too central, too level, or
+too contained. Rotate it further and push it further off centre.
+
+EXCLUSIONS
+No mouth, no teeth, no tongue, no grin, no upward curve, in any pose.
+Nothing centred at mouth height.
+No horizontal wire binding.
+No drop shadow, no sticker outline, no gradient, no texture.
+No white background.
+No raised thumb, no star, no sparkle, no celebratory mark.
+No sadness, no reproach, no tears.
+No recognizable animal. No dinosaur, no snout, no scales, no tail.
+No mechanical or robotic features.
+No mortarboard, no spectacles, no pointer.

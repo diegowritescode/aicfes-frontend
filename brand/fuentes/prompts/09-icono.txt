@@ -1,0 +1,72 @@
+APP ICON BRIEF
+
+The attached image shows the approved character for a Colombian
+exam-preparation app aimed at students aged 16 to 18. This brief asks
+for its app icon: one mark that works on a phone home screen, in an
+app store listing, and as a browser favicon.
+
+WHAT THE ICON SHOWS
+The character's head and shoulders only — the upper portion of the
+body, cropped so the face fills the frame. Not the full standing
+figure: at icon size a full body becomes an unreadable lump.
+
+The notepad appears, small, entering from the lower right corner at an
+angle, with only its top portion visible. It is cropped by the frame
+edge rather than drawn complete. It must stay clear of the area below
+the eyes.
+
+The expression is the waiting state: eyelids lowered to roughly half,
+pupils directed slightly off to one side. Calm and attentive. Not
+looking straight at the viewer, not smiling, no mouth.
+
+COMPOSITION
+Square canvas. The head is centred horizontally and sits slightly
+above centre vertically. Generous margin on all four sides: the
+character must not touch the edges except where the notepad is cropped
+at the lower right.
+
+Everything important stays inside a circle inscribed in the square,
+because the platform masks icons to circles, squircles and rounded
+squares. Nothing meaningful in the corners.
+
+BACKGROUND
+A solid field of medium slate purple (#6a57e0), edge to edge, with no
+border, no rounded corners drawn into the image and no transparency.
+The platform applies the corner shape itself, so the artwork is a full
+square of colour.
+
+The character's warm greige body against this purple is the whole
+identity of the mark: one neutral shape on one saturated field.
+
+COLOURS
+- Background: #6a57e0
+- Body: #e8e4dd
+- Eyelids: #a89f8f
+- Pupils: #1a1a24
+- Eye whites: #faf9f7
+- Notepad cover: #ffffff, with its page in #faf9f7
+  (the notepad inverts here: against a purple field a purple notepad
+  would disappear)
+
+STYLE
+Flat vector. Filled shapes only. No gradient, no shadow, no highlight,
+no outline, no texture, no 3D. The shapes are large and simple because
+the icon will be seen at 48 pixels more often than at any other size.
+
+THE TEST THAT MATTERS
+Imagine the result shrunk to a 48-pixel square. At that size only the
+silhouette of the head, the two eyes and the purple field survive. If
+the two eyes are not immediately legible at that size, the head is too
+small or the eyes are too close together. Enlarge the head and widen
+the gap between the eyes until they read.
+
+EXCLUSIONS
+No text, no letters, no numbers, no wordmark.
+No mouth, no teeth, no smile.
+No full body, no legs.
+No complete notepad — only a cropped corner of one.
+No gradient, no drop shadow, no bevel, no glow, no 3D rendering.
+No rounded corners or circular mask drawn into the artwork.
+No border or frame.
+No transparency: the purple goes edge to edge.
+No academic props: no mortarboard, no book, no pencil held aloft.

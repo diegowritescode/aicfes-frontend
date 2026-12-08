@@ -1,0 +1,133 @@
+REFINEMENT BRIEF — revision of an approved direction
+
+The attached reference images show a character direction that has been
+approved in principle. The body form, the colour treatment and the
+eyelid system are correct and must be preserved. This brief corrects
+six specific defects. Everything not named as a defect should remain
+as it is in the reference.
+
+PRESERVE EXACTLY
+- The rounded trapezoidal body: wide at the base, narrowing toward the
+  top, no neck, no drawn arms, no legs.
+- Two colours divided by a horizontal boundary at roughly mid-body:
+  warm cream above, muted amber below. This two-tone division is
+  essential and must be kept.
+- The eye system: two large round eyes, widely spaced, each a filled
+  near-black form, with a heavy opaque lid that can descend over the
+  upper portion of the eye. The lids carry the expression.
+- Flat vector construction with filled shapes.
+- No mouth, ever.
+
+DEFECT 1 — The notepad is misread as a mouth
+The notepad and its wire binding are drawn correctly, but they are
+placed where a mouth would be. A horizontal row of dark, evenly spaced
+rings, sitting at mouth height against a light surface, is read as a
+row of teeth — reliably, by viewers who already know what the object
+is. The binding is not the error; its position and orientation are.
+
+Apply all three corrections below.
+
+(a) Lower the notepad. It must sit clearly within the lower third of
+    the body, held against the lower body mass, with a visible empty
+    gap between the eyes and the top of the notepad. Nothing may
+    occupy the horizontal band where a mouth would be.
+
+(b) Separate the notepad from the body by value. In the reference the
+    pale page sits against a pale chest and the two merge, which is
+    what leaves the binding floating like a facial feature. The page
+    must contrast clearly against whatever part of the body it is held
+    against, so that it reads as a separate held object at any size.
+
+(c) Rotate the notepad. Hold it at an angle of roughly fifteen to
+    thirty degrees from vertical rather than square to the picture
+    plane, so the binding rings run on a diagonal. Rings on a diagonal
+    read as rings; rings on a horizontal read as teeth.
+
+Keep the wire binding. It is what identifies the object as a notepad
+and it should remain visible.
+
+DEFECT 2 — The notepad silhouette is ambiguous
+The page in the reference has an irregular notched outline that does
+not read as paper. Draw a clean rectangular page, portrait
+orientation, slightly taller than wide, with square corners and an
+unbroken outline. Combined with the rotation specified above, the
+rectangle is what makes the object unmistakable.
+
+A simple test applies to the result: with the body hidden, the object
+alone must still be recognisable as a notepad.
+
+DEFECT 3 — The page is blank
+The page must show marks. The character's entire identity is that it
+keeps a record, and a blank page contradicts it. Draw two or three
+short horizontal strokes on the page, suggesting writing without
+depicting legible text. In the failure pose, one of those strokes is
+struck through and a new one begins beneath it.
+
+DEFECT 4 — The eyes never look anywhere
+In the reference the pupils remain centred in all poses. Direct the
+gaze deliberately in each state, using pupil position as the primary
+expressive variable alongside lid aperture. The direction of the gaze
+is the single most important difference between the four states.
+
+DEFECT 5 — The body never moves
+In the reference the body silhouette is identical across all four
+poses. Introduce a slight change of posture in each state: a small
+forward lean, a slight downward compression of the body mass, a small
+tilt. These must remain subtle, but the silhouette should not be
+traceable from one pose to the next.
+
+DEFECT 6 — Technical output errors
+The background must be a flat dark field (#0b0b14), not white. Remove
+the dashed sticker outline surrounding each figure. Remove the soft
+drop shadow. No outline, no shadow, no gradient, no texture of any
+kind.
+
+THE FOUR STATES, CORRECTED
+
+1. EN ESPERA
+   Lids lowered to roughly half aperture. Both pupils directed off to
+   one side, away from the viewer and away from the page. Notepad held
+   low and closed or lowered. Body upright and settled. The character
+   is waiting, not greeting.
+
+2. ACIERTO
+   Lids at rest, close to full aperture. Both pupils directed down at
+   the page. A single short stroke being added. Body unchanged or very
+   slightly straightened. Acknowledgement only. No mouth appears under
+   any circumstances, and no upward curve of any kind may be
+   introduced in this pose.
+
+3. FALLO
+   Lids lowered to roughly half aperture. Both pupils directed firmly
+   down at the page. Body inclined forward and slightly compressed
+   toward the notepad, as though bending into the work. On the page, a
+   stroke is struck through and a replacement begins below it. The
+   reading to achieve is concentration and additional work. The
+   character must not look at the viewer in this pose, and must not
+   appear sad, reproachful or disappointed.
+
+4. INVOCADO
+   Lids at full aperture, wider than in any other state. Both pupils
+   directed straight at the viewer — this is the only pose in which
+   the character makes eye contact, and the contrast with the other
+   three is the point. The notepad is raised and rotated outward so
+   the marked page faces the viewer. Body leaning slightly forward.
+   Affect direct and plain, not eager.
+
+OUTPUT
+One image. Flat dark ground (#0b0b14). The same character rendered
+four times in a single horizontal row, evenly spaced, each captioned
+below in small light type with the Spanish labels: EN ESPERA,
+ACIERTO, FALLO, INVOCADO.
+
+EXCLUSIONS
+No mouth in any pose. No teeth. No grin or upward curve anywhere.
+Nothing at mouth height: the horizontal band below the eyes stays
+empty in all four poses.
+No white background. No sticker outline. No drop shadow. No gradient.
+No raised thumb, no celebratory mark, no star, no sparkle.
+No sadness, no reproach, no tears.
+No recognizable animal. No dinosaur, no reptilian features, no snout,
+no scales, no spines, no tail.
+No mechanical or robotic features.
+No academic props: no mortarboard, no spectacles, no pointer.

@@ -1,0 +1,52 @@
+Character design for a mobile exam-prep app used by Colombian
+teenagers (16-18) who are studying under pressure, often late at night.
+
+An invented creature who serves as a note-taker and witness: it watches
+the student answer questions and writes down what happened. It is not a
+teacher and not a cheerleader. Think of a court stenographer with more
+personality than the job requires.
+
+NOT a recognizable real animal. NOT a robot — no mechanical parts of any
+kind.
+
+DESIGN: a soft, slightly lumpy creature with a heavy rounded head that
+is large relative to its body, small stubby legs, and FOUR arms: two
+that manage the notepad and pencil, two that gesture. Large expressive
+eyes with visible eyelids. Small tufted ears or soft spines along the
+top of the head — something textural that makes it specific. A mouth
+that is only a short line, capable of a flat press or a small sideways
+pull, never a wide grin.
+
+It should look like it has been awake for a while. Slightly rumpled.
+Working.
+
+The notepad is worn, with a visibly curled corner. The pencil is short,
+already sharpened down.
+
+STYLE: flat vector with limited flat shading (two tones per color
+maximum, hard edges, no soft gradients). Muted palette: dusty lavender
+body, cream belly, warm orange-amber for the notepad. Built for a dark
+interface background (#0b0b14). No glossy highlights, no 3D rendering,
+no realistic shadows.
+
+LAYOUT: single image, flat dark background, same creature shown four
+times in a horizontal row with small labels below each:
+
+1. "EN ESPERA" — sitting, notepad in lap, one arm propping up its head,
+   mildly bored, looking off to the side.
+2. "ACIERTO" — a single quick stroke on the page, eyebrows raised a
+   millimeter. Mild approval at most. Absolutely NOT celebrating.
+3. "FALLO" — head bent DOWN over the notepad, brow furrowed, one arm
+   crossing a line out while another begins to rewrite it. Mouth
+   pressed flat and pulled slightly to one side. This is the face of
+   extra work, NOT of disappointment. IT MUST NOT BE LOOKING AT THE
+   VIEWER.
+4. "INVOCADO" — leaning forward, holding the notepad up and turned
+   toward the viewer, a free hand pointing at one line on the page.
+   Direct and plain, not eager.
+
+HARD RULE: this creature never grins widely, never gives a thumbs up,
+never looks sad or let down by the viewer. Its whole range runs from
+tired-neutral to focused. In pose 3 its eyes are on the paper.
+
+Appealing to teenagers. A little weird, a little tired, trustworthy.

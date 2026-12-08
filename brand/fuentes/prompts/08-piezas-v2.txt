@@ -1,0 +1,62 @@
+TECHNICAL BRIEF — corrected parts sheet for animation
+
+The first attached image shows the approved repainted character. The
+second shows a previous parts sheet that is almost correct: this brief
+fixes one defect in it and adds three missing parts.
+
+Keep everything else exactly as the previous parts sheet had it: same
+colours, same flat construction, same layout with labels below each
+part.
+
+DEFECT — the eyelid is cut off
+In the previous sheet the eyelid is drawn as a half-dome, cropped at
+the line where it stops covering the eye. That shape cannot be
+animated: when the lid is raised to open the eye, the flat cut edge
+becomes visible and cuts across the face.
+
+Draw the eyelid as a COMPLETE shape. Take the half-dome and extend it
+upward into a full rounded form — roughly a circle or a tall oval the
+same width as the eye, flat nowhere. Think of a disc that slides down
+over the eye: when it is down, only its lower half shows, and when it
+is up it is entirely hidden behind the head. Nothing about it may be
+flat or cropped.
+
+MISSING PARTS — add these three
+Each is drawn alone, complete, centred in its own cell with a label
+below, in the same style and colours as the rest.
+
+9. "HOJA LIMPIA" — the notepad page with no marks at all. A plain
+   rectangle of paper. Needed as the starting state before the pencil
+   writes anything.
+
+10. "TRAZO" — a single short horizontal pencil mark on its own, with
+    no page behind it. Just the mark, in near-black, the same weight
+    and length as one of the marks on the written page.
+
+11. "TACHON" — a single diagonal strike-through line on its own, with
+    no page behind it, in near-black.
+
+Parts 10 and 11 exist because the writing is animated: the marks
+appear one at a time as the pencil moves, so each has to exist
+separately from the page it lands on.
+
+EVERYTHING ELSE
+Keep parts 1 to 8 exactly as the previous sheet drew them: CUERPO, OJO
+BLANCO, PUPILA, LIBRETA, HOJA MARCADA, HOJA TACHADA, LAPIZ — and the
+corrected PARPADO.
+
+Colours, taken from the approved character:
+- Body: #e5e2da, with the lower section in #cac3b8
+- Eyelid: #a89f8f
+- Pupil and pencil tip and marks: #1a1a24
+- Eye white and page: #faf9f7
+- Notepad cover and binding: #6a57e0
+- Pencil body: #a89f8f
+- Background: #f5f3fb
+
+RULES
+- Every part complete and unoccluded. Nothing cropped where another
+  part would overlap it.
+- Flat vector, filled shapes, no gradient, no shadow, no outline.
+- Parts centred in their cells, clearly separated, never touching.
+- Each part drawn once, from one angle, with no rotation applied.
