@@ -1,0 +1,51 @@
+Character design sheet for a mobile study app aimed at 16-18 year old
+Colombian high school students preparing for a national standardized exam.
+
+THE CHARACTER: an invented creature whose job is to take notes. Not a
+tutor, not a teacher, not a mascot that cheers. A scribe. A witness who
+records what happened.
+
+It is NOT any recognizable real animal. It is NOT a robot: no antennae,
+no screen face, no bolts, no metal. Invent the species.
+
+ANATOMY SERVES THE JOB:
+- Three eyes: two facing forward, one lower and off-center that looks
+  down at the notepad. A scribe needs to watch and read at once.
+- Three arms: one holds a small notepad, one holds a short pencil, one
+  is free.
+- Mouth is a single thin line, or no mouth at all. All expression comes
+  from the eyes and the posture of the head.
+- Soft rounded body, no limbs that look articulated or mechanical.
+
+The notepad and pencil are part of the silhouette, integrated, not
+accessories stuck on top.
+
+STYLE: flat vector illustration, filled shapes, no outlines or very
+thick uniform outlines. Two or three body colors maximum. Warm pale
+cream and soft teal body. NO gradients, NO 3D shading, NO glossy
+highlights, NO drop shadows. Designed to sit on a very dark background
+(#0b0b14).
+
+LAYOUT: a single image, character sheet on a flat dark background,
+showing the same creature four times in a row, each clearly separated
+and labeled underneath with small text:
+
+1. "EN ESPERA" — standing still, notepad held low at its side, calm,
+   neutral, looking slightly off to the side. Not waving. Not smiling.
+2. "ACIERTO" — making one quick short stroke on the notepad, already
+   moving on. Satisfied at most. NOT celebrating. No thumbs up.
+3. "FALLO" — head tilted DOWN toward the notepad, brow furrowed in
+   concentration, crossing something out and rewriting it. IT IS NOT
+   LOOKING AT THE VIEWER. Not sad, not disappointed, not sighing. It
+   simply has more work to do.
+4. "INVOCADO" — lifting the notepad and turning it toward the viewer,
+   one finger of the free hand pointing at a line on the page. Helpful,
+   matter of fact, not excited.
+
+CRITICAL: this character never grins, never cheers, never looks
+disappointed in the viewer. Its emotional range is deliberately narrow:
+from neutral to concentrated. In the FALLO pose it must be looking at
+its notepad, never at the viewer.
+
+Clean, modern, slightly offbeat. Appealing to teenagers, not to small
+children.

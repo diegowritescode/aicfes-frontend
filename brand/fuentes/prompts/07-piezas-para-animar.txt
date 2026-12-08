@@ -1,0 +1,49 @@
+TECHNICAL BRIEF — exploded parts sheet for animation
+
+This is not a new design. The attached reference shows the approved,
+repainted character. This brief asks for the same character drawn as
+separable parts, so each can be moved independently when animated.
+
+WHY
+The character will be animated: blinking, the pencil writing, the head
+tilting down on a wrong answer, and smooth transitions between the
+four poses. Animation needs each moving part as its own shape, drawn
+whole, including the portions normally hidden behind another part.
+
+WHAT TO DRAW
+One image on a flat light ground (#f7f6fc), arranged as a grid with
+generous space between items, each labelled below in small dark type.
+Every part is drawn flat, centred in its own cell, complete and
+unoccluded.
+
+ROW 1 — the body
+1. "CUERPO" — the full body shape alone. No eyes, no eyelids, no
+   notepad, no pencil. Just the trapezoidal mass with its two-tone
+   horizontal division.
+
+ROW 2 — the eyes
+2. "OJO BLANCO" — a single eye white, the full oval, alone.
+3. "PUPILA" — a single pupil, the filled near-black circle, alone.
+4. "PARPADO" — a single eyelid, drawn as the complete shape including
+   the part that would normally be hidden above the eye. Drawn as if
+   fully lowered, covering an entire eye.
+
+ROW 3 — the notepad
+5. "LIBRETA" — the notepad alone, held upright with no rotation: cover,
+   binding and page, complete, with no hand or body touching it.
+6. "HOJA MARCADA" — the page alone, with three short horizontal marks
+   suggesting writing.
+7. "HOJA TACHADA" — the same page, but with the second mark struck
+   through and a replacement beginning below it.
+
+ROW 4 — the pencil
+8. "LAPIZ" — the pencil alone, upright, complete, with its dark tip.
+
+RULES
+- Every part is drawn complete. Nothing is cut off where another part
+  would overlap it in the assembled character.
+- Every part uses exactly the colours of the repainted reference.
+- Flat vector, filled shapes, no gradient, no shadow, no outline.
+- Each part is centred in its cell with clear space around it. Parts
+  must not touch or overlap one another.
+- Draw each part once. Do not show variants or multiple angles.

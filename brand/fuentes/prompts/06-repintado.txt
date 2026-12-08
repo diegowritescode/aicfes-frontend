@@ -1,0 +1,64 @@
+REFINEMENT BRIEF — repaint for a new interface palette
+
+The attached reference image shows an approved character. Its form,
+proportions, eyelid system and notepad handling are correct and must
+be preserved exactly. This brief changes the palette only.
+
+WHY THE PALETTE CHANGES
+The character was designed against a dark interface. The product now
+uses a light interface, and the character's cream and amber read as
+dated against it. More importantly, the interface has three
+interchangeable accent colours, so a character painted in one accent
+would clash whenever the accent changes.
+
+The solution: the body is neutral and never takes the accent. One
+element — the notepad cover — carries the accent, so the character
+changes skin with the interface instead of fighting it.
+
+NEW PALETTE
+- Body: a warm neutral, light greige (#e8e4dd). Flat.
+- Body lower section: a slightly deeper warm grey (#cfc8bd). The
+  horizontal division between the two stays where the reference has it.
+- Eyelids: a mid warm grey (#a89f93). Flat, opaque.
+- Pupils: near-black (#1a1a24).
+- Eye whites: off-white (#faf9f7).
+- Notepad cover and binding: medium slate purple (#6a57e0). This is
+  the only saturated colour in the character.
+- Notepad page: white (#ffffff).
+- Pencil: the same warm grey as the eyelids, with a near-black tip.
+- Marks written on the page: near-black.
+
+The body must contain no purple, no amber, no yellow. If the purple
+were removed entirely, the character should still read as finished —
+the accent is an accessory, not the identity.
+
+BACKGROUND
+Very light warm grey (#f7f6fc), not dark, not white. The character
+reads as a light shape on a light ground, separated by its own edges
+rather than by contrast.
+
+PRESERVE EXACTLY FROM THE REFERENCE
+- The rounded trapezoidal body: wide at the base, narrowing toward the
+  top, no neck, no drawn arms, no legs.
+- The two-part body division at roughly mid-height.
+- The eye construction: two large round eyes, widely spaced, filled
+  pupils, heavy opaque lids descending from above.
+- No mouth, in any pose, ever.
+- The notepad rules established earlier: always rotated fifteen to
+  thirty degrees, always breaking the body outline on one side, never
+  centred, never square to the viewer, never at mouth height.
+- The four poses and their captions.
+- Flat vector construction, filled shapes, no gradient, no shadow.
+
+OUTPUT
+One image. Flat light ground (#f7f6fc). The same character four times
+in a single horizontal row, evenly spaced, captioned below in small
+dark type: EN ESPERA, ACIERTO, FALLO, INVOCADO.
+
+EXCLUSIONS
+No mouth, no teeth, no grin. Nothing at mouth height.
+No purple anywhere on the body — only on the notepad.
+No amber, yellow or cream on the body.
+No gradient, no drop shadow, no outline, no texture.
+No dark background.
+No recognizable animal, no robot features.

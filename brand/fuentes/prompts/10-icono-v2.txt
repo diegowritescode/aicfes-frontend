@@ -1,0 +1,60 @@
+APP ICON BRIEF — revision
+
+The attached image is an approved app icon that is missing one element.
+Everything in it stays exactly as it is: the composition, the crop, the
+head size and position, the eyes, the eyelids, the colours, and the
+notepad entering from the lower right. Change nothing except what this
+brief asks for.
+
+WHAT IS MISSING — the pencil
+The character's whole identity is that it writes things down. With a
+notepad and no pencil it is holding a notepad; with the pencil it is
+taking notes. The pencil is not decoration, it is the verb.
+
+ADD THE PENCIL
+A pencil crossing the lower right of the icon on a diagonal, its tip
+resting on the notepad page.
+
+- It enters from the right edge of the frame and is cropped there, the
+  same way the notepad is cropped. Only its lower portion — roughly
+  the bottom two thirds — is visible.
+- It runs at roughly forty-five degrees, tip pointing down and to the
+  left, toward the page.
+- The tip touches the upper area of the visible notepad page. It must
+  rest on the paper, not float above it.
+- It is thick and simple: short, chunky, and readable as a pencil from
+  its silhouette alone at small size. A thin pencil disappears at icon
+  scale.
+- It overlaps the notepad, passing in front of it.
+- It must not cross the character's face or reach the eyes. It stays
+  entirely in the lower right region.
+
+PENCIL COLOURS
+- Body: warm grey (#a89f8f)
+- Tip: near-black (#1a1a24), a short wedge at the end
+- No ferrule, no eraser, no wood grain, no lettering.
+
+EVERYTHING ELSE STAYS
+- Background: the same purple as the reference, edge to edge, no
+  border, no rounded corners drawn in, no transparency.
+- Head and shoulders cropped by the frame, same size and position.
+- Eyelids lowered to roughly half, pupils slightly off to one side.
+- No mouth.
+- White notepad with its pale page, same position and angle.
+- Flat vector, filled shapes, no gradient, no shadow, no outline.
+
+THE TEST
+At 48 pixels the icon reduces to: the purple field, the pale head
+shape, two dark eyes, and one diagonal stroke across the lower right.
+That diagonal is what the pencil contributes, and it is what makes the
+icon recognisable at a glance. If the pencil is too thin or too short
+to register as a diagonal at that size, make it thicker and longer.
+
+EXCLUSIONS
+No text, letters or numbers.
+No mouth, no smile.
+No change to the head, eyes or background.
+No pencil crossing the face.
+No eraser, no metal band, no wood texture.
+No gradient, no shadow, no bevel, no glow.
+No rounded corners or mask drawn into the artwork.

@@ -1,0 +1,42 @@
+Character design for a mobile study app for Colombian teenagers (ages
+16-18) preparing for a national standardized exam.
+
+A deliberately minimal invented creature: a note-taking witness. Its
+entire body is built from two or three simple geometric shapes — think
+of a rounded trapezoid body with no visible neck — with no arms drawn
+as limbs, only small simple shapes that hold a notepad and a pencil.
+
+NOT a real animal. NOT a robot. No metal, no antennae, no screens.
+
+FACE: only eyes. Two large simple eyes, far apart, with heavy rounded
+eyelids that can lower halfway. No mouth, no nose, no eyebrows drawn as
+separate shapes — the eyelids do all the expressing. No cheeks, no
+blush.
+
+The creature is extremely simple on purpose: the kind of shape that
+survives being shrunk to 48 pixels and still reads as itself.
+
+STYLE: flat vector, filled shapes only, no outlines, no gradients, no
+shading, no shadows, no texture. Exactly three colors on the body: a
+pale warm off-white, a muted amber, and a very dark near-black for the
+eyes. Designed for a dark app interface (#0b0b14 background).
+
+LAYOUT: one image on a flat dark background, the same creature shown
+four times in a horizontal row, evenly spaced, each with a small label
+below:
+
+1. "EN ESPERA" — eyelids relaxed, notepad lowered, perfectly still and
+   centered.
+2. "ACIERTO" — eyelids relaxed, one small stroke being drawn on the
+   notepad, body unchanged.
+3. "FALLO" — eyelids lowered to half, both eyes aimed DOWN at the
+   notepad, body tilted slightly toward the page. Concentrating.
+   NOT looking at the viewer. Not sad.
+4. "INVOCADO" — notepad raised and angled toward the viewer, eyes on
+   the viewer for the first time.
+
+The restraint is the point. Four poses that differ only in eyelid
+position, head angle and notepad position. No new shapes appear between
+poses.
+
+Modern, confident, a little strange. Not cute in a childish way.
